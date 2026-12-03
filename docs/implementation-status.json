@@ -1,9 +1,10 @@
 {
   "schema": 1,
+  "functional_version": "1.0.2",
   "requirements": [
     {
       "id": "APP-01",
-      "implementation_status": "partial"
+      "implementation_status": "verified"
     },
     {
       "id": "APP-02",
@@ -383,7 +384,7 @@
     },
     {
       "id": "DELIVERY-01",
-      "implementation_status": "partial"
+      "implementation_status": "verified"
     },
     {
       "id": "PUB-01",
@@ -579,7 +580,7 @@
     },
     {
       "id": "USR-01",
-      "implementation_status": "partial"
+      "implementation_status": "verified"
     },
     {
       "id": "USR-02",
