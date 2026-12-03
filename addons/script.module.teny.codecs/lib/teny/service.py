@@ -602,6 +602,7 @@ class Actor(Loading,TextFlow):
         self.pending_resume=None
         if self.prepared:self.prepared.close()
         self.prepared=None;self.plan=None;self.render_time=None
+        self.frame=None;self.offered_frame=None
         self.session=Session(item.get('content_key',''),item.get('revision_key',''),kind=item.get('kind','theatre'))
         if session_id:self.session.session_id=session_id
         self.session.frontend_id=params.get('frontend_id')

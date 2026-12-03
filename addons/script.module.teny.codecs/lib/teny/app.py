@@ -38,7 +38,7 @@ class MainWindow(xbmcgui.WindowXML):
         if ident in BACK:self.app.events.put(('main_back',))
         elif ident==117 and self.getFocusId()==200:self.onClick(106)
 
-class SceneWindow(xbmcgui.WindowXML):
+class SceneWindow(xbmcgui.WindowXMLDialog):
     def onInit(self):
         if getattr(self,'app',None):self.app.events.put(('scene_init',self.session_id))
 
@@ -142,7 +142,7 @@ class App(object):
             if native and operation:operation()
             while self.running and not self.monitor.abortRequested():
                 self.client.pump()
-                owner=self.scene or self.window
+                owner=self.overlay or self.scene or self.window
                 if owner and ui_launch.poll(owner,self.frontend_id):self.show_settings()
                 while True:
                     try:event=self.events.get_nowait()
@@ -166,20 +166,18 @@ class App(object):
         self.exit_to_kodi=self.native_ui
 
     def close_ui(self):
-        ui_launch.release(self.scene or self.window,self.frontend_id,xbmcgui)
+        ui_launch.release(self.overlay or self.scene or self.window,self.frontend_id,xbmcgui)
         try:self.client.sync('frontend.close',{'frontend_id':self.frontend_id},timeout=5)
         except Exception:pass
         scene=self.scene;home=self.exit_to_kodi;self.exit_to_kodi=False
         for window in (self.updates_window,self.overlay,self.window):
             if window:window.app=None;window.close()
         if scene:scene.app=None
+        if scene:scene.close()
         if home:
-            # Window.close() activates the previous media browser, which can
-            # open Kodi's Busy dialog while reloading. Activate Home directly:
-            # Kodi deinitializes Scene; dropping its inactive wrapper then
-            # disposes it without activating the previous window again.
+            # Scene is a dialog: close it before activating another window.
+            # The underlying catalogue stays active throughout the close.
             xbmc.executebuiltin('ActivateWindow(Home)',True)
-        elif scene:scene.close()
         self.updates_window=self.overlay=self.scene=self.window=None
         self.surface=self.white_surface=None
         self.client.close()
@@ -204,6 +202,7 @@ class App(object):
         elif kind=='overlay_init':
             self.overlay.getControl(400).setVisible(False)
             if len(event)>2:self.overlay_window_id=event[2]
+            ui_launch.publish(self.overlay,self.frontend_id,ident=self.overlay_window_id)
         elif kind=='updates_init':
             self.updates_window.getControl(502).setLabel(self.tr('open_kodi'));self.updates_window.getControl(503).setLabel(self.tr('advanced'));self.updates_window.getControl(504).setLabel(self.tr('back'))
             self.updates_window.setFocusId(502)
@@ -600,6 +599,7 @@ class App(object):
         if not self.accept_snapshot(state):return
         self.state=state
         if state.get('phase')=='closed':self.leave_stage();return
+        self.scene.getControl(219).setVisible(state.get('kind') in ('figure','lesson'))
         if state.get('white_field'):
             if self.white_surface is None:
                 self.white_surface=xbmcgui.ControlImage(0,0,1920,1080,os.path.join(self.path,'resources/media/white.png'))
@@ -1529,7 +1529,7 @@ class App(object):
 
     def leave_stage(self,replacing=False):
         if not self.scene:return
-        ui_launch.release(self.scene,self.frontend_id,xbmcgui);self.scene.app=None;self.overlay.app=None
+        ui_launch.release(self.overlay or self.scene,self.frontend_id,xbmcgui);self.scene.app=None;self.overlay.app=None
         self.overlay.close();self.scene.close();self.scene=self.overlay=self.surface=self.white_surface=None;self.frame_key=None
         self.caption_surface=None;self.caption_image_key=None
         self.active_session=None;self.pending_poll=False;self.panel_open_last=False;self.last_error=None

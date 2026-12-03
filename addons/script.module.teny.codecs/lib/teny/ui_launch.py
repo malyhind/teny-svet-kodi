@@ -19,8 +19,8 @@ def refresh_home(host):
 def api(gui):
     if gui is None:import xbmcgui;return xbmcgui
     return gui
-def publish(window,owner,gui=None):
-    gui=api(gui);window.setProperty(OWNER,owner);ident=gui.getCurrentWindowId()
+def publish(window,owner,gui=None,ident=None):
+    gui=api(gui);window.setProperty(OWNER,owner);ident=gui.getCurrentWindowId() if ident is None else ident
     if gui.Window(ident).getProperty(OWNER)!=owner:return False
     gui.Window(10000).setProperty(REGISTRY,json.dumps({'window':ident,'owner':owner}));return True
 def request_settings(gui=None):

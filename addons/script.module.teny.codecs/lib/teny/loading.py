@@ -76,8 +76,10 @@ class Loading(object):
         item=dict(item,**context)
         self.prefs.bind_item(item,self.catalog.namespace())
         if item.get('bundle') and item.get('copy_id'):item['bundle']=self.registry.receipt(item['copy_id'],self.catalog.scope)
-        elif item.get('ownership')=='user-source':
-            item['path']=item.get('managed_uri') or item.get('uri');item['import_id']=item.get('id')
+        elif item.get('ownership') in ('bundled','user-source'):
+            # These copy URIs name source files, not managed bundle folders.
+            item['path']=item.get('managed_uri') or item.get('uri') or item.get('path')
+            if item.get('ownership')=='user-source':item['import_id']=item.get('id')
         return item
     def compatible_voices(self,item=None,offers=None):
         item=item or self.current or {};metadata=item

@@ -173,6 +173,9 @@ class Catalog(object):
         if item.get('_scope_id') not in (None,self.scope) or info.get('scope_id') not in (None,self.scope):return None
         item.update({k:v for k,v in row.items() if k not in ('metadata_json','provenance_json')})
         item['managed_uri']=row['uri'];item.pop('path',None)
+        # A saved copy may share release metadata with an installed source file.
+        # Its receipt belongs only to that copy's provenance.
+        item.pop('bundle',None)
         if info.get('bundle'):item['bundle']=info['bundle']
         if 'available_voices' in info:item['available_voices']=info['available_voices']
         return item
