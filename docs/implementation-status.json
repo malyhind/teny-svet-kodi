@@ -1,9 +1,10 @@
 {
   "schema": 1,
+  "functional_version": "1.0.1",
   "requirements": [
     {
       "id": "APP-01",
-      "implementation_status": "in-progress"
+      "implementation_status": "verified"
     },
     {
       "id": "APP-02",
@@ -11,7 +12,7 @@
     },
     {
       "id": "APP-03",
-      "implementation_status": "in-progress"
+      "implementation_status": "verified"
     },
     {
       "id": "APP-04",
@@ -383,7 +384,7 @@
     },
     {
       "id": "DELIVERY-01",
-      "implementation_status": "in-progress"
+      "implementation_status": "verified"
     },
     {
       "id": "PUB-01",
@@ -391,7 +392,7 @@
     },
     {
       "id": "PUB-02",
-      "implementation_status": "in-progress"
+      "implementation_status": "verified"
     },
     {
       "id": "PUB-03",
@@ -579,7 +580,7 @@
     },
     {
       "id": "USR-01",
-      "implementation_status": "in-progress"
+      "implementation_status": "verified"
     },
     {
       "id": "USR-02",
@@ -591,11 +592,11 @@
     },
     {
       "id": "USR-04",
-      "implementation_status": "in-progress"
+      "implementation_status": "verified"
     },
     {
       "id": "USR-05",
-      "implementation_status": "in-progress"
+      "implementation_status": "verified"
     },
     {
       "id": "USR-06",
@@ -611,7 +612,7 @@
     },
     {
       "id": "USR-09",
-      "implementation_status": "in-progress"
+      "implementation_status": "verified"
     },
     {
       "id": "USR-10",
