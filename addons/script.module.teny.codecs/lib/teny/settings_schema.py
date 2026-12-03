@@ -91,7 +91,7 @@ CATEGORIES = [
                           ('action', 'catalog_theatre'), ('action', 'catalog_hands'),
                           'adult_access', 'auto_update_installed', ('action', 'refresh_catalogue')]),
     ('network', ['online', ('action', 'network')]),
-    ('storage', [('action', 'read_folder'), ('action', 'save_folder'),
+    ('storage', [('action', 'jobs'), ('action', 'read_folder'), ('action', 'save_folder'),
                  'temp_budget', 'saved_budget', 'protect_favorites',
                  ('action', 'cleanup'), ('action', 'cleanup_covers')]),
     ('news', ['news_on_home', ('action', 'news')]),
@@ -103,6 +103,7 @@ CATEGORIES = [
 
 
 def label(key):
+    if key == 'jobs':return 'download_queue'
     if key in ('temp_budget', 'saved_budget'):return key + '_mib'
     if key == 'ui_language':return 'language'
     if key.startswith('voice_mode_'):return 'voice'

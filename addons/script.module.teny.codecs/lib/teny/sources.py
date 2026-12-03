@@ -40,6 +40,26 @@ def site_package(item,base):
     require(positive_integer(media.get('size_bytes')) and positive_integer(media.get('revision')),'source.site_media')
     return dict(media,url=remote_url(path,base))
 
+def pdf_only(item):
+    """Use the same declared alternatives as resolve, without network probing."""
+    def pdf(value):return unquote(urlsplit(text(value or '')).path).lower().endswith('.pdf')
+    # A validated saved/bundled package is usable even when its provenance
+    # refers to a PDF original. Do not hide its prepared local images.
+    for name in ('managed_uri','path','download_url'):
+        if item.get(name):return pdf(item[name])
+    playback=item.get('playback') or {}
+    url=item.get('url') or '';path=unquote(urlsplit(url).path).lower()
+    if path.endswith(('.cbz','.zip')+VIDEO_EXTENSIONS):return False
+    frames=playback.get('frames') or playback.get('voice_frames') or []
+    movie=playback.get('video')
+    if frames and not any(pdf(frame) for frame in frames):return False
+    if movie and not pdf(movie):return False
+    if item.get('source')!='rgdb' and not pdf(url) and not (frames and any(pdf(frame) for frame in frames)) and not (movie and pdf(movie)):return False
+    try:
+        reserve=site_package(item,'https://tenireel.ru')
+        return not reserve or pdf(reserve['url'])
+    except TenyError:return True
+
 class Gallery(HTMLParser):
     VOID=set(('area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'))
     def __init__(self,base):
@@ -61,6 +81,7 @@ class Gallery(HTMLParser):
             if self.active is not None and len(self.stack)<=self.active:self.active=None
 
 def resolve(item,fetcher,base,cancel=None,video=False):
+    require(not pdf_only(item),'format.pdf_not_supported')
     playback=item.get('playback') or {};require(isinstance(playback,dict),'catalog.metadata')
     url=remote_url(item['url'],base) if item.get('url') else None
     fallback=site_package(item,base)

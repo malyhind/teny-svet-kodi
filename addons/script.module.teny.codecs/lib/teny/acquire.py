@@ -63,6 +63,8 @@ class Acquirer(object):
         from .offers import DATASETS
         self.offered=offers.items(tuple(DATASETS)) if offers else []
     def create(self,item,root_spec,mode='open',options=None,cancel=None,progress=None,checkpoint=None,staging=None):
+        from .sources import pdf_only
+        require(not pdf_only(item),'format.pdf_not_supported')
         space=getattr(self,'saved_space',None)
         if mode=='save' and space:
             with space.writer:return self._create(item,root_spec,mode,options,cancel,progress,checkpoint,staging)

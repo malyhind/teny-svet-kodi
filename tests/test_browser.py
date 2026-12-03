@@ -45,8 +45,8 @@ class NativeBrowserContract(unittest.TestCase):
         return json.loads(module.parameters(url.split('?',1)[1])['query'])
     def test_root_contains_navigation_not_works_or_service_commands(self):
         self.browser().run();labels=[row[1].values['label'] for row in self.plugin.rows]
-        for key in ['film','slides','theatre','hands','continue','favorites','downloaded','files','jobs','search','exit_addon']:self.assertIn(self.ui.tr(key),labels)
-        for key in ['tools','settings','updates']:self.assertNotIn(self.ui.tr(key),labels)
+        for key in ['film','slides','theatre','hands','continue','favorites','downloaded','files','search']:self.assertIn(self.ui.tr(key),labels)
+        for key in ['tools','settings','updates','jobs','exit_addon']:self.assertNotIn(self.ui.tr(key),labels)
         self.assertTrue(all(row[1].values['teny.row_role']!='work' for row in self.plugin.rows))
         self.assertTrue(all(row[2] for row in self.plugin.rows[:4]));self.assertEqual(self.plugin.content,'files');self.assertFalse(self.plugin.calls[-1][1]['cacheToDisc'])
         self.assertIsNone(self.ui.window);self.assertFalse(self.builtins)

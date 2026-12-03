@@ -24,7 +24,7 @@ def resource():
                 attributes = dict(type='action', label=str(ids[label(key)]),
                                   action='RunScript(script.teny.svet,setting,' + key + ')')
                 if key == 'unlock_settings':attributes['visible'] = '!' + enabled
-                elif key not in ('info', 'project_site', 'application_site', 'project_channel', 'sources', 'licenses', 'news'):attributes['enable'] = enabled
+                elif key not in ('info', 'project_site', 'application_site', 'project_channel', 'sources', 'licenses', 'news', 'jobs'):attributes['enable'] = enabled
             else:
                 field = BY_KEY[row];key, kind, choices, names, unit = field
                 attributes = dict(id=PREFIX + key, type=kind, label=str(ids[label(key)]),

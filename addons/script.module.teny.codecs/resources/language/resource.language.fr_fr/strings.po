@@ -1988,3 +1988,8 @@ msgstr "Limite du cache temporaire (MiB)"
 msgctxt "#32492"
 msgid "Downloaded content limit (MiB)"
 msgstr "Limite du contenu téléchargé (MiB)"
+
+#. teny-key: download_queue
+msgctxt "#32493"
+msgid "Downloads and tasks"
+msgstr "Téléchargements et tâches"

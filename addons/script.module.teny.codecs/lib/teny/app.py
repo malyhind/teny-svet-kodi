@@ -365,7 +365,7 @@ class App(object):
 
     def library_menu(self,position):
         item=self.items[position] if 0<=position<len(self.items) else None
-        keys=(['filters'] if self.route in ('library','search') else [])+['files','settings','updates','refresh','jobs','news','exit_addon']
+        keys=(['filters'] if self.route in ('library','search') else [])+['files','settings','updates','refresh','news']
         if item and item.get('content_key') and item.get('route')!='news':keys.insert(0,'card_actions')
         heading=self.tr('more')+(' · '+item.get('title','') if item and item.get('content_key') else '')
         selected=xbmcgui.Dialog().select(heading,[self.tr(k) for k in keys])
@@ -377,9 +377,7 @@ class App(object):
         elif key=='updates':self.show_updates()
         elif key=='filters':self.filter_dialog()
         elif key=='refresh':self.client.submit('catalog.refresh',callback=lambda value,error:self.error(error) if error else xbmcgui.Dialog().notification(self.tr('library'),self.tr('loading')))
-        elif key=='jobs':self.show_jobs()
         elif key=='news':self.news_list()
-        elif key=='exit_addon':self.request_exit()
 
     def choose_collection(self):
         selected=xbmcgui.Dialog().select(self.tr('collection'),[self.tr('all_works'),self.tr('kids')],preselect=1 if self.query.get('collection')=='kids' else 0)
@@ -433,14 +431,14 @@ class App(object):
     def show_jobs(self):
         try:jobs=self.client.sync('jobs')
         except Exception as error:return self.error(error)
-        if not jobs:xbmcgui.Dialog().ok(self.tr('jobs'),self.tr('no_jobs'));return
+        if not jobs:xbmcgui.Dialog().ok(self.tr('download_queue'),self.tr('no_jobs'));return
         labels=[]
         for job in jobs:
             progress=str(int(job['done']*100/job['total']))+'%' if job.get('total') else str(job.get('done',0))
             state=self.tr(job['state'])
             if state==job['state']:state=self.tr('failed' if job.get('error') else 'preparing')
             labels.append(error_ui.job_label(job['kind'],self.tr)+' · '+state+' · '+progress)
-        selected=xbmcgui.Dialog().select(self.tr('jobs'),labels)
+        selected=xbmcgui.Dialog().select(self.tr('download_queue'),labels)
         if selected>=0:
             job=jobs[selected]
             if job['state'] in ('queued','running'):
@@ -449,7 +447,7 @@ class App(object):
                 options=['retry','info']
                 if (job.get('error') or {}).get('code','').startswith('storage.') and job.get('plan',{}).get('root',{}).get('uri'):options+=['save_internal','configure_storage']
                 if job.get('plan',{}).get('staging_bundle'):options.append('discard_download')
-                choice=xbmcgui.Dialog().select(self.tr('jobs'),[self.tr(k) for k in options]);key=options[choice] if choice>=0 else None
+                choice=xbmcgui.Dialog().select(self.tr('download_queue'),[self.tr(k) for k in options]);key=options[choice] if choice>=0 else None
                 if key in ('retry','save_internal'):
                     params={'job_id':job['id']}
                     if key=='save_internal':
@@ -911,8 +909,13 @@ class App(object):
         if kind in ('hands','lesson','figure'):options+=['view_hands','view_shadow','white']
         if kind in ('theatre','hands','lesson','figure'):options.append('light')
         if (self.state.get('current') or self.current_item).get('content_key'):options.append('copies')
-        if (self.state.get('current') or self.current_item).get('content_key'):options.append('card_actions')
-        options+=['info','settings','exit_addon']
+        current=self.state.get('current') or self.current_item
+        if current.get('content_key'):
+            options+=['favorite','download']
+            if current.get('update_available'):options.append('update_work')
+            if current.get('kind')!='slides':options.append('voice')
+            if current.get('ownership') in ('managed-temp','managed-saved'):options.append('delete')
+        options+=['info','settings']
         def operation():return xbmcgui.Dialog().select(self.tr('more'),[self.tr(k) for k in options])
         index=self.modal('more',operation)
         if index<0:return
@@ -928,11 +931,8 @@ class App(object):
         elif key=='light':self.light_dialog()
         elif key=='info':self.info(self.state.get('current') or self.current_item)
         elif key=='copies':self.show_copies(self.state.get('current') or self.current_item,from_viewer=True)
-        elif key=='card_actions':self.modal('material',lambda:self.card_actions(self.state.get('current') or self.current_item))
+        elif key in ('favorite','download','update_work','voice','delete'):self.modal('material',lambda:self.card_action(key,current))
         elif key=='settings':self.show_settings()
-        elif key=='exit_addon':
-            if self.native_ui:xbmc.executebuiltin('Dialog.Close(selectdialog,true)',True)
-            self.request_exit()
 
     def light_dialog(self):
         styles=['white','warm','theatrical','inverse'];session=self.active_session;selected=0
@@ -1183,7 +1183,7 @@ class App(object):
         allowed=set(row[1] for category,rows in CATEGORIES for row in rows if isinstance(row,tuple) and row[0]=='action')
         require(key in allowed,'ui.invalid_route')
         self.settings_cursors={};self.refresh_settings()
-        if key not in ('info','project_site','application_site','project_channel','sources','licenses','news'):
+        if key not in ('info','project_site','application_site','project_channel','sources','licenses','news','jobs'):
             if not self.authorize_settings():return
             xbmcgui.Window(10000).setProperty(ACCESS,'true')
         if key=='unlock_settings':return
@@ -1201,6 +1201,7 @@ class App(object):
         elif key=='refresh_catalogue':self.client.submit('catalog.refresh',callback=self.loading_result)
         elif key=='network':self.network_settings()
         elif key in ('read_folder','save_folder'):self.choose_storage_folder(key)
+        elif key=='jobs':self.show_jobs()
         elif key in ('cleanup','cleanup_covers'):
             question='cleanup_covers_confirm' if key=='cleanup_covers' else 'cleanup_confirm'
             if xbmcgui.Dialog().yesno(self.tr(key),self.tr(question)):

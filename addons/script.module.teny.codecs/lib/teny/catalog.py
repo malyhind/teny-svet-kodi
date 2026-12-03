@@ -11,6 +11,7 @@ from .compat import text,json_bytes,atomic_write,urljoin,makedirs,replace
 from .errors import require,TenyError
 from .identity import archive_key,archive_revision,key
 from .policy import item_topics,TOPICS,topic_id
+from .sources import pdf_only
 
 SOUND_TYPES=('archive','authored','reviewed_synthesis','machine','unknown')
 
@@ -77,7 +78,7 @@ class Catalog(object):
         for row in self.db.query("SELECT works.content_key,works.kind,releases.metadata_json,releases.revision_key,copies.uri,copies.copy_id,copies.ownership,copies.state,copies.root_id,copies.provenance_json FROM works JOIN releases USING(content_key) JOIN copies USING(release_key) WHERE copies.state IN ('ready','viewable') AND copies.ownership!='bundled'"):
             data=self.local_item(row)
             if data is not None:result.append(data)
-        return [dict(i,source_available=False) if i.get('copy_id') in self.unavailable_copies else i for i in result]
+        return [dict(i,source_available=False) if i.get('copy_id') in self.unavailable_copies else i for i in result if not pdf_only(i)]
 
     def preference(self,item):
         local=bool(item.get('managed_uri') or item.get('path') or item.get('bundled'))
@@ -91,7 +92,7 @@ class Catalog(object):
         if before!=self.unavailable_copies:self.availability_revision+=1
 
     def decorate(self,item):
-        candidates=[i for i in (self.offers.items() if self.offers else []) if i.get('content_key')==item.get('content_key') and not i.get('unsupported_features') and self.policy.allowed(i)]
+        candidates=[i for i in (self.offers.items() if self.offers else []) if i.get('content_key')==item.get('content_key') and not i.get('unsupported_features') and not pdf_only(i) and self.policy.allowed(i)]
         latest=max(candidates,key=lambda i:version_order(i.get('version'))) if candidates else None
         if latest and version_order(latest.get('version'))<=version_order(item.get('version')):latest=None
         return self.editions.decorate(item,latest,item.get('version') if item.get('managed_uri') or item.get('path') or item.get('bundled') else None)
@@ -128,7 +129,7 @@ class Catalog(object):
         shelf=query.get('view')
         require(shelf in (None,'favorites','downloaded'),'catalog.invalid_setting')
         result=self.shelf(shelf) if shelf else self.package_items()
-        result=self.policy.filter([voices.decorate(i) for i in result if i.get('kind') not in ('voice','film-voice') and not i.get('unsupported_features')],query.get('collection'))
+        result=self.policy.filter([voices.decorate(i) for i in result if i.get('kind') not in ('voice','film-voice') and not i.get('unsupported_features') and not pdf_only(i)],query.get('collection'))
         # Keep the latest compatible package on a general card; exact versions remain in copies.
         result.sort(key=self.preference,reverse=True)
         seen=set();output=[]
@@ -178,7 +179,7 @@ class Catalog(object):
         item.pop('bundle',None)
         if info.get('bundle'):item['bundle']=info['bundle']
         if 'available_voices' in info:item['available_voices']=info['available_voices']
-        return item
+        return None if pdf_only(item) else item
 
     def copies(self,content_key,edition_id=None):
         rows=self.db.query('SELECT copies.*,releases.content_key,releases.revision_key,releases.metadata_json,releases.version,works.kind FROM copies JOIN releases USING(release_key) JOIN works USING(content_key) WHERE content_key=?',(content_key,))
@@ -198,7 +199,7 @@ class Catalog(object):
                     item.update(ownership='remote',state='remote');result.append(item)
         for item in self.bundled:
             if item.get('content_key')==content_key and self.policy.allowed(item) and not any(i.get('copy_id')==item.get('copy_id') for i in result):result.append(dict(item,state='ready',ownership='bundled'))
-        return [self.editions.decorate(i) for i in result]
+        return [self.editions.decorate(i) for i in result if not pdf_only(i)]
 
     def find(self,content_key,revision_key=None,copy_id=None):
         choices=[]
@@ -210,7 +211,7 @@ class Catalog(object):
             choices.extend(dict(item) for item in (self.offers.items() if self.offers else []) if item['content_key']==content_key)
             archive=self.archive();item=archive.find(content_key) if archive else None
             if item:choices.append(item)
-        choices=[i for i in choices if (not copy_id or i.get('copy_id')==copy_id) and (not revision_key or i.get('revision_key')==revision_key)]
+        choices=[i for i in choices if not pdf_only(i) and (not copy_id or i.get('copy_id')==copy_id) and (not revision_key or i.get('revision_key')==revision_key)]
         if choices:
             if copy_id or revision_key:
                 item=sorted(choices,key=self.preference,reverse=True)[0];require(self.policy.allowed(item),'policy.denied')
@@ -297,12 +298,17 @@ class ArchiveIndex(object):
                 if query.get('source') and item['source']!=query['source']:
                     selected=con.execute('SELECT '+self.COPY_FIELDS+' FROM copies c JOIN editions e ON e.id=c.edition_id WHERE e.id=? AND c.source=? ORDER BY c.position LIMIT 1',(item['edition_id'],query['source'])).fetchone()
                     if selected:item=self.item(selected)
+                if pdf_only(item):
+                    candidates=(self.item(candidate) for candidate in con.execute('SELECT '+self.COPY_FIELDS+' FROM copies c JOIN editions e ON e.id=c.edition_id WHERE e.id=? ORDER BY c.position',(item['edition_id'],)))
+                    item=next((candidate for candidate in candidates if not pdf_only(candidate) and (not query.get('source') or candidate['source']==query['source'])),None)
+                    if item is None:continue
                 if voices:
                     item=voices.decorate(item)
                     sound_query={name:query[name] for name in ('with_sound','sound_types') if name in query}
                     if sound_query and not matches(item,sound_query) and item['edition_id'] in voices.editions:
                         for candidate in con.execute('SELECT '+self.COPY_FIELDS+' FROM copies c JOIN editions e ON e.id=c.edition_id WHERE e.id=? ORDER BY c.position',(item['edition_id'],)):
                             candidate=voices.decorate(self.item(candidate))
+                            if pdf_only(candidate):continue
                             if query.get('source') and candidate.get('source')!=query['source']:continue
                             if policy.allowed(candidate,query.get('collection')) and matches(candidate,query):item=candidate;break
                 if not policy.allowed(item,query.get('collection')) or not matches(item,query):continue
@@ -313,7 +319,7 @@ class ArchiveIndex(object):
 
     def copies(self,edition):
         con=self.connection()
-        try:return [self.item(r) for r in con.execute('SELECT '+self.COPY_FIELDS+' FROM copies c JOIN editions e ON e.id=c.edition_id WHERE e.id=? ORDER BY c.position',(edition,))]
+        try:return [item for item in (self.item(r) for r in con.execute('SELECT '+self.COPY_FIELDS+' FROM copies c JOIN editions e ON e.id=c.edition_id WHERE e.id=? ORDER BY c.position',(edition,))) if not pdf_only(item)]
         finally:con.close()
     def find(self,content_key):
         con=self.connection();selected=None
@@ -322,7 +328,8 @@ class ArchiveIndex(object):
                 if archive_key(self.namespace,row['kind'],row['id'],row['key'])==content_key:selected=row['key'];break
             if selected:
                 row=con.execute('SELECT '+self.COPY_FIELDS+' FROM copies c JOIN editions e ON e.id=c.edition_id WHERE c.key=?',(selected,)).fetchone()
-                return self.item(row)
+                item=self.item(row)
+                return None if pdf_only(item) else item
         finally:con.close()
 
 class CatalogRefresh(object):

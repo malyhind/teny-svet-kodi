@@ -545,8 +545,16 @@ class Actor(Loading,TextFlow):
                 else:con.execute('INSERT INTO favorites VALUES(?,?)',(ck,str(time.time())))
             return not bool(found)
         if method=='history':
+            from .sources import pdf_only
             rows=self.db.query('SELECT history.*,works.kind,releases.metadata_json FROM history JOIN works USING(content_key) JOIN releases ON releases.content_key=history.content_key AND releases.revision_key=history.revision_key ORDER BY updated_utc DESC')
-            rows=[row for row in rows if self.policy.allowed(dict(json.loads(row['metadata_json']),kind=row['kind']))]
+            def visible(row):
+                item=dict(json.loads(row['metadata_json']),kind=row['kind'])
+                if pdf_only(item):
+                    if not row.get('copy_id'):return False
+                    try:item=self.catalog.find(row['content_key'],row['revision_key'],row['copy_id'])
+                    except TenyError:return False
+                return self.policy.allowed(item)
+            rows=[row for row in rows if visible(row)]
             if params.get('artwork'):
                 seen=set()
                 for row in rows:

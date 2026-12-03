@@ -118,12 +118,22 @@ class UserInterfaceContract(unittest.TestCase):
         a=self.app;self.stage();a.request_exit()
         with patch.object(module.xbmc,'executebuiltin',side_effect=lambda name:Window.events.append(name),create=True):a.close_ui()
         self.assertEqual(Window.events[0],'frontend.close');self.assertEqual(Window.events[-1],'client.close');self.assertNotIn('Quit',Window.events)
-    def test_library_and_viewer_menus_offer_only_return_to_kodi(self):
-        a=self.app;a.render_home();Dialog.answers=[6];a.library_menu(0)
-        self.assertFalse(a.running);self.assertEqual(Dialog.messages[-1][1][-1],a.tr('exit_addon'))
-        self.assertEqual(len(Dialog.messages[-1][1]),7)
-        a.running=True;self.stage();a.state={'kind':'video','unit_count':0};Dialog.answers=[2];a.more_dialog()
-        self.assertFalse(a.running);self.assertEqual(Dialog.messages[-1][1],[a.tr('info'),a.tr('settings'),a.tr('exit_addon')])
+    def test_library_and_viewer_menus_leave_exit_to_standard_back(self):
+        a=self.app;a.render_home();Dialog.answers=[-1];a.library_menu(0)
+        self.assertTrue(a.running);self.assertNotIn(a.tr('exit_addon'),Dialog.messages[-1][1])
+        self.assertNotIn(a.tr('jobs'),Dialog.messages[-1][1])
+        self.stage();a.state={'kind':'video','unit_count':0};Dialog.answers=[-1];a.more_dialog()
+        self.assertTrue(a.running);self.assertEqual(Dialog.messages[-1][1],[a.tr('info'),a.tr('settings')])
+    def test_viewer_material_actions_are_direct_and_do_not_repeat_copy_or_info(self):
+        a=self.app;self.stage();a.state={'kind':'theatre','unit_count':2,'current':{'kind':'theatre','content_key':'work','ownership':'managed-saved'}}
+        Dialog.answers=[-1];a.more_dialog();labels=Dialog.messages[-1][1]
+        for key in ('favorite','download','voice','delete','copies','info'):self.assertEqual(labels.count(a.tr(key)),1)
+        for key in ('card_actions','exit_addon'):self.assertNotIn(a.tr(key),labels)
+    def test_download_queue_remains_accessible_in_native_storage_without_a_new_pin_gate(self):
+        a=self.app;opened=[];a.authorize_settings=lambda:(_ for _ in ()).throw(AssertionError('Queue must retain its prior access policy'))
+        a.show_jobs=lambda:opened.append('jobs');a.native_setting_action('jobs');self.assertEqual(opened,['jobs'])
+        from teny.settings_schema import CATEGORIES
+        self.assertIn(('action','jobs'),dict(CATEGORIES)['storage'])
     def test_back_cancels_preparing_level_without_also_exiting_root(self):
         a=self.app;a.open_item({'path':'/first','content_key':'first'});a.back();self.assertTrue(a.running);self.assertIsNone(a.opening)
         self.assertEqual(self.client.calls[-1][:2],('frontend.close',{'frontend_id':a.frontend_id}))
@@ -296,7 +306,8 @@ class UserInterfaceContract(unittest.TestCase):
     def test_current_card_name_and_all_removed_toolbar_commands_are_in_more(self):
         self.app.items=[{'content_key':'work','title':'Selected work'}];self.app.library_menu(0)
         title,labels=Dialog.messages[-1];self.assertIn('Selected work',title)
-        for key in ['files','settings','updates','card_actions','exit_addon']:self.assertIn(self.app.tr(key),labels)
+        for key in ['files','settings','updates','card_actions']:self.assertIn(self.app.tr(key),labels)
+        self.assertNotIn(self.app.tr('exit_addon'),labels)
     def test_native_configure_uses_localized_categories_and_direct_native_controls(self):
         root=ET.parse(os.path.join(ROOT,'addons/script.teny.svet/resources/settings.xml')).getroot()
         self.assertGreater(len(root.findall('category')),1)
@@ -361,7 +372,8 @@ class UserInterfaceContract(unittest.TestCase):
         token=a.window.getControl(200).items[0].values['teny_action']
         a.set_collection('kids');a.click(200,0,token);self.assertFalse(any(m=='open' for m,p,c in self.client.calls))
         a.click(106,0,token);self.assertNotIn(a.tr('card_actions'),Dialog.messages[-1][1])
-        for key in ['files','settings','exit_addon']:self.assertIn(a.tr(key),Dialog.messages[-1][1])
+        for key in ['files','settings']:self.assertIn(a.tr(key),Dialog.messages[-1][1])
+        self.assertNotIn(a.tr('exit_addon'),Dialog.messages[-1][1])
     def test_current_screen_card_token_opens_its_section(self):
         a=self.app;a.render_home();token=a.window.getControl(200).items[0].values['teny_action']
         a.click(200,0,token);self.assertEqual(a.kind,'film');self.assertEqual(a.route,'library')

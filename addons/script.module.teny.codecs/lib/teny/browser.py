@@ -212,13 +212,11 @@ class Browser(object):
         for view in ['continue','favorites','downloaded']:
             self.row(self.tr(view),location('list',{'view':view}),True)
         self.command('files')
-        self.command('jobs')
         self.command('search')
         news=self.ui.client.sync('news.list')
         if self.ui.settings.get('news_on_home',True) and news.get('items'):
             unread=set(news.get('unread',[]))
             self.row(('● ' if unread else '')+self.tr('news'),location('news_page'),True,description=news['items'][0]['title'])
-        self.command('exit_addon','exit')
         self.finish(self.tr('home'))
     def enter_query(self):
         kind=self.query.get('kind')

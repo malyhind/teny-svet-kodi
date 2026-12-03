@@ -47,6 +47,7 @@
     <setting type="action" label="32253" action="RunScript(script.teny.svet,setting,network)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
   </category>
   <category label="32339">
+    <setting type="action" label="32493" action="RunScript(script.teny.svet,setting,jobs)" />
     <setting type="action" label="32296" action="RunScript(script.teny.svet,setting,read_folder)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
     <setting type="action" label="32312" action="RunScript(script.teny.svet,setting,save_folder)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
     <setting id="teny.temp_budget" type="number" label="32491" default="512" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />

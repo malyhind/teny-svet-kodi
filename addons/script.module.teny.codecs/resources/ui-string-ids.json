@@ -398,6 +398,7 @@
     "online_access": 32489,
     "apply_filters": 32490,
     "temp_budget_mib": 32491,
-    "saved_budget_mib": 32492
+    "saved_budget_mib": 32492,
+    "download_queue": 32493
   }
 }
