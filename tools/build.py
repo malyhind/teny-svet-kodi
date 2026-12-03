@@ -63,8 +63,8 @@ def manifest(ident,version,python_api=None,module_version=None,desktop=False,pla
         requires=ET.SubElement(addon,'requires');ET.SubElement(requires,'import',addon='xbmc.python',version=python_api)
         if ident!='script.module.teny.codecs':ET.SubElement(requires,'import',addon='script.module.teny.codecs',version=module_version)
         elif desktop:ET.SubElement(requires,'import',addon=PROVIDER_ID,version=provider_version())
-        if ident=='script.teny.svet':
-            ET.SubElement(requires,'import',addon='service.teny.svet',version=module_version)
+        if ident=='script.teny.svet':ET.SubElement(requires,'import',addon='service.teny.svet',version=module_version)
+        if ident in ('script.teny.svet','service.teny.svet'):
             ET.SubElement(requires,'import',addon='service.teny.gateway',version='1.0.0')
     if ident=='script.teny.svet':
         plugin=ET.SubElement(addon,'extension',point='xbmc.python.pluginsource',library='browser.py');ET.SubElement(plugin,'provides').text='video image'

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <addons>
-  <addon id="script.module.teny.codecs" name="Тени и свет: общие модули" version="1.0.3" provider-name="Тени и свет">
+  <addon id="script.module.teny.codecs" name="Тени и свет: общие модули" version="1.0.5" provider-name="Тени и свет">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
     </requires>
@@ -12,7 +12,7 @@
       <license>MIT AND Apache-2.0 AND BSD-3-Clause AND Unicode-3.0 AND OFL-1.1</license>
     </extension>
   </addon>
-  <addon id="script.module.teny.codecs" name="Тени и свет: общие модули" version="1.0.3.1" provider-name="Тени и свет">
+  <addon id="script.module.teny.codecs" name="Тени и свет: общие модули" version="1.0.5.1" provider-name="Тени и свет">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
       <import addon="script.module.teny.openmpt" version="1.1.0" />
@@ -43,10 +43,11 @@
       <license>MIT</license>
     </extension>
   </addon>
-  <addon id="service.teny.svet" name="Тени и свет: служба" version="1.0.3" provider-name="Тени и свет">
+  <addon id="service.teny.svet" name="Тени и свет: служба" version="1.0.5" provider-name="Тени и свет">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
-      <import addon="script.module.teny.codecs" version="1.0.3" />
+      <import addon="script.module.teny.codecs" version="1.0.5" />
+      <import addon="service.teny.gateway" version="1.0.0" />
     </requires>
     <extension point="xbmc.service" library="service.py" start="startup" />
     <extension point="xbmc.addon.metadata">
@@ -56,11 +57,11 @@
       <license>MIT</license>
     </extension>
   </addon>
-  <addon id="script.teny.svet" name="Тени и свет" version="1.0.3" provider-name="Тени и свет">
+  <addon id="script.teny.svet" name="Тени и свет" version="1.0.5" provider-name="Тени и свет">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
-      <import addon="script.module.teny.codecs" version="1.0.3" />
-      <import addon="service.teny.svet" version="1.0.3" />
+      <import addon="script.module.teny.codecs" version="1.0.5" />
+      <import addon="service.teny.svet" version="1.0.5" />
       <import addon="service.teny.gateway" version="1.0.0" />
     </requires>
     <extension point="xbmc.python.pluginsource" library="browser.py">

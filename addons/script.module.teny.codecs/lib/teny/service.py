@@ -1165,8 +1165,17 @@ def adopt_gateway(profile,module_root,module_version):
     finally:con.close()
     return endpoint
 
+def wait_for_installation(xbmc,monitor):
+    """Kodi may auto-start a service before its requesting UI addon exists."""
+    required=('script.module.teny.codecs','service.teny.gateway','service.teny.svet','script.teny.svet')
+    while not monitor.abortRequested():
+        if all(xbmc.getCondVisibility('System.HasAddon('+ident+')') for ident in required):return True
+        if monitor.waitForAbort(0.25):return False
+    return False
+
 def run():
     import xbmc,xbmcaddon
+    if not wait_for_installation(xbmc,xbmc.Monitor()):return
     module=xbmcaddon.Addon('script.module.teny.codecs');module_root=translate_path(module.getAddonInfo('path'))
     profile=translate_path('special://profile/addon_data/script.teny.svet');makedirs(profile)
     if not load_json(os.path.join(profile,'gateway.json')):
@@ -1219,6 +1228,11 @@ def run():
         while not monitor.waitForAbort(0.5):pass
     finally:
         if monitor is not None:monitor.close()
-        actor.call('shutdown');actor.thread.join(5);server.shutdown();server.server_close()
+        # A failed Actor cannot answer RPC; cleanup must not depend on one.
+        try:
+            if actor.thread.is_alive():actor.queue.put(Request('shutdown',{}))
+            actor.thread.join(3)
+        finally:
+            server.shutdown();server.server_close();thread.join(0.5)
 
 if __name__=='__main__':run()

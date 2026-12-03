@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "functional_version": "1.0.1",
+  "functional_version": "1.0.2",
   "source_acceptance_complete": true,
   "original_code_license": "MIT",
   "changed_audio_boundary_accepted": true,
@@ -9,5 +9,6 @@
   "own_executable_payloads": 0,
   "third_party_licences_retained": true,
   "native_execution_platform": "macOS",
-  "other_platform_acceptance": "Documentation, source, public ABI and shipped library exports"
+  "other_platform_acceptance": "Documentation, source, public ABI and shipped library exports",
+  "installation_lifecycle_changed_checks_accepted": true
 }
