@@ -40,12 +40,10 @@ class KodiMedia(object):
     def start(self,url,origin=0,video=False,generation=0):
         self.url,self.origin,self.paused=url,origin,False
         self.generation=generation
-        if video:self.player.play(url,windowed=True)
-        else:
-            players=self.rpc('Player.GetPlayers',{'media':'audio'})
-            name=next((p['name'] for p in players if p.get('playsaudio') and not p.get('playsvideo')),None)
-            options={'playername':name} if name else {}
-            self.rpc('Player.Open',{'item':{'file':url},'options':options})
+        # The Python API queues playback and keeps our scene on screen for
+        # audio as well as video. A synchronous RPC can hold the interpreter
+        # while Kodi probes the local Python media server.
+        self.player.play(url,windowed=True)
     def time_ms(self):
         if self.owned():
             try:return self.player.getTime()*1000+self.origin

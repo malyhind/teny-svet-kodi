@@ -14,6 +14,22 @@ def read_index(root,relative):
     require(value.get('schema')==SCHEMA and value.get('root_id')==root.id and value.get('relative')==relative,'storage.invalid_bundle')
     return value
 
+class PortableRoot(Root):
+    """Read an existing bundle folder without changing its external marker."""
+    def __init__(self,path,index):
+        self.uri=path.replace('\\','/').rsplit('/',1)[0];self.remote='://' in self.uri
+        self.id=index['root_id'];self.logical=safe_relative(index['relative']);self.bundle_id=index['bundle_id']
+    def path(self,relative=''):
+        if not relative or relative==self.logical:return self.uri
+        require(relative.startswith(self.logical+'/'),'storage.invalid_bundle')
+        return self.uri+'/'+safe_relative(relative[len(self.logical)+1:])
+    def verify(self):
+        stream=open_vfs(self.uri+'/bundle.json')
+        try:value=json.loads(stream.read().decode('utf8'))
+        finally:stream.close()
+        require(value.get('schema')==SCHEMA and value.get('root_id')==self.id and value.get('bundle_id')==self.bundle_id,'storage.invalid_bundle')
+        return True
+
 class Bundle(object):
     """A worker lease owns only this UUID directory. No database is reachable."""
     def __init__(self,root,relative,index,cache,fetcher=None):
@@ -29,6 +45,14 @@ class Bundle(object):
     def load(cls,uri,root_id,relative,cache,fetcher=None):
         root=Root(uri,root_id);value=read_index(root,relative)
         return cls(root,relative,value,os.path.join(cache,value['bundle_id']),fetcher)
+    @classmethod
+    def portable(cls,path,cache,fetcher=None):
+        stream=open_vfs(path)
+        try:value=json.loads(stream.read().decode('utf8'))
+        finally:stream.close()
+        require(value.get('schema')==SCHEMA,'storage.invalid_bundle');root=PortableRoot(path,value);root.verify()
+        result=cls(root,value['relative'],value,os.path.join(cache,value['bundle_id']),fetcher);result.keep();result.validate(complete=bool(value.get('complete')))
+        return result
     def flush(self):
         with self.lock:self.root.verify();self.root.write(self.relative+'/bundle.json',json_bytes(self.index))
     def asset_lock(self,name):

@@ -52,10 +52,13 @@ def run():
     from .compat import translate_path
     from .compat import monotonic
     from .app import App
+    from .catalog_ui import ArtworkRefresh
+    artwork_refresh=ArtworkRefresh()
 
     class Monitor(xbmc.Monitor):
         dirty = False
         def onSettingsChanged(self):self.dirty = True
+        def onNotification(self,sender,method,data):artwork_refresh.notify(sender,method)
 
     addon = xbmcaddon.Addon('script.teny.svet')
     monitor = Monitor()
@@ -86,6 +89,7 @@ def run():
                 if not opened and monotonic() - refreshed >= 5:
                     mirror.refresh();refreshed = monotonic()
                 was_open = opened
+                artwork_refresh.apply(xbmc)
                 last_failure = None
             except Exception as error:
                 # Domain service may still be starting or restarting. No UI

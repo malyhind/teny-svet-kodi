@@ -26,13 +26,15 @@ def policy(value,current):
         result[key]=sorted(set(topic_id(v) if key in ('shown','hidden','kids_topics') else v for v in values))
     return result
 class CatalogSettings(object):
-    def __init__(self,prefs,access):self.prefs,self.access=prefs,access
+    def __init__(self,prefs,access,resources=None):self.prefs,self.access,self.resources=prefs,access,resources
     def topics(self,kind=None,collection=None):
         kinds=(section(kind),) if kind else KINDS
         result=set()
         for current in kinds:
             rule=self.access.rule(current)
             candidates=rule.get('kids_topics',self.access.defaults['topics']) if collection=='kids' else TOPICS
+            if collection!='kids' and self.resources and self.resources.rubrics.get('items'):
+                candidates=[row['id'] for row in self.resources.rubrics['items'] if current in row.get('sections',[])]
             chosen=set(topic_id(t) for t in rule.get('shown' if rule.get('mode')=='only' else 'hidden',[]))
             for value in candidates:
                 value=topic_id(value)
@@ -44,7 +46,8 @@ class CatalogSettings(object):
         kind=section(kind)
         return {'kind':kind,'entry':entry(self.prefs.get('catalog_entry_'+kind,author={'mode':'all'})),
                 'policy':json.loads(json.dumps(self.access.rule(kind))),
-                'kids_topics':self.access.rule(kind).get('kids_topics',self.access.defaults['topics'])}
+                'kids_topics':self.access.rule(kind).get('kids_topics',self.access.defaults['topics']),
+                'topics':[row['id'] for row in self.resources.rubrics.get('items',[]) if kind in row.get('sections',[])] if self.resources else list(TOPICS)}
     def configure(self,kind,patch):
         self.access.require_settings();kind=section(kind)
         require(isinstance(patch,dict) and set(patch) in (set(['entry']),set(['policy'])),'catalog.invalid_setting')

@@ -22,6 +22,7 @@ class Control(object):
     def getSelectedPosition(self):return self.position
     def selectItem(self,position):self.position=position
     def setLabel(self,value):self.label=value
+    def setPercent(self,value):self.percent=value
     def setText(self,value):self.label=value;self.text_writes+=1
     def setVisible(self,value):self.visible=value
     def setEnabled(self,value):self.enabled=value
@@ -123,12 +124,12 @@ class UserInterfaceContract(unittest.TestCase):
         self.assertTrue(a.running);self.assertNotIn(a.tr('exit_addon'),Dialog.messages[-1][1])
         self.assertNotIn(a.tr('jobs'),Dialog.messages[-1][1])
         self.stage();a.state={'kind':'video','unit_count':0};Dialog.answers=[-1];a.more_dialog()
-        self.assertTrue(a.running);self.assertEqual(Dialog.messages[-1][1],[a.tr('info'),a.tr('settings')])
+        self.assertTrue(a.running);self.assertEqual(Dialog.messages[-1][1],[a.tr('info')])
     def test_viewer_material_actions_are_direct_and_do_not_repeat_copy_or_info(self):
         a=self.app;self.stage();a.state={'kind':'theatre','unit_count':2,'current':{'kind':'theatre','content_key':'work','ownership':'managed-saved'}}
         Dialog.answers=[-1];a.more_dialog();labels=Dialog.messages[-1][1]
-        for key in ('favorite','download','voice','delete','copies','info'):self.assertEqual(labels.count(a.tr(key)),1)
-        for key in ('card_actions','exit_addon'):self.assertNotIn(a.tr(key),labels)
+        for key in ('favorite','download','delete','copies','info'):self.assertEqual(labels.count(a.tr(key)),1)
+        for key in ('card_actions','exit_addon','voice','settings'):self.assertNotIn(a.tr(key),labels)
     def test_download_queue_remains_accessible_in_native_storage_without_a_new_pin_gate(self):
         a=self.app;opened=[];a.authorize_settings=lambda:(_ for _ in ()).throw(AssertionError('Queue must retain its prior access policy'))
         a.show_jobs=lambda:opened.append('jobs');a.native_setting_action('jobs');self.assertEqual(opened,['jobs'])

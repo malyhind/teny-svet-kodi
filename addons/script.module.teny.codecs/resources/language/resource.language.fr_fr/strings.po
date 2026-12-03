@@ -1993,3 +1993,90 @@ msgstr "Limite du contenu téléchargé (MiB)"
 msgctxt "#32493"
 msgid "Downloads and tasks"
 msgstr "Téléchargements et tâches"
+
+msgctxt "#32494"
+msgid "Loading soundtrack"
+msgstr "Chargement de la piste audio"
+
+msgctxt "#32495"
+msgid "Preparing audio"
+msgstr "Préparation du son"
+
+msgctxt "#32496"
+msgid "Projector effects"
+msgstr "Effets du projecteur"
+
+#. teny-key: repeat_frame
+msgctxt "#32497"
+msgid "Repeat frame"
+msgstr "Revoir cette image"
+
+#. teny-key: jump_frame
+msgctxt "#32498"
+msgid "Go to frame"
+msgstr "Aller à une image"
+
+#. teny-key: topic_fables
+msgctxt "#32499"
+msgid "Fables"
+msgstr "Fables"
+
+#. teny-key: topic_parables
+msgctxt "#32500"
+msgid "Parables"
+msgstr "Paraboles"
+
+#. teny-key: topic_medieval-literature
+msgctxt "#32501"
+msgid "Medieval literature"
+msgstr "Littérature médiévale"
+
+#. teny-key: topic_animal-satire
+msgctxt "#32502"
+msgid "Animal satire"
+msgstr "Satire animalière"
+
+#. teny-key: topic_miniatyury
+msgctxt "#32503"
+msgid "Miniatures"
+msgstr "Miniatures"
+
+#. teny-key: topic_komicheskie-miniatyury
+msgctxt "#32504"
+msgid "Comic miniatures"
+msgstr "Miniatures comiques"
+
+#. teny-key: topic_muzykalnye-spektakli
+msgctxt "#32505"
+msgid "Musical performances"
+msgstr "Spectacles musicaux"
+
+#. teny-key: topic_kino-i-pantomima
+msgctxt "#32506"
+msgid "Cinema and mime"
+msgstr "Cinéma et pantomime"
+
+#. teny-key: topic_figury
+msgctxt "#32507"
+msgid "Hand figures"
+msgstr "Figures des mains"
+
+#. teny-key: topic_dvizhenie
+msgctxt "#32508"
+msgid "Movement"
+msgstr "Mouvement"
+
+#. teny-key: topic_etyudy
+msgctxt "#32509"
+msgid "Practice scenes"
+msgstr "Scènes d’exercice"
+
+#. teny-key: topic_svet-i-ekran
+msgctxt "#32510"
+msgid "Light and screen"
+msgstr "Lumière et écran"
+
+#. teny-key: topic_perehody
+msgctxt "#32511"
+msgid "Transitions"
+msgstr "Transitions"

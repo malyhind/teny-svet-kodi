@@ -89,10 +89,16 @@ class Acquirer(object):
             else:
                 url=item.get('download_url') or item.get('package_url')
                 require(url,'catalog.package_url');self._package(bundle,item,remote_url(url,self.base),cancel,progress)
+            resources=getattr(self,'catalog_art',None)
+            if resources:
+                resources.import_bundle(bundle,cancel)
+                if item.get('path') and os.path.basename(item['path'])!='bundle.json':resources.import_adjacent(item['path'],cancel)
             self._dependencies(bundle,cancel,progress)
             for choice in options.get('voices',[]):
                 if not any(v['id']==choice['id'] and v['version']==choice['version'] for v in bundle.index['voices']):self._voice(bundle,choice,cancel,progress,full=mode=='save')
-            if mode=='save':self.complete(bundle,cancel,progress)
+            if mode=='save':
+                if resources:resources.export_bundle(bundle,cancel)
+                self.complete(bundle,cancel,progress)
             else:
                 bundle.index['complete']=bundle.index.get('source_type')!='original' and all(v.get('package') for v in bundle.index['voices'])
                 bundle.index['state']='ready' if bundle.index['complete'] else 'viewable';bundle.flush();bundle.validate(cancel,bundle.index['complete'])
@@ -105,8 +111,10 @@ class Acquirer(object):
         except BaseException:bundle.close();raise
     def _local(self,bundle,item,cancel,progress):
         receipt=item.get('bundle')
-        if receipt:
-            previous=self.reopen(receipt,cancel)
+        portable=item.get('path') and os.path.basename(item['path'])=='bundle.json'
+        if receipt or portable:
+            previous=Bundle.portable(item['path'],self.cache,self.fetcher) if portable else self.reopen(receipt,cancel)
+            require(previous.index['scope_id']==self.fetcher.scope,'storage.wrong_scope')
             try:
                 if item.get('managed_voice_asset'):
                     source=previous.local(item['managed_voice_asset'],cancel);bundle.put('source.package',source,'source',cancel,progress);value=verify_package(source,bundle.index['namespace'],cancel)
@@ -115,7 +123,7 @@ class Acquirer(object):
                 for name,asset in previous.index['assets'].items():
                     bundle.put(name,previous.local(name,cancel),asset['role'],cancel,progress)
                     if asset.get('extension'):bundle.index['assets'][name]['extension']=asset['extension']
-                preserved={k:v for k,v in previous.index.items() if k not in ('bundle_id','root_id','relative','mode','options','budget','assets','state','complete','voices')}
+                preserved={k:v for k,v in previous.index.items() if k not in ('bundle_id','root_id','relative','mode','options','budget','assets','state','complete','voices','archive_enabled')}
                 bundle.index.update(preserved);bundle.index['voices']=[];bundle.flush();return
             finally:previous.close()
         path=item['path'];source=path;temporary=None

@@ -399,6 +399,24 @@
     "apply_filters": 32490,
     "temp_budget_mib": 32491,
     "saved_budget_mib": 32492,
-    "download_queue": 32493
+    "download_queue": 32493,
+    "loading_soundtrack": 32494,
+    "preparing_sound": 32495,
+    "projector_effects": 32496,
+    "repeat_frame": 32497,
+    "jump_frame": 32498,
+    "topic_fables": 32499,
+    "topic_parables": 32500,
+    "topic_medieval-literature": 32501,
+    "topic_animal-satire": 32502,
+    "topic_miniatyury": 32503,
+    "topic_komicheskie-miniatyury": 32504,
+    "topic_muzykalnye-spektakli": 32505,
+    "topic_kino-i-pantomima": 32506,
+    "topic_figury": 32507,
+    "topic_dvizhenie": 32508,
+    "topic_etyudy": 32509,
+    "topic_svet-i-ekran": 32510,
+    "topic_perehody": 32511
   }
 }

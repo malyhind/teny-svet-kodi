@@ -15,7 +15,8 @@ TOPICS={'fairy-tales':'Сказки','prose':'Рассказы и повести
         'literature':'Литература','adults':'Для взрослых','for-adults':'Для взрослых'}
 
 def topic_id(value):
-    return next((key for key,label in TOPICS.items() if label==value),value)
+    value=next((key for key,label in TOPICS.items() if label==value),value)
+    return {'for-adults':'adults','skazki':'fairy-tales','dlya-vzroslyh':'adults'}.get(value,value)
 
 def item_topics(item):
     values=item.get('topics')

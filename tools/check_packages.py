@@ -93,6 +93,13 @@ def check(output=None):
                     for filename in ('language_package.py','ui_resources.py','plurals.py'):
                         assert ident+'/lib/teny/'+filename not in names, 'Cancelled custom language importer in Kodi ZIP'
                     resources=ROOT/'addons/script.module.teny.codecs/resources'
+                    art_prefix=ident+'/resources/catalog-art/'
+                    artwork=json.loads(archive.read(art_prefix+'index.json'))
+                    assert not artwork.get('collections'), 'Collections must be received from their catalogues'
+                    assert len(artwork['files'])==37 and all(row['url'].startswith('/catalog/rubrics/images/') for row in artwork['files'])
+                    assert len([name for name in names if name.startswith(art_prefix) and name.endswith('.webp')])==37
+                    for row in artwork['files']:
+                        assert archive.read(art_prefix+row['file'])==(resources/'catalog-art'/row['file']).read_bytes(), 'Changed approved rubric image'
                     for relative in ['ui-string-ids.json']+['language/resource.language.'+language+'/strings.po' for language in ('en_gb','ru_ru','es_es','fr_fr','de_de')]:
                         assert archive.read(ident+'/resources/'+relative)==(resources/relative).read_bytes(), 'Stale localization data in shared module'
                     audio_prefix=ident+'/resources/audio/'

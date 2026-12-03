@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "functional_version": "1.0.2",
+  "functional_version": "1.0.6",
   "source_acceptance_complete": true,
   "original_code_license": "MIT",
   "changed_audio_boundary_accepted": true,
@@ -10,5 +10,10 @@
   "third_party_licences_retained": true,
   "native_execution_platform": "macOS",
   "other_platform_acceptance": "Documentation, source, public ABI and shipped library exports",
-  "installation_lifecycle_changed_checks_accepted": true
+  "installation_lifecycle_changed_checks_accepted": true,
+  "changed_source_contracts_accepted": true,
+  "portable_artwork_lifecycle_accepted": true,
+  "native_artwork_event_accepted": true,
+  "physical_audio_quality_verified": false,
+  "known_intermittent_TLS_cause_found": false
 }

@@ -355,6 +355,10 @@ class CatalogRefresh(object):
         require(result.get('status')==200,'catalog.http')
         manifest=result.get('value') or {}
         require(manifest.get('db_schema')=='teny-editions-2' and manifest.get('revision') and manifest.get('sqlite_gzip')=='/catalog/catalog.sqlite.gz','catalog.schema')
+        if getattr(self,'resources',None):
+            try:self.resources.refresh(manifest,cancel)
+            except (TenyError,IOError,OSError,ValueError,TypeError,KeyError):
+                if cancel and cancel():raise TenyError('job.cancelled')
         if manifest['revision']<=request['current']:return dict(request,revision=manifest['revision'],path=None)
         job='catalog-'+key('id',request['scope_id'],manifest['revision']).split(':')[1]
         incoming=self.fetcher.download(urljoin(request['base'],manifest['sqlite_gzip']),cancel,progress,priority=3,expected_size=manifest.get('gzip_bytes')) if self.fetcher else self.network('download',{'url':urljoin(request['base'],manifest['sqlite_gzip']),'job_id':job})

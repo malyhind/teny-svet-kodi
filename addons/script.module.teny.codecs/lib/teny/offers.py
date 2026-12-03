@@ -99,10 +99,13 @@ class Offers(object):
             try:
                 response=self.fetcher.json(urljoin(self.base,config[0]),cancel,headers)
                 if response['status']==304:
-                    require(previous is not None,'catalog.empty_304');continue
+                    require(previous is not None,'catalog.empty_304')
+                    if getattr(self,'resources',None):self.resources.remember(previous['items'],cancel)
+                    continue
                 value=response['value'];require(isinstance(value,dict) and value.get('schema') in config[1] and isinstance(value.get('items'),list),'catalog.schema')
                 items=[normalize(name,row,self.base,self.scope) for row in value['items']]
                 identities=[(i['id'],i['version']) for i in items];require(len(set(identities))==len(identities),'catalog.duplicate_version')
+                if getattr(self,'resources',None):self.resources.remember(items,cancel)
                 snapshot={'scope_id':self.scope,'dataset':name,'items':items,'revision':hashlib.sha256(json_bytes(value)).hexdigest(),'etag':response['headers'].get('etag'),'last_modified':response['headers'].get('last-modified')}
                 staging=os.path.join(self.folder,name+'.'+uuid.uuid4().hex+'.staging');atomic_write(staging,json_bytes(snapshot));results.append({'dataset':name,'path':staging,'revision':snapshot['revision']})
             except TenyError as error:

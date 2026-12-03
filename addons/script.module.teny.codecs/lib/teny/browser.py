@@ -162,6 +162,7 @@ class Browser(object):
         entry.setProperty('teny.row_role',role or ('work' if item else 'navigation' if folder else 'command'))
         icon=art or 'DefaultFolder.png' if folder else art or 'DefaultFile.png'
         entry.setArt({'icon':icon,'thumb':icon})
+        if folder and description:video_info(entry,{'title':label,'plot':description})
         if item:
             entry.setProperty('teny.content_key',item.get('content_key',''))
             if item.get('artwork') and art!='DefaultVideo.png':entry.setProperty('teny.cover_id',item['artwork']['key'])
@@ -192,6 +193,7 @@ class Browser(object):
         notice=self.tr('notice_'+item['novelty']) if item.get('novelty') in ('new','new_version','updated') else ''
         self.row(title+' · '+(year or self.tr('unknown_year'))+(' · '+notice if notice else ''),location('open',self.query,item),item=item,art=art,description=year)
     def finish(self,title,content='files'):
+        self.plugin.setProperty(self.handle,'teny.catalog_art','true' if self.params.get('route') in ('facets','series') else '')
         keys=[row[1].getProperty('teny.cover_id') for row in self.rows if row[1].getProperty('teny.cover_id')]
         self.plugin.setProperty(self.handle,'teny.cover_keys',json.dumps(keys))
         self.plugin.setPluginCategory(self.handle,title);self.plugin.setContent(self.handle,content)
@@ -243,7 +245,7 @@ class Browser(object):
                 self.row(self.tr(label),location('list',query),True,art=self.ui.section_art('hands'))
         else:
             current=self.query.get('collection')=='kids'
-            for kids in (current,not current):
+            for position,kids in enumerate((current,not current)):
                 query=dict(self.query);query.pop('offset',None)
                 if kids:query['collection']='kids'
                 else:query.pop('collection',None)
@@ -251,27 +253,28 @@ class Browser(object):
                 label=self.tr('kids' if kids else 'all_works')
                 if query.get('topic'):label+=' · '+self.tr('topic_'+query['topic'])
                 self.row(label,location('list',query),True,art=self.ui.section_art(kind) if kind else None)
+                if position==0 and kind=='film' and view!='continue':
+                    sound_query=dict(self.query,with_sound=True);sound_query.pop('offset',None)
+                    self.row(self.tr('with_sound'),location('list',sound_query),True)
         if kind in ('theatre','hands','lesson') and not view:self.row(self.tr('series'),location('series',self.query),True)
         if view!='continue':
             for key,field in [('topic','topic'),('initial','initial')]:
                 self.row(self.tr(key),location('facets',self.query,field=field),True)
             self.command('filters','filters')
             self.command('search')
-            if kind=='film':
-                query=dict(self.query,with_sound=True);query.pop('offset',None)
-                self.row(self.tr('with_sound'),location('list',query),True)
         self.finish(self.heading())
 
     def facets(self):
         field=self.params.get('field');require(field in ('topic','initial'),'ui.invalid_route')
         if field=='initial':values=list(ALPHABET);labels=[value or self.tr('all') for value in values]
         else:
-            values=['']+self.ui.client.sync('catalog.topics',{'kind':self.query.get('kind'),'collection':self.query.get('collection')})['topics']
-            labels=[self.tr('all')]+[self.tr('topic_'+value) for value in values[1:]]
+            data=self.ui.client.sync('catalog.topics',{'kind':self.query.get('kind'),'collection':self.query.get('collection'),'language':self.ui.tr.language})
+            values=['']+data['topics']
+            labels=[self.tr('all')]+[self.tr('topic_'+value) if self.tr('topic_'+value)!='topic_'+value else data.get('labels',{}).get(value) or value for value in values[1:]]
         for value,label in zip(values,labels):
             query=dict(self.query);query.pop('offset',None);query.pop(field,None)
             if value:query[field]=value
-            self.row(label,location('list',query),True)
+            self.row(label,location('list',query),True,art=data.get('artwork',{}).get(value) if field=='topic' else None)
         self.finish(self.heading()+' · '+self.tr('topic' if field=='topic' else 'initial'))
     def services(self):
         for key in ['files','jobs','refresh_catalogue','settings','updates']:self.command(key)
@@ -283,7 +286,7 @@ class Browser(object):
             label=group['title'];counts=self.tr('collection_counts').format(ready=group['ready'],available=group['available'],total=group['declared'] or '—')
             if group['conflict']:counts+=' · '+self.tr('collection_conflict')
             query=dict(self.query,series=group['id'],series_namespace=group['namespace'],series_label=label);query.pop('offset',None)
-            self.row(label,location('list',query),True,description=counts)
+            self.row(label,location('list',query),True,art=group.get('image_path'),description=counts+'\n'+group['description'] if group.get('description') else counts)
         self.finish(self.heading()+' · '+self.tr('series'))
     def news(self):
         news=self.ui.client.sync('news.list');unread=set(news.get('unread',[]))

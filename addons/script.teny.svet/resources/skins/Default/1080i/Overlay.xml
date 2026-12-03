@@ -8,6 +8,14 @@
   <control type="label" id="315"><left>1815</left><top>1000</top><width>100</width><height>45</height><font>font13</font><textcolor>FFE5DBCA</textcolor></control>
   <control type="label" id="311"><left>96</left><top>12</top><width>1400</width><height>44</height><font>font13</font><textcolor>FFE5DBCA</textcolor></control>
   <control type="label" id="312"><left>1460</left><top>12</top><width>360</width><height>44</height><font>font13</font><textcolor>FFE5DBCA</textcolor><align>right</align></control>
+  <control type="group" id="320">
+    <visible>String.IsEqual(Window.Property(teny.loading),true)</visible>
+    <control type="image"><left>96</left><top>872</top><width>1728</width><height>28</height><texture colordiffuse="FF101820">white.png</texture></control>
+    <control type="label" id="322"><left>112</left><top>872</top><width>1230</width><height>28</height><font>font12</font><textcolor>FFE5DBCA</textcolor></control>
+    <control type="image"><left>1392</left><top>883</top><width>416</width><height>8</height><texture colordiffuse="FF263548">white.png</texture></control>
+    <control type="progress" id="321"><left>1392</left><top>883</top><width>416</width><height>8</height><texturebg colordiffuse="FF263548">white.png</texturebg><lefttexture colordiffuse="FFD9AD65">white.png</lefttexture><midtexture colordiffuse="FFD9AD65">white.png</midtexture><righttexture colordiffuse="FFD9AD65">white.png</righttexture><visible>String.IsEqual(Window.Property(teny.loading_determinate),true)</visible></control>
+    <control type="image"><left>1392</left><top>883</top><width>96</width><height>8</height><texture colordiffuse="FFD9AD65">white.png</texture><visible>String.IsEqual(Window.Property(teny.loading_indeterminate),true)</visible><animation effect="slide" start="0,0" end="320,0" time="1000" loop="true" condition="String.IsEqual(Window.Property(teny.loading_indeterminate),true)">Conditional</animation></control>
+  </control>
   <control type="group" id="400"><left>160</left><top>740</top>
     <control type="image"><left>-20</left><top>-20</top><width>1640</width><height>110</height><texture colordiffuse="FF131C28">white.png</texture></control>
     <control type="button" id="401"><left>0</left><top>0</top><width>300</width><height>70</height><font>font13</font><label>Продолжить</label><texturefocus colordiffuse="FFD9AD65">white.png</texturefocus><texturenofocus colordiffuse="FF263548">white.png</texturenofocus><textcolor>FFFFFFFF</textcolor><focusedcolor>FF131C28</focusedcolor><onleft>406</onleft><onright>402</onright></control>

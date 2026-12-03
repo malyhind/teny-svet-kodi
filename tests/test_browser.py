@@ -22,11 +22,15 @@ class NativeBrowserContract(unittest.TestCase):
     def test_with_sound_toggle_is_native_section_control_and_preserves_filters(self):
         query={'kind':'film','collection':'kids','topic':'fairy-tales','q':'test','source':'su','offset':60}
         self.browser('section',query).run();labels=[r[1].values['label'] for r in self.plugin.rows];self.assertIn(self.ui.tr('with_sound'),labels)
+        self.assertEqual(labels[1],self.ui.tr('with_sound'));self.assertLess(labels.index(self.ui.tr('with_sound')),labels.index(self.ui.tr('filters')))
+        self.assertTrue(self.plugin.rows[1][2]);self.assertEqual(self.plugin.rows[1][1].values['teny.row_role'],'navigation')
         self.action('with_sound',query);expected=dict(query,with_sound=True);expected.pop('offset');self.assertEqual(self.updated_query(),expected)
         self.action('with_sound',expected);expected.pop('with_sound');self.assertEqual(self.updated_query(),expected)
         self.browser('list',dict(expected,with_sound=True)).run();self.assertTrue(self.client.sync_calls[-1][1]['with_sound'])
         for invalid in (1,'yes',None):
             with self.assertRaises(Exception):module.checked_query({'kind':'film','with_sound':invalid})
+        self.action('open',dict(expected,with_sound=True),item=json.dumps({'kind':'film','content_key':'work','revision_key':'v','copy_id':'copy'}))
+        self.assertTrue(next(params for method,params,callback in reversed(self.client.calls) if method=='open')['prefer_audio'])
     def setUp(self):
         self.client=fixtures.Client();self.ui=module.Commands(self.client,fixtures.Addon(),object());self.ui.prepare=lambda:None
         self.ui.start=lambda native,operation:operation();self.plugin=Plugin();self.builtins=[]
@@ -199,6 +203,12 @@ class NativeBrowserContract(unittest.TestCase):
         self.builtins[:]=[]
         with patch.object(module.xbmc,'getInfoLabel',return_value=module.ADDON):self.action('settings',query)
         self.assertFalse(self.builtins)
+    def test_folder_art_and_collection_description_use_standard_listitem_fields(self):
+        browser=self.browser('series',{'kind':'theatre'})
+        self.responses['catalog.collections']={'items':[{'id':'krylov-fables','namespace':'teny','title':'Fables','ready':0,'available':3,'declared':3,'conflict':False,'image_path':'/approved/r2.webp','description':'Three shadow plays'}]}
+        browser.run();entry=self.plugin.rows[0][1]
+        self.assertEqual(entry.art['thumb'],'/approved/r2.webp');self.assertIn('Three shadow plays',entry.info[1]['plot'])
+        self.assertEqual(entry.values['teny.row_role'],'navigation');self.assertTrue(self.plugin.rows[0][2])
     def test_modern_video_metadata_uses_public_tag_setters_with_legacy_fallback_kept(self):
         seen=[];tag=types.SimpleNamespace(setTitle=lambda v:seen.append(('title',v)),setPlot=lambda v:seen.append(('plot',v)),setYear=lambda v:seen.append(('year',v)))
         entry=types.SimpleNamespace(getVideoInfoTag=lambda:tag)

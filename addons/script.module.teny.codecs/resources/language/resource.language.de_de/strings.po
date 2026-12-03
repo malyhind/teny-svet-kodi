@@ -1993,3 +1993,90 @@ msgstr "Limit für heruntergeladene Inhalte (MiB)"
 msgctxt "#32493"
 msgid "Downloads and tasks"
 msgstr "Downloads und Aufgaben"
+
+msgctxt "#32494"
+msgid "Loading soundtrack"
+msgstr "Tonspur wird geladen"
+
+msgctxt "#32495"
+msgid "Preparing audio"
+msgstr "Audio wird vorbereitet"
+
+msgctxt "#32496"
+msgid "Projector effects"
+msgstr "Projektoreffekte"
+
+#. teny-key: repeat_frame
+msgctxt "#32497"
+msgid "Repeat frame"
+msgstr "Bild wiederholen"
+
+#. teny-key: jump_frame
+msgctxt "#32498"
+msgid "Go to frame"
+msgstr "Zu einem Bild springen"
+
+#. teny-key: topic_fables
+msgctxt "#32499"
+msgid "Fables"
+msgstr "Fabeln"
+
+#. teny-key: topic_parables
+msgctxt "#32500"
+msgid "Parables"
+msgstr "Gleichnisse"
+
+#. teny-key: topic_medieval-literature
+msgctxt "#32501"
+msgid "Medieval literature"
+msgstr "Mittelalterliche Literatur"
+
+#. teny-key: topic_animal-satire
+msgctxt "#32502"
+msgid "Animal satire"
+msgstr "Tiersatire"
+
+#. teny-key: topic_miniatyury
+msgctxt "#32503"
+msgid "Miniatures"
+msgstr "Miniaturen"
+
+#. teny-key: topic_komicheskie-miniatyury
+msgctxt "#32504"
+msgid "Comic miniatures"
+msgstr "Komische Miniaturen"
+
+#. teny-key: topic_muzykalnye-spektakli
+msgctxt "#32505"
+msgid "Musical performances"
+msgstr "Musikalische Aufführungen"
+
+#. teny-key: topic_kino-i-pantomima
+msgctxt "#32506"
+msgid "Cinema and mime"
+msgstr "Film und Pantomime"
+
+#. teny-key: topic_figury
+msgctxt "#32507"
+msgid "Hand figures"
+msgstr "Handfiguren"
+
+#. teny-key: topic_dvizhenie
+msgctxt "#32508"
+msgid "Movement"
+msgstr "Bewegung"
+
+#. teny-key: topic_etyudy
+msgctxt "#32509"
+msgid "Practice scenes"
+msgstr "Übungsszenen"
+
+#. teny-key: topic_svet-i-ekran
+msgctxt "#32510"
+msgid "Light and screen"
+msgstr "Licht und Leinwand"
+
+#. teny-key: topic_perehody
+msgctxt "#32511"
+msgid "Transitions"
+msgstr "Übergänge"

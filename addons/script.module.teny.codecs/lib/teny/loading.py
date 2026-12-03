@@ -59,7 +59,7 @@ class Loading(object):
             if item:
                 if item.get('bundle'):item['bundle']=self.registry.receipt(item['copy_id'],self.catalog.scope)
                 entries.append(item)
-        acquire=Acquirer(self.profile,self.fetcher,self.offers,entries,self.network_config.get('public_base','https://tenireel.ru'));acquire.saved_space=self.saved_space;return acquire
+        acquire=Acquirer(self.profile,self.fetcher,self.offers,entries,self.network_config.get('public_base','https://tenireel.ru'));acquire.saved_space=self.saved_space;acquire.catalog_art=getattr(self,'catalog_art',None);return acquire
     def resolve_loading_item(self,params):
         item=params.get('item')
         context={k:item[k] for k in ('collection_id','catalog_collection') if item and item.get(k)}
@@ -137,8 +137,9 @@ class Loading(object):
         params=params or {};choice=params.get('voice')
         if choice is None:choice=self.prefs.get('voice_choice',item.get('content_key'),author={}) or {}
         from .voice_policy import section,automatic_voice
+        if not choice and params.get('prefer_audio') and section(item.get('kind'))=='film':choice={'source':'auto'}
         kind=section(item.get('kind'));source=choice.get('source') or (self.prefs.get('voice_mode_'+kind) if kind else 'package')
-        source=source or 'package';voices=[]
+        source=source or 'package';mode=source;voices=[]
         if choice.get('id'):
             candidates=list(item.get('available_voices',[]))+self.compatible_voices(item,offers)
             if self.prepared and hasattr(self.prepared,'bundle') and item.get('content_key')==self.current.get('content_key') and item.get('revision_key')==self.current.get('revision_key'):candidates+=self.prepared.bundle.index.get('voices',[])
@@ -153,8 +154,11 @@ class Loading(object):
                 except ImportError:language='en'
             selected=automatic_voice(self.compatible_voices(item,offers),language or 'en',film=kind=='film')
             if selected:voices=[selected];source='prepared'
-            else:source='off' if kind=='film' else 'package'
-        return {'voices':voices,'voice_source':source,'archive_audio':source!='off' and choice.get('archive_audio',True),'video':params.get('video',False),'position':params.get('position',0)}
+            # A missing separate voice package does not silence an original
+            # archive recording. Its availability may only become known when
+            # the source is acquired; an explicit off choice remains off.
+            else:source='archive' if kind=='film' else 'package'
+        return {'voices':voices,'voice_mode':mode,'voice_source':source,'archive_audio':source!='off' and choice.get('archive_audio',True),'video':params.get('video',False),'position':params.get('position',0)}
 
     def delete_voice(self,params):
         self.policy.require_settings();copy_id=params['copy_id'];rows=self.db.query('SELECT copies.*,works.kind,releases.metadata_json,releases.content_key,releases.revision_key FROM copies JOIN releases USING(release_key) JOIN works USING(content_key) WHERE copy_id=?',(copy_id,))

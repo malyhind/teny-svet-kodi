@@ -1,0 +1,708 @@
+{
+  "schema": "teny-client-art-1",
+  "rubrics": {
+    "schema": "teny-rubrics-1",
+    "revision": 3,
+    "items": [
+      {
+        "id": "fairy-tales",
+        "sections": [
+          "film",
+          "slides",
+          "theatre",
+          "hands"
+        ],
+        "titles": {
+          "ru": "Сказки",
+          "en": "Fairy tales"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/fairy-tales/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/fairy-tales/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "theatre": {
+            "url": "/catalog/rubrics/images/theatre/fairy-tales/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "hands": {
+            "url": "/catalog/rubrics/images/hands/fairy-tales/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "prose",
+        "sections": [
+          "film",
+          "slides"
+        ],
+        "titles": {
+          "ru": "Рассказы и повести",
+          "en": "Stories and novellas"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/prose/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/prose/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "poetry",
+        "sections": [
+          "film",
+          "slides"
+        ],
+        "titles": {
+          "ru": "Стихи и басни",
+          "en": "Poems and fables"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/poetry/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/poetry/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "nature",
+        "sections": [
+          "film",
+          "slides"
+        ],
+        "titles": {
+          "ru": "Природа и животные",
+          "en": "Nature and animals"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/nature/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/nature/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "history",
+        "sections": [
+          "film",
+          "slides"
+        ],
+        "titles": {
+          "ru": "История",
+          "en": "History"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/history/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/history/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "arts",
+        "sections": [
+          "film",
+          "slides"
+        ],
+        "titles": {
+          "ru": "Культура и искусство",
+          "en": "Culture and arts"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/arts/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/arts/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "learning",
+        "sections": [
+          "film",
+          "slides"
+        ],
+        "titles": {
+          "ru": "Учебные и познавательные",
+          "en": "Learning and discovery"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/learning/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/learning/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "winter",
+        "sections": [
+          "film",
+          "slides"
+        ],
+        "titles": {
+          "ru": "Зима и праздники",
+          "en": "Winter and holidays"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/winter/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/winter/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "literature",
+        "sections": [
+          "film",
+          "slides"
+        ],
+        "titles": {
+          "ru": "Литература",
+          "en": "Literature"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/literature/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/literature/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "adults",
+        "sections": [
+          "film",
+          "slides",
+          "theatre",
+          "hands"
+        ],
+        "titles": {
+          "ru": "Для взрослых",
+          "en": "For adults"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/adults/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/adults/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "theatre": {
+            "url": "/catalog/rubrics/images/theatre/adults/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "hands": {
+            "url": "/catalog/rubrics/images/hands/adults/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "fables",
+        "sections": [
+          "theatre"
+        ],
+        "titles": {
+          "ru": "Басни",
+          "en": "Fables"
+        },
+        "images": {
+          "theatre": {
+            "url": "/catalog/rubrics/images/theatre/fables/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "parables",
+        "sections": [
+          "theatre"
+        ],
+        "titles": {
+          "ru": "Притчи",
+          "en": "Parables"
+        },
+        "images": {
+          "theatre": {
+            "url": "/catalog/rubrics/images/theatre/parables/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "medieval-literature",
+        "sections": [
+          "theatre"
+        ],
+        "titles": {
+          "ru": "Средневековая литература",
+          "en": "Medieval literature"
+        },
+        "images": {
+          "theatre": {
+            "url": "/catalog/rubrics/images/theatre/medieval-literature/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "animal-satire",
+        "sections": [
+          "theatre"
+        ],
+        "titles": {
+          "ru": "Звериная сатира",
+          "en": "Animal satire"
+        },
+        "images": {
+          "theatre": {
+            "url": "/catalog/rubrics/images/theatre/animal-satire/r2.webp",
+            "revision": 2,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "miniatyury",
+        "sections": [
+          "hands"
+        ],
+        "titles": {
+          "ru": "Миниатюры",
+          "en": "Miniatures"
+        },
+        "images": {
+          "hands": {
+            "url": "/catalog/rubrics/images/hands/miniatyury/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "komicheskie-miniatyury",
+        "sections": [
+          "hands"
+        ],
+        "titles": {
+          "ru": "Комические миниатюры",
+          "en": "Comic miniatures"
+        },
+        "images": {
+          "hands": {
+            "url": "/catalog/rubrics/images/hands/komicheskie-miniatyury/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "muzykalnye-spektakli",
+        "sections": [
+          "hands"
+        ],
+        "titles": {
+          "ru": "Музыкальные спектакли",
+          "en": "Musical performances"
+        },
+        "images": {
+          "hands": {
+            "url": "/catalog/rubrics/images/hands/muzykalnye-spektakli/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "kino-i-pantomima",
+        "sections": [
+          "hands"
+        ],
+        "titles": {
+          "ru": "Кино и пантомима",
+          "en": "Cinema and mime"
+        },
+        "images": {
+          "hands": {
+            "url": "/catalog/rubrics/images/hands/kino-i-pantomima/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "figury",
+        "sections": [
+          "hands"
+        ],
+        "titles": {
+          "ru": "Фигуры",
+          "en": "Hand figures"
+        },
+        "images": {
+          "hands": {
+            "url": "/catalog/rubrics/images/hands/figury/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "dvizhenie",
+        "sections": [
+          "hands"
+        ],
+        "titles": {
+          "ru": "Движение",
+          "en": "Movement"
+        },
+        "images": {
+          "hands": {
+            "url": "/catalog/rubrics/images/hands/dvizhenie/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "etyudy",
+        "sections": [
+          "hands"
+        ],
+        "titles": {
+          "ru": "Этюды",
+          "en": "Practice scenes"
+        },
+        "images": {
+          "hands": {
+            "url": "/catalog/rubrics/images/hands/etyudy/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "svet-i-ekran",
+        "sections": [
+          "hands"
+        ],
+        "titles": {
+          "ru": "Свет и экран",
+          "en": "Light and screen"
+        },
+        "images": {
+          "hands": {
+            "url": "/catalog/rubrics/images/hands/svet-i-ekran/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "perehody",
+        "sections": [
+          "hands"
+        ],
+        "titles": {
+          "ru": "Переходы",
+          "en": "Transitions"
+        },
+        "images": {
+          "hands": {
+            "url": "/catalog/rubrics/images/hands/perehody/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      }
+    ]
+  },
+  "files": [
+    {
+      "url": "/catalog/rubrics/images/film/adults/r1.webp",
+      "file": "resources/rubrics/film/adults/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/film/arts/r1.webp",
+      "file": "resources/rubrics/film/arts/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/film/fairy-tales/r1.webp",
+      "file": "resources/rubrics/film/fairy-tales/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/film/history/r1.webp",
+      "file": "resources/rubrics/film/history/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/film/learning/r1.webp",
+      "file": "resources/rubrics/film/learning/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/film/literature/r1.webp",
+      "file": "resources/rubrics/film/literature/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/film/nature/r1.webp",
+      "file": "resources/rubrics/film/nature/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/film/poetry/r1.webp",
+      "file": "resources/rubrics/film/poetry/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/film/prose/r1.webp",
+      "file": "resources/rubrics/film/prose/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/film/winter/r1.webp",
+      "file": "resources/rubrics/film/winter/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/hands/adults/r1.webp",
+      "file": "resources/rubrics/hands/adults/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/hands/dvizhenie/r1.webp",
+      "file": "resources/rubrics/hands/dvizhenie/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/hands/etyudy/r1.webp",
+      "file": "resources/rubrics/hands/etyudy/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/hands/fairy-tales/r1.webp",
+      "file": "resources/rubrics/hands/fairy-tales/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/hands/figury/r1.webp",
+      "file": "resources/rubrics/hands/figury/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/hands/kino-i-pantomima/r1.webp",
+      "file": "resources/rubrics/hands/kino-i-pantomima/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/hands/komicheskie-miniatyury/r1.webp",
+      "file": "resources/rubrics/hands/komicheskie-miniatyury/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/hands/miniatyury/r1.webp",
+      "file": "resources/rubrics/hands/miniatyury/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/hands/muzykalnye-spektakli/r1.webp",
+      "file": "resources/rubrics/hands/muzykalnye-spektakli/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/hands/perehody/r1.webp",
+      "file": "resources/rubrics/hands/perehody/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/hands/svet-i-ekran/r1.webp",
+      "file": "resources/rubrics/hands/svet-i-ekran/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/slides/adults/r2.webp",
+      "file": "resources/rubrics/slides/adults/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/slides/arts/r2.webp",
+      "file": "resources/rubrics/slides/arts/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/slides/fairy-tales/r2.webp",
+      "file": "resources/rubrics/slides/fairy-tales/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/slides/history/r2.webp",
+      "file": "resources/rubrics/slides/history/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/slides/learning/r2.webp",
+      "file": "resources/rubrics/slides/learning/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/slides/literature/r2.webp",
+      "file": "resources/rubrics/slides/literature/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/slides/nature/r2.webp",
+      "file": "resources/rubrics/slides/nature/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/slides/poetry/r2.webp",
+      "file": "resources/rubrics/slides/poetry/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/slides/prose/r2.webp",
+      "file": "resources/rubrics/slides/prose/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/slides/winter/r2.webp",
+      "file": "resources/rubrics/slides/winter/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/theatre/adults/r2.webp",
+      "file": "resources/rubrics/theatre/adults/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/theatre/animal-satire/r2.webp",
+      "file": "resources/rubrics/theatre/animal-satire/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/theatre/fables/r2.webp",
+      "file": "resources/rubrics/theatre/fables/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/theatre/fairy-tales/r2.webp",
+      "file": "resources/rubrics/theatre/fairy-tales/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/theatre/medieval-literature/r2.webp",
+      "file": "resources/rubrics/theatre/medieval-literature/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/theatre/parables/r2.webp",
+      "file": "resources/rubrics/theatre/parables/r2.webp"
+    }
+  ]
+}

@@ -113,8 +113,11 @@ def copy_wave(source,target,gain=1,offset_ms=0,loop_periods=1,overlap_ms=0,cance
 
 class SoundSettings(object):
     """Temporary common Kodi routing; never changes GUI or master volume."""
-    ROUTING=[('lookandfeel.soundskin','resource.uisounds.kodi'),('videoplayer.useomxplayer',False),('audiooutput.passthrough',False),('audiooutput.config',1),('audiooutput.samplerate',48000),('audiooutput.guisoundmode',2)]
-    OPTIONAL=('videoplayer.useomxplayer','audiooutput.passthrough','audiooutput.config','audiooutput.samplerate')
+    ROUTING=[('lookandfeel.soundskin','resource.uisounds.kodi'),('videoplayer.useomxplayer',False),('audiooutput.passthrough',False),('audiooutput.guisoundmode',2)]
+    OPTIONAL=('videoplayer.useomxplayer','audiooutput.passthrough')
+    # Older releases forced Fixed/48k. Recover their outstanding lease while
+    # Fixed still exposes the sample-rate control, then leave negotiation to AE.
+    RESTORE_ORDER=('audiooutput.guisoundmode','audiooutput.samplerate','audiooutput.config','audiooutput.passthrough','videoplayer.useomxplayer','lookandfeel.soundskin')
     def __init__(self,rpc,path):self.rpc,self.path,self.changes=rpc,path,{};self.unavailable=[];self.active=False
     def get(self,key):return self.rpc('Settings.GetSettingValue',{'setting':key})['value']
     def recover(self):
@@ -142,19 +145,24 @@ class SoundSettings(object):
             self.active=True
         except Exception:
             self.release();raise
-    def release(self):
-        remaining={}
+    def release(self,preserve=False):
+        remaining=dict(self.changes)
+        restored={}
         # Restore sample rate while Fixed is still active; only then restore
         # config and passthrough, whose visibility depends on the former.
-        keys=[key for key,_ in reversed(self.ROUTING) if key in self.changes]
+        keys=[key for key in self.RESTORE_ORDER if key in self.changes]
         for key in keys:
             change=self.changes[key]
             try:
                 if self.get(key)==change['applied']:
                     require(self.rpc('Settings.SetSettingValue',{'setting':key,'value':change['before']}) is True,'audio.kodi_sound_settings')
+                    restored[key]=change
+                remaining.pop(key,None)
             except Exception:remaining[key]=change
         self.changes=remaining;self.active=False
-        if remaining:atomic_write(self.path,json_bytes(remaining))
+        pending=dict(restored) if preserve else {}
+        pending.update(remaining)
+        if pending:atomic_write(self.path,json_bytes(pending))
         elif os.path.exists(self.path):os.unlink(self.path)
 
 class SoundDeck(object):
@@ -164,6 +172,7 @@ class SoundDeck(object):
         self.root=os.path.join(profile,'cache','sfx');self.settings=SoundSettings(rpc,os.path.join(profile,'sfx-routing.json'))
         self.slots={};self.hum=None;self.hum_index=0;self.layers=[];self.layer_origin=0;self.frame_key=None;self.layer_states=[]
         self.recovered=False;self.closed=False
+        factory=getattr(host,'Monitor',None);self.monitor=factory() if factory else None
     def recover(self):
         if self.recovered:return
         self.settings.recover()
@@ -255,14 +264,16 @@ class SoundDeck(object):
             self.hum_index=1-self.hum_index
             self.hum['next']+=self.hum['period']*max(1,int((now-self.hum['next'])/self.hum['period'])+1)
         for name,info in list(self.slots.items()):
-            if info.get('active') and now>=info['expires']:self._stop(name)
+            # AudioEngine retires completed sounds itself. Replaying a tiny
+            # silent WAV here creates another GUI sound/opens an idle sink.
+            if info.get('active') and now>=info['expires']:info['active']=False
     def close(self):
         if self.closed:return
         try:
             self.recover()
             self.pause()
         finally:
-            self.settings.release();self.frame_key=None
+            self.settings.release(preserve=bool(self.monitor and self.monitor.abortRequested()));self.frame_key=None
             if os.path.isdir(self.root):shutil.rmtree(self.root)
             self.slots={};self.closed=True
 

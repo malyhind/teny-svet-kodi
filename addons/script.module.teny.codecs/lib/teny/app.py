@@ -9,7 +9,7 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 from .client import Client
-from .compat import Queue,Empty,translate_path,text,quote
+from .compat import Queue,Empty,translate_path,text,quote,integer_types
 from .localization import Localizer,theme
 from .errors import TenyError,require
 from . import error_ui
@@ -519,7 +519,7 @@ class App(object):
             else:self.open_item(item)
 
     def open_file(self):
-        value=xbmcgui.Dialog().browse(1,self.tr('files'),'files','.teny|.teny-hands|.teny-figure|.teny-voice|.teny-film-voice|.cbz|.zip|.png|.jpg|.jpeg|.webp',False,False,self.settings.get('read_folder',''))
+        value=xbmcgui.Dialog().browse(1,self.tr('files'),'files','.teny|.teny-hands|.teny-figure|.teny-voice|.teny-film-voice|.cbz|.zip|.json|.png|.jpg|.jpeg|.webp',False,False,self.settings.get('read_folder',''))
         if value:
             if value.lower().endswith(('.teny-voice','.teny-film-voice')):self.import_voice_file(value)
             else:self.open_item({'path':value,'title':os.path.basename(value),'kind':self.kind or 'film'})
@@ -552,7 +552,9 @@ class App(object):
             self.overlay=Overlay(filename,self.path,'Default','1080i');self.overlay.app=self;self.overlay.session_id=self.active_session;self.overlay.show()
             self.state=result;self.frame_key=None
             self.notice_revision=result.get('notice_revision')
-        self.client.submit('open',{'item':item,'resume':item.get('resume'),'frontend_id':self.frontend_id},opened)
+        request={'item':item,'resume':item.get('resume'),'frontend_id':self.frontend_id}
+        if self.query.get('with_sound'):request['prefer_audio']=True
+        self.client.submit('open',request,opened)
 
     def command(self,name,**params):
         if not self.active_session:return
@@ -644,7 +646,25 @@ class App(object):
         status=self.tr('preparing') if state.get('phase')=='preparing' else self.tr('complete') if state.get('phase')=='final' else self.tr('viewer_stopped') if state.get('transport_intent')=='stopped' else self.tr('pause') if state.get('explicit_pause') else ''
         if count:status=str(state.get('index',0)+1)+' / '+str(count)+(' · '+status if status else '')
         self.overlay.getControl(312).setLabel(status)
+        self.draw_preparation(state)
         if show_dialog:self.control_dialog()
+
+    def draw_preparation(self,state):
+        pending=state.get('preparation')
+        if pending and pending.get('generation')!=state.get('generation'):pending=None
+        if state.get('phase') in ('closed','final','error'):pending=None
+        self.overlay.setProperty('teny.loading','true' if pending else 'false')
+        total=pending.get('total') if pending else None
+        known=isinstance(total,integer_types+(float,)) and total>0
+        self.overlay.setProperty('teny.loading_determinate','true' if pending and known else 'false')
+        self.overlay.setProperty('teny.loading_indeterminate','true' if pending and not known else 'false')
+        if not pending:return
+        stage=pending.get('stage')
+        label=self.tr('loading_soundtrack' if stage=='audio' else 'preparing_sound' if stage in ('audio_prepare','audio_buffer') else 'preparing' if stage=='text' else 'loading')
+        if known:
+            percent=max(0,min(100,int(100.*pending.get('done',0)/total)))
+            self.overlay.getControl(321).setPercent(percent);label+=' · '+str(percent)+'%'
+        self.overlay.getControl(322).setLabel(label)
 
     def caption_metrics(self):
         layout=self.state.get('caption_layout')
@@ -732,16 +752,18 @@ class App(object):
                 options=[]
                 if state.get('phase')=='final' and state.get('next_part'):options.append('collection_next')
                 if state.get('phase') not in ('final','error') and (state.get('phase')!='preparing' or count):options+=['play']
-                if count and (kind!='figure' or count>1):options+=['previous','next']
-                if count and kind not in ('video','figure'):options+=['mode']
-                options+=['sound','text','more']
-                if state.get('phase') not in ('final','error'):options+=['stop']
+                if count>1 and kind not in ('video','figure'):options.append('mode')
+                if count:options.append('sound')
+                if state.get('text_available'):options.append('text')
+                options.append('more')
                 options+=['close_work']
                 heading=self.tr('viewer_control')+' · '+((state.get('current') or {}).get('title') or self.current_item.get('title',''))
-                choice=xbmcgui.Dialog().select(heading,[self.tr(k) for k in options],preselect=options.index(selected) if selected in options else 0)
+                resume=state.get('explicit_pause') or state.get('transport_intent')=='stopped'
+                labels=[self.tr('pause' if k=='play' and not resume else k) for k in options]
+                choice=xbmcgui.Dialog().select(heading,labels,preselect=options.index(selected) if selected in options else 0)
                 if choice<0:return
                 selected=options[choice]
-                if selected=='play':self.command_sync('play');return
+                if selected=='play':self.command_sync('play' if resume else 'pause');return
                 if selected=='collection_next':self.open_next_part();return
                 if selected=='close_work':
                     # The returned selection can still have a closing
@@ -749,12 +771,9 @@ class App(object):
                     # modal; finish only this dialog before leaving Scene.
                     xbmc.executebuiltin('Dialog.Close(selectdialog,true)',True)
                     self.command_sync('close');return
-                if selected in ('previous','next','stop'):self.command_sync(selected);continue
-                if selected=='mode':
-                    modes=['manual','auto'];value=xbmcgui.Dialog().select(self.tr('mode'),[self.tr(k) for k in modes],preselect=modes.index(state.get('mode','manual')))
-                    if value>=0:self.command_sync('set_mode',mode=modes[value])
-                elif selected=='sound':self.sound_dialog()
+                if selected=='sound':self.sound_dialog()
                 elif selected=='text':self.text_dialog()
+                elif selected=='mode':self.mode_dialog()
                 elif selected=='more':self.more_dialog()
         finally:
             if self.running and not self.monitor.abortRequested() and session==self.active_session and self.state.get('phase')!='closed' and self.state.get('control_open'):self.command_sync('close_control')
@@ -831,14 +850,13 @@ class App(object):
     def sound_dialog(self):
         def operation():
             from .sfx import projector_applicable
-            options=['voice_gain','music_gain','music_source']
-            if self.state.get('kind')!='slides':options.insert(0,'voice')
+            options=['music_gain','music_source']
+            if self.state.get('kind')!='slides':options[0:0]=['voice','voice_gain']
             voices=self.client.sync('voice.options')
             if voices.get('error'):options.append('retry')
             if voices.get('variants'):options[0:0]=['voice_language','voice_variant']
             if projector_applicable(self.state.get('kind')):
-                options+=['projector_hum','hum_gain']
-                if self.state.get('kind')!='video':options+=['frame_click','click_gain']
+                options.append('projector_effects')
             if self.state.get('kind')=='video':options.insert(0,'original_video_gain')
             values=self.client.sync('settings.get')['values']
             config=values.get('music_selection') or {'mode':'package'}
@@ -848,6 +866,11 @@ class App(object):
             if config.get('mode') in ('file','folder'):options+=['music_next','music_shuffle','music_repeat']
             labels=[self.tr(k)+' · '+self.tr('enabled_state' if values.get(k) else 'disabled_state') if k in ('projector_hum','frame_click') else self.tr(k) for k in options]
             for i,name in enumerate(options):
+                if name=='voice':
+                    modes={'off':'no_voice','auto':'automatic','archive':'archive_voice','package':'package_voice'}
+                    if voices.get('mode') in modes:labels[i]+=' · '+self.tr(modes[voices['mode']])
+                    if voices.get('mode')=='auto' and voices.get('source')=='archive':labels[i]+=' · '+self.tr('archive_voice')
+                if name.endswith('_gain') and name in values:labels[i]+=' · '+str(int(round(100*values[name])))+'%'
                 if name=='voice_gain' and voices.get('unrecorded'):labels[i]+=' · '+self.tr('voice_recording_missing')
                 if name=='voice' and voices.get('error'):labels[i]+=' · '+self.tr('failed')
                 if name=='music_now':labels[i]=music.get('title') or self.tr('music_'+config.get('mode','package'))
@@ -864,8 +887,10 @@ class App(object):
                 if answer>=0:self.command_sync('voice_preference',key=key,value=choices[answer])
             elif key in ('projector_hum','frame_click'):
                 self.client.sync('settings.set',{'key':key,'value':not values.get(key,False)})
+            elif key=='projector_effects':self.effects_dialog()
             elif key.endswith('_gain'):
-                value=xbmcgui.Dialog().select(self.tr(key),[str(x)+'%' for x in range(0,101,10)])
+                current=values.get(key,1.)
+                value=xbmcgui.Dialog().select(self.tr(key),[str(x)+'%' for x in range(0,101,10)],preselect=min(range(11),key=lambda i:abs(i/10.-current)))
                 if value>=0:self.client.sync('settings.set',{'key':key,'value':value/10.0})
             elif key=='music_source':
                 modes=['package','off','rain','radio','stream','file','folder']
@@ -899,8 +924,28 @@ class App(object):
                 self.client.sync('music.configure',{'selection':config})
         self.modal('sound',operation)
 
+    def effects_dialog(self):
+        keys=['projector_hum']
+        if self.state.get('kind')!='video':keys.append('frame_click')
+        values=self.client.sync('settings.get')['values']
+        gains={'projector_hum':'hum_gain','frame_click':'click_gain'}
+        labels=[self.tr(key)+' · '+(str(int(100*values.get(gains[key],0)))+'%' if values.get(key) else self.tr('off')) for key in keys]
+        index=xbmcgui.Dialog().select(self.tr('projector_effects'),labels)
+        if index<0:return
+        key=keys[index];levels=[0]+list(range(10,101,10))
+        current=int(round(values.get(gains[key],0)*100)) if values.get(key) else 0
+        choice=xbmcgui.Dialog().select(self.tr(key),[self.tr('off')]+[str(value)+'%' for value in levels[1:]],preselect=min(range(len(levels)),key=lambda i:abs(levels[i]-current)))
+        if choice<0:return
+        if choice:self.client.sync('settings.set',{'key':gains[key],'value':levels[choice]/100.})
+        self.client.sync('settings.set',{'key':key,'value':bool(choice)})
+
+    def mode_dialog(self):
+        modes=['manual','auto'];value=xbmcgui.Dialog().select(self.tr('mode'),[self.tr(k) for k in modes],preselect=modes.index(self.state.get('mode','manual')))
+        if value>=0:self.command_sync('set_mode',mode=modes[value])
+
     def more_dialog(self):
         kind=self.state.get('kind');count=self.state.get('unit_count',0);options=[]
+        if self.state.get('phase') in ('preparing','running','waiting','paused'):options.append('stop')
         if self.state.get('phase')=='final' and self.state.get('next_part'):options.append('collection_next')
         if (self.state.get('current') or self.current_item).get('collections'):options.append('collection_parts')
         if kind!='video' and count>1:options.append('jump')
@@ -913,14 +958,15 @@ class App(object):
         if current.get('content_key'):
             options+=['favorite','download']
             if current.get('update_available'):options.append('update_work')
-            if current.get('kind')!='slides':options.append('voice')
             if current.get('ownership') in ('managed-temp','managed-saved'):options.append('delete')
-        options+=['info','settings']
-        def operation():return xbmcgui.Dialog().select(self.tr('more'),[self.tr(k) for k in options])
+        options+=['info']
+        names={'repeat_unit':'repeat_frame','jump':'jump_frame'} if kind in ('film','slides') else {}
+        def operation():return xbmcgui.Dialog().select(self.tr('more'),[self.tr(names.get(k,k)) for k in options])
         index=self.modal('more',operation)
         if index<0:return
         key=options[index]
-        if key in ('repeat_unit','restart'):self.command(key)
+        if key in ('repeat_unit','restart','stop'):self.command(key)
+        elif key=='text':self.text_dialog()
         elif key=='collection_next':self.open_next_part()
         elif key=='collection_parts':self.show_collection_parts(self.state.get('current') or self.current_item,from_viewer=True)
         elif key=='jump':
@@ -1017,7 +1063,10 @@ class App(object):
         elif key=='copies' and item.get('content_key'):
             self.show_copies(item)
         elif key=='info':self.info(item)
-        elif key=='download':self.client.submit('download',{'item':item},self.loading_result)
+        elif key=='download':
+            request={'item':item}
+            if self.query.get('with_sound'):request['prefer_audio']=True
+            self.client.submit('download',request,self.loading_result)
         elif key=='update_work':self.client.submit('work.update',{'content_key':item['content_key']},self.loading_result)
         elif key=='collection_parts':self.show_collection_parts(item)
         elif key=='voice':self.choose_voice(item)
@@ -1407,7 +1456,7 @@ class App(object):
                 for topic in config['kids_topics']:
                     if topic in ('adults','for-adults'):continue
                     values.append({'mode':'kids','topic':topic});labels.append(self.tr('kids')+' · '+self.tr('topic_'+topic))
-                for topic in TOPICS:
+                for topic in config.get('topics',TOPICS):
                     if topic=='for-adults' or topic=='adults' and not self.settings.get('adult_access'):continue
                     values.append({'mode':'topic','topic':topic});labels.append(self.tr('topic_'+topic))
                 selected=xbmcgui.Dialog().select(self.tr('catalog_entry'),labels,preselect=next((i for i,v in enumerate(values) if v==entry),0))
@@ -1416,7 +1465,7 @@ class App(object):
                 selected=xbmcgui.Dialog().select(self.tr('catalog_policy_mode'),[self.tr('hide_selected'),self.tr('only_selected')],preselect=1 if field=='shown' else 0)
                 if selected>=0:patch={'policy':{'mode':['hide','only'][selected]}}
             else:
-                current=topics;topics=sorted(set(TOPICS).union(current)-set(['for-adults']));labels=[self.tr('topic_'+t) if t in TOPICS else t for t in topics]
+                current=topics;known=config.get('topics',TOPICS);topics=sorted(set(known).union(current)-set(['for-adults']));labels=[self.tr('topic_'+t) if t in known or t in TOPICS else t for t in topics]
                 selected=xbmcgui.Dialog().multiselect(self.tr('only_selected' if field=='shown' else 'hide_selected'),labels,preselect=[i for i,t in enumerate(topics) if t in current])
                 if selected is not None:patch={'policy':{field:[topics[i] for i in selected]}}
             if patch:
