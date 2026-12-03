@@ -91,6 +91,9 @@ class Prepared(object):
         image=figure.load_image(pose['hands' if view=='hands' else 'shadow'])
         return image,image
 
+    @property
+    def animated(self):return self.renderer is not None
+
     def render(self,index,time_ms,target,light=None,view='shadow',cancel=None):
         with self.lock:
             unit=self.units[index]
@@ -123,7 +126,7 @@ class Prepared(object):
             self.pcms[cache_key]=pcm
         return self.pcms[cache_key]
 
-    def audio_plan(self,index,skip=False,voice_language=None,voice_id=None,cancel=None,progress=None,scope_times=None,allow_native=False,music_override=False):
+    def audio_plan(self,index,skip=False,voice_language=None,voice_id=None,cancel=None,progress=None,scope_times=None,allow_native=False,music_override=False,allow_native_music=False):
         with self.lock:
             for pcm in self.pcms.values():
                 if hasattr(pcm,'close'):pcm.close()
@@ -132,8 +135,11 @@ class Prepared(object):
                 audio=dict(self.audio)
                 if getattr(self,'voice_source','package')=='off':audio['voices']=[]
                 if music_override:audio['music']=[]
-                native=AudioPlan.native_voice(audio,self.units[index],lambda r:os.path.join(self.root,r['path']),voice_id,voice_language or self.metadata.get('language','ru'),skip) if allow_native else None
+                native=AudioPlan.native_voice(audio,self.units[index],lambda r:os.path.join(self.root,r['path']),voice_id,voice_language or self.metadata.get('language','ru'),skip,duration=lambda path:self.formats.duration_ms(path,self.cancel)) if allow_native else None
                 if native:return native
+                if allow_native_music:
+                    native=AudioPlan.native_music(audio,self.units[index],lambda r:os.path.join(self.root,r['path']),duration=lambda path:self.formats.duration_ms(path,self.cancel),scope_times=scope_times,voice_id=voice_id,voice_language=voice_language or self.metadata.get('language','ru'),skip_voice=skip)
+                    if native:return native
                 return AudioPlan.for_unit(audio,self.units[index],self.load_pcm,voice_id,voice_language or self.metadata.get('language','ru'),skip_voice=skip,scope_times=scope_times)
             finally:self.cancel,self.progress=previous
 

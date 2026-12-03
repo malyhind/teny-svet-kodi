@@ -89,6 +89,7 @@ class UpdateController(object):
         self.clock=clock or time.time
         self.state_path=os.path.join(profile,'update-state-'+line+'.json')
         self.state=load_json(self.state_path,{'available':None,'prepared':None,'last_attempt':None})
+        self._digests={};self._published=None
     def seed(self,data):
         packages=index_packages(data,self.datadir)
         old=self.state.get('available')
@@ -171,13 +172,19 @@ class UpdateController(object):
             artifacts[name]={'path':prepared['path']} if ready else {'url':p['url']}
             if self.line=='modern':
                 if ready:
-                    digest=hashlib.sha256()
-                    with open(prepared['path'],'rb') as stream:
-                        while True:
-                            block=stream.read(1024*1024)
-                            if not block:break
-                            digest.update(block)
-                    artifacts[name+'.sha256']={'data':digest.hexdigest(),'mime':'text/plain'}
+                    path=prepared['path'];stat=os.stat(path);signature=(stat.st_size,stat.st_mtime,getattr(stat,'st_ino',None))
+                    cached=self._digests.get(path)
+                    if not cached or cached[0]!=signature:
+                        digest=hashlib.sha256()
+                        with open(path,'rb') as stream:
+                            while True:
+                                block=stream.read(1024*1024)
+                                if not block:break
+                                digest.update(block)
+                        cached=(signature,digest.hexdigest());self._digests[path]=cached
+                    artifacts[name+'.sha256']={'data':cached[1],'mime':'text/plain'}
                 else:artifacts[name+'.sha256']={'url':p['url']+'.sha256','mime':'text/plain'}
         # Gateway merges this line atomically; other compatible install entries remain available.
-        return self.gateway('repository_plan_line',{'line':self.line,'artifacts':artifacts})
+        if self._published==artifacts:return True
+        result=self.gateway('repository_plan_line',{'line':self.line,'artifacts':artifacts})
+        self._published=artifacts;return result

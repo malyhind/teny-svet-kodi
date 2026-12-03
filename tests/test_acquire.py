@@ -22,6 +22,9 @@ class MemoryFetcher(object):
   if progress:progress(size,size)
   return {'id':url,'path':path,'size':size,'http_status':200,'headers':{}}
  def discard(self,value):pass
+ def prefix(self,url,count,cancel=None,headers=None):
+  value=self.download(url,cancel,headers=headers)
+  with open(value['path'],'rb') as f:return f.read(count)
  def bytes(self,url,cancel=None,progress=None,headers=None,**kwargs):
   value=self.download(url,cancel,progress,headers)
   with open(value['path'],'rb') as f:raw=f.read()

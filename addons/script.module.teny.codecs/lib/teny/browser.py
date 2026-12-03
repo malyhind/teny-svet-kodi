@@ -12,7 +12,7 @@ import xbmcplugin
 from .app import App,ALPHABET
 from .compat import text,quote,unquote,text_type,integer_types,urlsplit
 from .errors import TenyError,require
-from .navigation import section_kind
+from .navigation import section_kind,category_query
 from .identity import key as identity_key
 
 ADDON='script.teny.svet'
@@ -101,54 +101,8 @@ class Commands(App):
                 else:self.filter_dialog(key)
         finally:self.defer_filters=False
 
-    def show_updates(self):
-        def operation():
-            while self.running:
-                state=self.client.sync('updates.state');available=state.get('available') or {}
-                status=self.tr('loading') if state.get('busy') else self.tr('update_available') if available.get('available') else self.tr('update_current')
-                if state.get('prepared'):status+=' · '+self.tr('update_prepared')
-                choices=['open_kodi','check_update','prepare_update','advanced']
-                selected=xbmcgui.Dialog().select(self.tr('updates')+' · '+status,[self.tr(k) for k in choices])
-                if selected<0:return
-                if selected in (1,2):
-                    self.client.sync('updates.check' if selected==1 else 'updates.prepare');continue
-                if selected==3:self.update_preferences();continue
-                if not available.get('available') or state.get('busy'):
-                    xbmcgui.Dialog().ok(self.tr('updates'),status);continue
-                intent=uuid.uuid4().hex;progress=None;launched=False
-                try:
-                    self.client.sync('updates.open',{'intent_id':intent})
-                    progress=xbmcgui.DialogProgress();progress.create(self.tr('updates'),self.tr('loading'))
-                    while not self.monitor.abortRequested() and not progress.iscanceled():
-                        current=self.client.sync('updates.state')
-                        if current.get('handoff_id')==intent and current.get('handoff')=='ready':
-                            progress.close();progress=None
-                            self.client.sync('updates.launch',{'intent_id':intent});launched=True;return
-                        if current.get('error'):raise TenyError(current['error'].get('code','update.failed'))
-                        if not current.get('busy') and current.get('handoff')!='preparing':raise TenyError('update.prepare_required')
-                        self.monitor.waitForAbort(.2)
-                finally:
-                    if progress:progress.close()
-                    if not launched:self.client.sync('updates.cancel_handoff',{'intent_id':intent})
-        return self.modal('updates',operation) if self.scene else operation()
 
-    def update_preferences(self):
-        try:
-            if self.authorize_settings():self.edit_update_preferences()
-        finally:self.client.sync('settings.close')
 
-    def edit_update_preferences(self):
-        keys=['update_interval','update_mode','show_on_home']
-        while self.running:
-            selected=xbmcgui.Dialog().select(self.tr('advanced'),[self.tr(k) for k in keys])
-            if selected<0:return
-            self.refresh_settings();key=keys[selected]
-            if key=='update_interval':
-                values=['manual','startup','1h','6h','24h'];labels=[self.tr('interval_'+v) for v in values];setting=key
-            elif key=='update_mode':values=['check_only','check_and_download'];labels=[self.tr(v) for v in values];setting=key
-            else:values=[False,True];labels=[self.tr('off'),self.tr('on')];setting='update_on_home'
-            current=self.settings.get(setting);choice=xbmcgui.Dialog().select(self.tr(key),labels,preselect=values.index(current) if current in values else 0)
-            if choice>=0:self.set_setting(setting,values[choice])
 
 class Browser(object):
     def __init__(self,handle,params=None,ui=None,plugin=None):
@@ -231,10 +185,10 @@ class Browser(object):
         label=self.tr('search') if 'q' in self.query else self.tr(view or section_kind(kind) or 'library')
         path=[label]
         if section_kind(kind)=='hands':path.append(self.tr('figure' if kind=='figure' else 'lessons' if self.query.get('hand_type')=='lesson' else 'shows'))
-        if view!='continue':path.append(self.tr('kids' if self.query.get('collection')=='kids' else 'all_works'))
+        if view!='continue':path.append(self.tr('with_sound' if self.query.get('with_sound') else 'kids' if self.query.get('collection')=='kids' else 'all_works'))
         if self.query.get('topic'):path.append(self.tr('topic_'+self.query['topic']))
         if self.query.get('series'):path.append(self.query.get('series_label') or self.query['series'])
-        conditions=[self.ui.filter_label(k,self.query[k]) for k in sorted(self.query) if k not in ('kind','collection','topic','hand_type','offset','view','series','series_namespace','series_label') and self.query[k] not in ('',[])]
+        conditions=[self.ui.filter_label(k,self.query[k]) for k in sorted(self.query) if k not in ('kind','collection','with_sound','topic','hand_type','offset','view','series','series_namespace','series_label') and self.query[k] not in ('',[])]
         return ' · '.join([' → '.join(path)]+conditions)
     def section(self):
         self.enter_query();kind=self.query.get('kind');view=self.query.get('view')
@@ -246,16 +200,13 @@ class Browser(object):
         else:
             current=self.query.get('collection')=='kids'
             for position,kids in enumerate((current,not current)):
-                query=dict(self.query);query.pop('offset',None)
-                if kids:query['collection']='kids'
-                else:query.pop('collection',None)
-                if kids!=current:query.pop('topic',None)
+                query=category_query(self.query,'kids' if kids else 'all')
                 label=self.tr('kids' if kids else 'all_works')
                 if query.get('topic'):label+=' · '+self.tr('topic_'+query['topic'])
                 self.row(label,location('list',query),True,art=self.ui.section_art(kind) if kind else None)
                 if position==0 and kind=='film' and view!='continue':
-                    sound_query=dict(self.query,with_sound=True);sound_query.pop('offset',None)
-                    self.row(self.tr('with_sound'),location('list',sound_query),True)
+                    sound_query=category_query(self.query,'sound')
+                    self.row(self.tr('with_sound'),location('list',sound_query),True,art=self.ui.section_art('film'))
         if kind in ('theatre','hands','lesson') and not view:self.row(self.tr('series'),location('series',self.query),True)
         if view!='continue':
             for key,field in [('topic','topic'),('initial','initial')]:
@@ -339,7 +290,7 @@ class Browser(object):
         language_before=[]
         def operation():
             language_before.append(self.ui.tr.language)
-            base={k:v for k,v in self.query.items() if k in ('kind','hand_type','collection','view','series','series_namespace','series_label')}
+            base={k:v for k,v in self.query.items() if k in ('kind','hand_type','collection','with_sound','view','series','series_namespace','series_label')}
             self.ui.nav.enter('search' if 'q' in self.query else 'library',self.query.get('kind'),self.query,base,push=False)
             if route=='open':self.ui.open_item(dict(reference(json.loads(self.params['item'])),resume=json.loads(self.params['item']).get('resume')))
             elif route=='item_actions':self.ui.card_actions(self.resolved_item())
@@ -351,10 +302,11 @@ class Browser(object):
             elif route=='topic':self.ui.filter_dialog('topic')
             elif route=='with_sound':
                 require(self.query.get('kind')=='film','ui.invalid_route')
-                if self.ui.query.get('with_sound'):self.ui.query.pop('with_sound',None)
-                else:
-                    self.ui.query['with_sound']=True;self.ui.client.submit('voices.refresh')
-                self.ui.query.pop('offset',None);self.ui.reload()
+                target=category_query(self.ui.query,'all' if self.ui.query.get('with_sound') else 'sound')
+                self.ui.query.clear();self.ui.query.update(target)
+                self.ui.nav.current['base_query']={k:v for k,v in target.items() if k in ('kind','hand_type','collection','with_sound','view')}
+                if target.get('with_sound'):self.ui.client.submit('voices.refresh')
+                self.ui.reload()
             elif route=='alphabet':
                 letters=[v or self.tr('all') for v in ALPHABET];current=self.query.get('initial','')
                 selected=xbmcgui.Dialog().select(self.tr('initial'),letters,preselect=ALPHABET.index(current) if current in ALPHABET else 0)

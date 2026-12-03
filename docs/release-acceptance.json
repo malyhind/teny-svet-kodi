@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "functional_version": "1.0.6",
-  "source_acceptance_complete": true,
+  "functional_version": "1.0.7",
+  "source_acceptance_complete": false,
   "original_code_license": "MIT",
   "changed_audio_boundary_accepted": true,
   "supported_Kodi": "17+",
@@ -15,5 +15,42 @@
   "portable_artwork_lifecycle_accepted": true,
   "native_artwork_event_accepted": true,
   "physical_audio_quality_verified": false,
-  "known_intermittent_TLS_cause_found": false
+  "known_intermittent_TLS_cause_found": false,
+  "current_review": "reports/TV-parity-review-2026-12-03.json",
+  "original_archive_audio_acceptance_open": true,
+  "checked_update": {
+    "kind": "changed-path-acceptance",
+    "pending_requirements": [
+      "FV-06",
+      "TV-06"
+    ],
+    "source_hashes": {
+      "addons/script.module.teny.codecs/lib/teny/catalog.py": "449542d43f7bd53e768b71b887d2bb4648dbb780c0791cb1050ebbb431dacb92",
+      "addons/script.module.teny.codecs/lib/teny/service.py": "7eb455790dcbdcff7f291da122176407a85b716b8c80d4edc0aa0a1072fa7fe5",
+      "addons/script.module.teny.codecs/lib/teny/playback.py": "2b6cde38d90152d8326965701d59a4cc7ab53aee952e89e977659e8021686ad0",
+      "addons/script.module.teny.codecs/lib/teny/transfers.py": "32033e90ba66d8afeaf8e17ccb92daf0ec31b00cab8c7332e37d2bedf9d1f881",
+      "addons/script.module.teny.codecs/lib/teny/voice_assets.py": "b224456ed2783399d06c1ec76a415deb95067c73a00080c25f411d80e19d3ee4",
+      "addons/script.module.teny.codecs/lib/teny/acquire.py": "a09c813f6345bf990f2304e1bd1c5370d1edc63d77018c737f1f6f4281fd44d4",
+      "addons/script.module.teny.codecs/lib/teny/bundles.py": "3c161d46221a5c84f4b4fa746de198eb381c8fc10adddcdf86fc3604fd7639e0",
+      "addons/script.module.teny.codecs/lib/teny/live_transport.py": "d9bdb4a0954dce5b964e028145c7b5881d23714a7153c1c505babf338dd95c8e",
+      "addons/script.module.teny.codecs/lib/teny/archive_audio.py": "dfcf779886cde0cd89ab6a4882d0fb9c340c671d66415b3276965f001566609f",
+      "addons/script.module.teny.codecs/lib/teny/updates.py": "88603b0a3b6a44f27a85999c76e9a273d835dac94a94d27b1d694c3eb84fc0c4",
+      "addons/script.module.teny.codecs/lib/teny/media_formats.py": "98cf6058b3f4988cc0492685f6a31fffffb0e63206cce48f64a1b5e66d183df7",
+      "addons/script.module.teny.codecs/lib/teny/ready.py": "f44d993ffe4c201642070f6d0b8ef4267d80acd091ba01ecb5241ef0d6866082",
+      "addons/script.module.teny.codecs/lib/teny/browser.py": "b26d8e9a4461c86e4b4242d4eb6ce2a74400be56ca9825bd6cfbf4de3275b7dd",
+      "addons/script.module.teny.codecs/lib/teny/engine.py": "c3566e538e1ab47ef7011575cbd36edc3bf255ae1b7008e6c518c21cc3feac1c",
+      "addons/script.module.teny.codecs/lib/teny/app.py": "c803c66a5e211acdc134cfe3076d8bf265fcbcfd7639b032b971db8e9ce49c42",
+      "addons/script.module.teny.codecs/lib/teny/source_open.py": "ee077a7f3b970fd1c88f2091947553037bbb2df355446b1b0708d7efecd0ba76",
+      "addons/script.module.teny.codecs/lib/teny/audio.py": "4be794485d66d4e110018a9a6cd22c2e2769cb7d2ce2f06b5052bd053ceb45c4",
+      "addons/script.module.teny.codecs/lib/teny/navigation.py": "b45092abe9e609d230b4e3166ef4f9416a6354100166d8a45379c556a916c3e1",
+      "addons/script.module.teny.codecs/lib/teny/video_sources.py": "b544479cac22c80b756e0443d481297c2f0fb56820d9987e58bb3d6f88a13c79",
+      "addons/script.module.teny.codecs/lib/teny/kodi_media.py": "a5f856d46b0677405b13b1e8589055f742663351da2f9345e42d5cece3e82ff7",
+      "addons/script.teny.svet/resources/skins/Default/1080i/Overlay.xml": "2c790d505f7af364f522cf3516828159a5f29cb3d3362962654f2aa485ab6191"
+    },
+    "removed_sources": [
+      "addons/script.teny.svet/resources/skins/Default/1080i/Main.xml",
+      "addons/script.teny.svet/resources/skins/Default/1080i/Updates.xml"
+    ],
+    "whole_product_accepted": false
+  }
 }

@@ -34,3 +34,11 @@ def action_token(item):
     return '|'.join((item_token(item),text(item.get('revision_key') or ''),text(item.get('copy_id') or '')))
 
 def section_kind(kind):return 'hands' if kind in ('figure','lesson') else kind
+
+def category_query(query,category):
+    current='sound' if query.get('with_sound') else 'kids' if query.get('collection')=='kids' else 'all'
+    result=dict(query) if current==category else {key:query[key] for key in ('kind','hand_type','view') if key in query}
+    result.pop('offset',None);result.pop('with_sound',None);result.pop('collection',None)
+    if category=='sound':result['with_sound']=True
+    elif category=='kids':result['collection']='kids'
+    return result

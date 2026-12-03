@@ -75,25 +75,27 @@ class Session(object):
         self.emit('prepare', index=self.index, unit=copy.deepcopy(self.unit), time_ms=position, voice_policy=self.voice_policy)
 
     def ready(self, generation, resources=True):
-        if generation != self.generation or self.phase in ('closed', 'final'): return False
+        if generation != self.generation or self.phase in ('closed', 'final', 'error'): return False
         self.resources_ready = resources
         if self.phase == 'preparing': self._start_if_ready()
         return True
 
     def frame_published(self, generation):
-        if generation != self.generation or self.phase in ('closed', 'final'): return False
+        if generation != self.generation or self.phase in ('closed', 'final', 'error'): return False
         if self.published: return True
         self.published = True
         self._start_if_ready()
         return True
 
     def _start_if_ready(self):
+        if self.phase in ('closed','final','error'):return
         if not (self.published and self.resources_ready): return
         if self.transport_intent == 'stopped': self.phase = 'stopped'
         elif self.explicit_pause or self.modal_pause or self.white_field: self.phase = 'paused'
         else:
+            already_started=self.phase in ('running','waiting')
             self.phase = 'waiting' if self.motion_complete and self.mode == 'manual' else 'running'
-            self.emit('media_start', time_ms=self.time_ms, voice_policy=self.voice_policy)
+            if not already_started:self.emit('media_start', time_ms=self.time_ms, voice_policy=self.voice_policy)
         self.last_tick = self.clock()
 
     def tick(self, media_time_ms=None, buffering=False,transitions=True):
@@ -142,6 +144,7 @@ class Session(object):
         self._prepare(self.action_ms if direction < 0 and self.kind in ('theatre','hands') else 0)
 
     def dispatch(self, command, command_id=None, origin='ui', seq=None, **data):
+        if self.phase=='closed':return self.snapshot()
         if command_id and command_id in self.seen: return self.snapshot()
         if seq is not None and seq <= self.last_event_seq.get(origin, -1): return self.snapshot()
         if command_id: self.seen.add(command_id)
@@ -174,6 +177,7 @@ class Session(object):
         elif command == 'close_control': self.control_open = False
         elif command == 'modal_enter':
             self.modal_stack.append({'owner': data['owner'], 'focus': data.get('focus')})
+            if self.phase in ('running','waiting'):self.phase='paused'
             self.emit('media_pause')
         elif command == 'modal_leave':
             if self.modal_stack and self.modal_stack[-1]['owner']==data['owner']:
@@ -215,7 +219,10 @@ class Session(object):
             require(isinstance(data.get('enabled'),bool),'text.invalid_enabled')
             self.text_enabled=data['enabled'];self.emit('caption',page=self.text_page)
         elif command == 'view': self.view = data['view']; self.emit('render', time_ms=self.time_ms)
-        elif command == 'white_field': self.white_field = True;self.emit('media_pause');self.emit('white_field')
+        elif command == 'white_field':
+            self.white_field = True
+            if self.phase in ('running','waiting'):self.phase='paused'
+            self.emit('media_pause');self.emit('white_field')
         elif command == 'leave_white':
             self.white_field=False;self.last_tick=self.clock();self.emit('render',time_ms=self.time_ms)
             if not self.explicit_pause and not self.modal_pause and self.transport_intent=='play':self._start_if_ready()

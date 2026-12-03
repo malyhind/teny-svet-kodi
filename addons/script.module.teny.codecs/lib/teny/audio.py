@@ -155,7 +155,7 @@ class AudioPlan(object):
         self.unrecorded_voice=False
 
     @classmethod
-    def native_voice(cls,audio,unit,resolve,voice_id=None,voice_language=None,skip_voice=False):
+    def native_voice(cls,audio,unit,resolve,voice_id=None,voice_language=None,skip_voice=False,duration=None):
         """Use Kodi directly for an ordinary single file; no PCM tap is needed."""
         if skip_voice:return None
         for assignment in audio.get('music',[]):
@@ -166,13 +166,47 @@ class AudioPlan(object):
         cues=[c for c in (voice or {}).get('cues',[]) if c.get('episode_id')==unit['id']]
         if len(cues)!=1 or cues[0].get('at_ms',0)!=0:return None
         cue=cues[0]
-        if cue.get('kind')=='tts':return None
+        if cue.get('kind')=='tts' or cue.get('gain',1)!=1:return None
         resources={r['id']:r for r in audio.get('resources',[])};resource=resources[cue['resource_id']]
         if resource.get('kind','file')!='file' or os.path.splitext(resource.get('path',''))[1].lower() in ('.mid','.midi'):return None
         start=cue.get('start_ms',cue.get('from_ms',0));end=cue.get('end_ms',cue.get('until_ms',resource.get('duration_ms')))
+        path=resolve(resource)
+        if end is None and duration:end=duration(path)
         if end is None or not 0<=start<end:return None
         result=cls(unit['id'],[],[{'id':cue['id'],'block_ids':cue.get('block_ids',[]),'start_ms':0,'end_ms':end-start}],end-start if cue.get('required',True) else 0,voice.get('language'))
-        result.native_clip={'path':resolve(resource),'from_ms':start,'until_ms':end,'duration_ms':end-start}
+        result.native_clip={'path':path,'from_ms':start,'until_ms':end,'duration_ms':end-start}
+        return result
+
+    @classmethod
+    def native_music(cls,audio,unit,resolve,duration=None,scope_times=None,voice_id=None,voice_language=None,skip_voice=False):
+        """One ordinary music file at unity gain uses the existing Kodi Player.
+
+        Layering, fades, loops and non-unity gains keep their authored bus plan.
+        Package/scene clock offsets are applied before play, like speech cuts.
+        """
+        voices=audio.get('voices',[])
+        voice=next((v for v in voices if v['id']==voice_id),None) if voice_id else next((v for v in voices if not voice_language or v.get('language')==voice_language),None)
+        if not skip_voice and any(c.get('episode_id')==unit['id'] for c in (voice or {}).get('cues',[])):return None
+        applicable=[]
+        for assignment in audio.get('music',[]):
+            scope=assignment.get('scope','package')
+            if scope=='package' or scope=='scene' and assignment.get('scope_id')==unit.get('scene_id') or scope in ('episode','action') and assignment.get('scope_id')==unit['id']:applicable.append(assignment)
+        if len(applicable)!=1:return None
+        choice=applicable[0]
+        if choice.get('mode','resource')!='resource' or choice.get('gain',1)!=1 or choice.get('at_ms',0)!=0 or choice.get('repeat','once')!='once' or choice.get('fade_in_ms',0) or choice.get('fade_out_ms',0):return None
+        resource=next(r for r in audio.get('resources',[]) if r['id']==choice['resource_id'])
+        if resource.get('kind','file')!='file' or os.path.splitext(resource.get('path',''))[1].lower() not in ('.mp3','.wav','.m4a','.aac','.flac'):return None
+        path=resolve(resource);end=choice.get('end_ms',resource.get('duration_ms'))
+        if end is None and duration:end=duration(path)
+        if end is None:return None
+        begin=choice.get('start_ms',0)
+        if not 0<=begin<end:return None
+        if choice.get('until_ms') is not None:end=min(end,begin+choice['until_ms'])
+        times=scope_times or {};scope=choice.get('scope','package')
+        origin=times.get(scope+'_ms',0)-times.get('episode_ms',0) if scope in ('package','scene') else 0
+        if origin<0:return None
+        start=begin+origin;result=cls(unit['id'],[],[],0)
+        if start<end:result.native_clip={'path':path,'from_ms':start,'until_ms':end,'duration_ms':end-start}
         return result
 
     @classmethod

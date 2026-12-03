@@ -25,6 +25,38 @@ class Embed(HTMLParser):
 def attributes(text):
     return dict((m.group(1),m.group(2).strip('"')) for m in re.finditer(r'([A-Z0-9-]+)=("[^"]*"|[^,]*)',text))
 
+def video_links(raw):
+    stripped=raw.lstrip();head=raw[:128]
+    if stripped.startswith(b'<') and (b'<?xml' in head or stripped.startswith((b'<feed',b'<redirect'))):
+        require(b'<!DOCTYPE' not in raw.upper(),'source.invalid_xml');doc=ET.fromstring(raw)
+        require(not doc.findtext('./event/encrypted') and doc.findtext('./event/free','1')!='0','source.restricted')
+        candidates=[n.text.strip() for tag in ('video','track','location') for n in doc.iter(tag) if n.text and n.text.strip().startswith(('http://','https://'))]
+    elif stripped.startswith((b'{',b'[')):
+        value=json.loads(raw.decode('utf8'));entries=value.get('sources',[]) if isinstance(value,dict) else value
+        candidates=[x.get('src') or x.get('url') for x in entries if isinstance(x,dict)]
+    else:
+        parser=Embed();parser.feed(raw.decode('utf8'));candidates=parser.urls
+    require(candidates,'source.video_unavailable');return candidates
+
+def resolve_video(url,fetcher,cancel=None,progress=None):
+    """Resolve metadata only. Kodi/LiveRelay buffer the actual media on demand."""
+    target=url;seen=set();headers={'Referer':url}
+    while True:
+        check_cancel(cancel);target=remote_url(target,url)
+        require(target not in seen,'source.redirect_loop');seen.add(target)
+        head=fetcher.prefix(target,128,cancel,headers)
+        stripped=head.lstrip(b'\xef\xbb\xbf \r\n')
+        if stripped.startswith((b'<',b'{',b'[')):
+            raw,info=fetcher.bytes(target,cancel,progress,headers)
+            target=remote_url(video_links(raw)[0],target);continue
+        require(head and not head.startswith(b'%PDF-'),'source.invalid_video')
+        ext=os.path.splitext(urlsplit(target).path)[1].lower()
+        if stripped.startswith(b'#EXTM3U'):ext='.m3u8'
+        elif head[4:8]==b'ftyp':ext='.mp4'
+        elif head.startswith(b'\x1aE\xdf\xa3'):ext='.mkv'
+        elif head.startswith(b'OggS'):ext='.ogv'
+        return {'url':target,'source_url':url,'headers':headers,'filename':'video'+(ext if ext in ('.m3u8','.mp4','.mkv','.webm','.ts','.mov','.m4v','.avi','.mpg','.mpeg','.ogv') else '.bin')}
+
 def obtain_video(bundle,url,fetcher,cancel=None,progress=None):
     visited=set();resolved={};cache={};held=[];counter=[0]
     headers={'Referer':url}
@@ -103,17 +135,7 @@ def obtain_video(bundle,url,fetcher,cancel=None,progress=None):
         if head.lstrip().startswith((b'<',b'{',b'[')):
             visited.add(target)
             with open(result['path'],'rb') as inp:raw=inp.read()
-            stripped=raw.lstrip()
-            if stripped.startswith(b'<') and (b'<?xml' in head or stripped.startswith((b'<feed',b'<redirect'))):
-                require(b'<!DOCTYPE' not in raw.upper(),'source.invalid_xml');doc=ET.fromstring(raw)
-                require(not doc.findtext('./event/encrypted') and doc.findtext('./event/free','1')!='0','source.restricted')
-                candidates=[n.text.strip() for tag in ('video','track','location') for n in doc.iter(tag) if n.text and n.text.strip().startswith(('http://','https://'))]
-            elif stripped.startswith((b'{',b'[')):
-                value=json.loads(raw.decode('utf8'));entries=value.get('sources',[]) if isinstance(value,dict) else value
-                candidates=[x.get('src') or x.get('url') for x in entries if isinstance(x,dict)]
-            else:
-                parser=Embed();parser.feed(raw.decode('utf8'));candidates=parser.urls
-            require(candidates,'source.video_unavailable');return walk(remote_url(candidates[0],target))
+            return walk(remote_url(video_links(raw)[0],target))
         ext=os.path.splitext(urlsplit(target).path)[1].lower()
         if head[4:8]==b'ftyp':ext='.mp4'
         elif head.startswith(b'\x1aE\xdf\xa3'):ext='.mkv'

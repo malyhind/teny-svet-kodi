@@ -14,29 +14,13 @@ from .localization import Localizer,theme
 from .errors import TenyError,require
 from . import error_ui
 from . import about
-from .navigation import Navigation,item_token,action_token,section_kind
+from .navigation import Navigation,item_token,section_kind
 from . import ui_launch
 
 STEP={1:'caption_left',2:'caption_right',3:'previous',4:'next',12:'pause',13:'stop',14:'next',15:'previous',16:'ff',17:'rewind',79:'play',229:'toggle'}
 BACK=(9,10,92,216,247)
 ALPHABET=['']+list('АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ')+['A–Z','#']
 
-class MainWindow(xbmcgui.WindowXML):
-    def onInit(self):
-        if self.app:self.app.events.put(('main_init',))
-    def onClick(self,ident):
-        if not self.app:return
-        position=self.getControl(130 if ident==130 else 200).getSelectedPosition() if ident in (106,130,200) else -1
-        token=None
-        if ident in (106,130,200) and position>=0:
-            try:token=self.getControl(130 if ident==130 else 200).getSelectedItem().getProperty('teny_action')
-            except RuntimeError:return
-        self.app.events.put(('click',ident,position,token))
-    def onAction(self,action):
-        if hasattr(self,'app') and self.app is None:return
-        ident=action.getId()
-        if ident in BACK:self.app.events.put(('main_back',))
-        elif ident==117 and self.getFocusId()==200:self.onClick(106)
 
 class SceneWindow(xbmcgui.WindowXMLDialog):
     def onInit(self):
@@ -55,11 +39,6 @@ class TextWindow(xbmcgui.WindowXMLDialog):
     def onAction(self,action):self.events.put(action.getId())
     def onClick(self,ident):self.events.put(7)
 
-class UpdatesDialog(xbmcgui.WindowXMLDialog):
-    def onInit(self):self.app.events.put(('updates_init',self.serial))
-    def onClick(self,ident):self.app.events.put(('updates_action',ident,self.serial))
-    def onAction(self,action):
-        if action.getId() in BACK:self.app.events.put(('updates_action',504,self.serial))
 
 class App(object):
     def __init__(self,client=None,addon=None,monitor=None):
@@ -68,16 +47,14 @@ class App(object):
         self.events=Queue();self.client=client or Client(self.profile);self.running=True
         self.frontend_id=uuid.uuid4().hex
         self.monitor=monitor or xbmc.Monitor();self.nav=Navigation();self.items=[]
-        self.window=None;self.scene=None;self.overlay=None;self.surface=None;self.main_xml=None
+        self.scene=None;self.overlay=None;self.surface=None
         self.frame_key=None;self.state={};self.pending_poll=False;self.last_poll=0;self.last_back=0;self.last_error=None
+        self.loading_key=None;self.loading_since=0
         self.seq=0;self.resume_dialog=False
         self.white_surface=None
         self.panel_open_last=False
         self.settings={};self.tr=Localizer('ru')
-        self.updates_window=None;self.update_poll=False;self.update_last_poll=0
-        self.update_serial=0;self.update_parent=None;self.update_intent=None;self.update_opening=False
         self.opening=None;self.open_serial=0;self.active_session=None;self.return_screen=None
-        self.home_history_rows=[];self.home_news_rows=[];self.list_total=0
         self.reset_focus=True;self.current_item={}
         self.native_ui=False
         self.control_dialog_active=False;self.last_snapshot_serial=0
@@ -99,22 +76,8 @@ class App(object):
     @focus_token.setter
     def focus_token(self,value):self.nav.current['focus']=value
 
-    def remember_focus(self):
-        if not self.window:return
-        try:
-            position=self.window.getControl(200).getSelectedPosition()
-            if 0<=position<len(self.items):self.focus_token=item_token(self.items[position])
-            self.nav.current['position']=max(0,position)
-            self.nav.current['focus_control']=self.window.getFocusId()
-        except (RuntimeError,AttributeError):pass
 
-    def navigate(self,route,kind=None,query=None,base_query=None):
-        self.remember_focus();self.nav.enter(route,kind,query,base_query);self.reset_focus=True
-        self.render_current()
 
-    def render_current(self):
-        if self.route=='home':self.render_home()
-        else:self.reload()
 
     def prepare(self):
         try:self.client.sync('health',timeout=2)
@@ -142,20 +105,17 @@ class App(object):
             if native and operation:operation()
             while self.running and not self.monitor.abortRequested():
                 self.client.pump()
-                owner=self.overlay or self.scene or self.window
+                owner=self.overlay or self.scene
                 if owner and ui_launch.poll(owner,self.frontend_id):self.show_settings()
                 while True:
                     try:event=self.events.get_nowait()
                     except Empty:break
                     self.handle(event)
                 if not self.running:break
-                if native and not (self.scene or self.opening is not None or self.updates_window) and self.client.idle():break
+                if native and not (self.scene or self.opening is not None) and self.client.idle():break
                 if self.scene and not self.pending_poll and time.time()-self.last_poll>=0.1:
                     session=self.active_session
                     self.pending_poll=True;self.last_poll=time.time();self.client.submit('snapshot',callback=lambda value,error,session=session:self.update_stage(value,error,session))
-                if self.updates_window and not self.update_poll and time.time()-self.update_last_poll>=1:
-                    serial=self.update_serial
-                    self.update_poll=True;self.update_last_poll=time.time();self.client.submit('updates.state',callback=lambda value,error,serial=serial:self.updates_state(value,error,serial))
                 self.monitor.waitForAbort(0.025)
         finally:
             self.close_ui()
@@ -166,11 +126,11 @@ class App(object):
         self.exit_to_kodi=self.native_ui
 
     def close_ui(self):
-        ui_launch.release(self.overlay or self.scene or self.window,self.frontend_id,xbmcgui)
+        ui_launch.release(self.overlay or self.scene,self.frontend_id,xbmcgui)
         try:self.client.sync('frontend.close',{'frontend_id':self.frontend_id},timeout=5)
         except Exception:pass
         scene=self.scene;home=self.exit_to_kodi;self.exit_to_kodi=False
-        for window in (self.updates_window,self.overlay,self.window):
+        for window in (self.overlay,):
             if window:window.app=None;window.close()
         if scene:scene.app=None
         if scene:scene.close()
@@ -178,35 +138,24 @@ class App(object):
             # Scene is a dialog: close it before activating another window.
             # The underlying catalogue stays active throughout the close.
             xbmc.executebuiltin('ActivateWindow(Home)',True)
-        self.updates_window=self.overlay=self.scene=self.window=None
+        self.overlay=self.scene=None
         self.surface=self.white_surface=None
         self.client.close()
 
     def handle(self,event):
         if not self.running:return
         kind=event[0]
-        if self.scene and kind in ('main_init','main_back','click'):return
         if not self.scene and kind in ('stage_click','stage_action','overlay_init'):return
-        if not self.updates_window and kind in ('updates_init','updates_action'):return
         if kind in ('stage_click','stage_action') and len(event)>2 and event[2]!=self.active_session:return
         if kind=='overlay_init' and len(event)>1 and event[1]!=self.active_session:return
         if kind=='scene_init' and (not self.scene or event[1]!=self.active_session):return
-        if kind=='updates_action' and len(event)>2 and event[2]!=self.update_serial:return
-        if kind=='updates_init' and len(event)>1 and event[1]!=self.update_serial:return
-        if kind=='main_init':ui_launch.publish(self.window,self.frontend_id);self.render_current()
-        elif kind=='scene_init':ui_launch.publish(self.scene,self.frontend_id)
-        elif kind=='main_back':self.back()
-        elif kind=='click':self.click(event[1],event[2],event[3] if len(event)>3 else None)
+        if kind=='scene_init':ui_launch.publish(self.scene,self.frontend_id)
         elif kind=='stage_click':self.stage_click(event[1])
         elif kind=='stage_action':self.stage_action(event[1])
         elif kind=='overlay_init':
             self.overlay.getControl(400).setVisible(False)
             if len(event)>2:self.overlay_window_id=event[2]
             ui_launch.publish(self.overlay,self.frontend_id,ident=self.overlay_window_id)
-        elif kind=='updates_init':
-            self.updates_window.getControl(502).setLabel(self.tr('open_kodi'));self.updates_window.getControl(503).setLabel(self.tr('advanced'));self.updates_window.getControl(504).setLabel(self.tr('back'))
-            self.updates_window.setFocusId(502)
-        elif kind=='updates_action':self.updates_action(event[1])
 
     def error(self,error):
         xbmcgui.Dialog().ok(self.tr('failed'),error_ui.message(error,self.tr))
@@ -226,134 +175,18 @@ class App(object):
         base=os.path.join(self.path,'resources/media',kind)
         return base+'.jpg' if os.path.isfile(base+'.jpg') else base+'.png'
 
-    def screen_action(self,item):return 'item:'+str(self.nav.epoch)+':'+action_token(item)
 
-    def fill(self,title,items,selected=None):
-        if not self.reset_focus:self.remember_focus();selected=self.focus_token
-        selected=selected or self.focus_token
-        # A Kodi container must not remain focused while its items are cleared.
-        # Header 101 exists even before the first asynchronous listing arrives.
-        self.window.setFocusId(101)
-        self.items=items;control=self.window.getControl(200);control.reset()
-        values=[]
-        for item in items:
-            entry=xbmcgui.ListItem(label=item.get('title',''),label2=item.get('description',''))
-            art=item.get('art') or self.section_art(item.get('kind') or self.kind)
-            if item.get('path') and item.get('cover'):
-                art='zip://'+quote(item['path'],safe='')+'/'+item['cover']
-            entry.setArt({'icon':art,'thumb':art});entry.setProperty('content_key',item_token(item));entry.setProperty('teny_action',self.screen_action(item));values.append(entry)
-        control.addItems(values)
-        self.window.getControl(110).setLabel(title)
-        self.window.setProperty('teny.brandline',self.tr('brandline'))
-        self.window.setProperty('teny.navigation_hint',self.tr('navigation_hint'))
-        if self.route=='home':self.window.setProperty('teny.navigation_hint',self.tr('navigation_hint_home'))
-        self.window.setProperty('teny.backdrop',self.section_art(self.kind))
-        for ident,key in [(101,'home'),(103,'search'),(106,'more'),(107,'shows'),(108,'figure'),(109,'lessons')]:self.window.getControl(ident).setLabel(self.tr(key))
-        self.window.getControl(113).setLabel(self.tr('exit'))
-        hands=self.route=='library' and section_kind(self.kind)=='hands'
-        self.window.setProperty('teny.hands_tabs','true' if hands else 'false')
-        self.window.getControl(120).setVisible(hands)
-        active=108 if self.kind=='figure' else 109 if self.query.get('hand_type')=='lesson' else 107
-        self.window.setProperty('teny.hands_tab',str(active))
-        alphabet=self.route=='library'
-        self.window.setProperty('teny.alphabet','true' if alphabet else 'false')
-        ribbon=self.window.getControl(130);ribbon.reset();letters=[]
-        for letter in ALPHABET:
-            entry=xbmcgui.ListItem(label=letter or self.tr('all'))
-            entry.setProperty('teny_action','initial:'+str(self.nav.epoch)+':'+letter)
-            entry.setProperty('teny_active','true' if letter==self.query.get('initial','') else 'false');letters.append(entry)
-        ribbon.addItems(letters);ribbon.selectItem(ALPHABET.index(self.query.get('initial','')) if self.query.get('initial','') in ALPHABET else 0)
-        ribbon.setPosition(606,246 if hands else 184);self.window.getControl(131).setPosition(392,246 if hands else 184)
-        self.window.getControl(131).setLabel(self.tr('filters'));self.window.getControl(131).setVisible(alphabet);ribbon.setVisible(alphabet)
-        self.window.getControl(132).setPosition(96,246 if hands else 184);self.window.getControl(132).setLabel(self.tr('all_kids'));self.window.getControl(132).setVisible(alphabet)
-        top=302 if hands else 240 if alphabet else 184
-        control.setPosition(96,top);control.setHeight(988-top)
-        if hands:self.window.getControl(active).setLabel('● '+self.tr({107:'shows',108:'figure',109:'lessons'}[active]))
-        fallback=min(self.nav.current.get('position',0),max(0,len(items)-1))
-        position=next((i for i,item in enumerate(items) if item_token(item)==selected),fallback)
-        if items:control.selectItem(position)
-        focus=self.nav.current.get('focus_control',200)
-        self.window.setFocusId(focus if focus in (101,103,106,113,200) or hands and focus in (107,108,109) or alphabet and focus in (130,131,132) else 200)
-        self.reset_focus=False
 
-    def render_home(self):
-        epoch=self.nav.renew();self.home_history_rows=[];self.home_news_rows=[]
-        self.compose_home()
-        self.client.submit('history',callback=lambda value,error:self.home_history(value,error,epoch))
-        self.client.submit('news.list',callback=lambda value,error:self.home_news(value,error,epoch))
 
-    def compose_home(self):
-        items=[{'title':self.tr(k),'description':self.tr(k+'_description'),'route':'section','section':k,'art':self.section_art(k)} for k in ('film','slides','theatre','hands')]
-        latest={}
-        for record in self.home_history_rows:
-            kind=section_kind(record['kind'])
-            if kind not in latest:latest[kind]=record
-        for kind in ('film','slides','theatre','hands'):
-            record=latest.get(kind)
-            if record is None:continue
-            metadata=json.loads(record['metadata_json'])
-            items.append({'title':self.tr('continue')+': '+metadata.get('title',''),'route':'open','content_key':record['content_key'],
-                          'revision_key':record['revision_key'],'copy_id':record.get('copy_id'),'kind':kind,'path':metadata.get('path'),'resume':True})
-        for item in self.home_news_rows:items.append(item)
-        self.window.setProperty('teny.context','')
-        self.fill(self.tr('title'),items,self.focus_token)
 
-    def home_history(self,history,error,epoch=None):
-        if error or self.route!='home' or epoch is not None and not self.nav.accepts(epoch):return
-        self.home_history_rows=history;self.compose_home()
 
-    def home_news(self,result,error,epoch=None):
-        if error or self.route!='home' or epoch is not None and not self.nav.accepts(epoch):return
-        unread=set(result['unread']);self.home_news_rows=[]
-        for item in result['items'][:3]:
-            self.home_news_rows.append({'title':('● ' if item['id'] in unread else '')+item['title'],'description':item.get('summary',''),
-                          'route':'news','id':item['id'],'scope_id':result['scope_id'],'content_key':'news:'+item['id']})
-        self.compose_home()
 
     def show_news(self,item):
         # This reads the actor's durable snapshot only, without network I/O.
         value=self.client.sync('news.read',{'scope_id':item['scope_id'],'id':item['id']})
         xbmcgui.Dialog().textviewer(value['item']['title'],value['body'])
 
-    def section(self,kind,hand_type=None,tab=False):
-        if kind=='hands' and hand_type is None:hand_type='show'
-        query=dict(self.query) if tab and section_kind(self.kind)=='hands' else {}
-        query.pop('hand_type',None);query.pop('offset',None);query['kind']=kind
-        if hand_type:query['hand_type']=hand_type
-        self.remember_focus();self.nav.enter('library',kind,query,push=not tab);self.reset_focus=True
-        if tab:self.nav.current['focus_control']=108 if kind=='figure' else 109 if hand_type=='lesson' else 107
-        epoch=self.nav.epoch
-        def entered(value,error):
-            if not self.nav.accepts(epoch):return
-            if error:return self.error(error)
-            if not tab and isinstance(value,dict):
-                self.query.update({k:v for k,v in value.get('entry_query',{}).items() if k in ('collection','topic')})
-            self.nav.current['base_query']={'kind':kind}
-            if hand_type:self.nav.current['base_query']['hand_type']=hand_type
-            if self.query.get('collection')=='kids':self.nav.current['base_query']['collection']='kids'
-            self.reload()
-        self.client.submit('catalog.enter',{'kind':kind},entered)
 
-    def reload(self):
-        epoch=self.nav.renew();query=dict(self.query)
-        self.client.submit('catalog.query',dict(query,limit=60),lambda value,error:self.list_result(value,error,epoch,query))
-    def list_result(self,result,error,epoch=None,query=None):
-        if epoch is not None and not self.nav.accepts(epoch):return
-        if self.route not in ('library','search'):return
-        if error:return self.error(error)
-        query=query if query is not None else self.query
-        self.list_total=result.get('total',len(result['items']))
-        items=result['items']
-        if not items:items=[{'title':self.tr('no_materials'),'route':'files'}]
-        active=[self.filter_label(k,query[k]) for k in sorted(query) if k not in ('kind','hand_type','offset','collection','topic') and query[k] not in ('',None,[])]
-        offset=int(query.get('offset',0))
-        if offset>0:items=[{'title':self.tr('previous_page'),'route':'page','offset':max(0,offset-60),'id':'previous'}]+items
-        if offset+60<self.list_total:items.append({'title':self.tr('next_page'),'route':'page','offset':offset+60,'id':'next'})
-        title='search' if self.route=='search' else 'hands' if section_kind(self.kind)=='hands' else self.kind or 'library'
-        path=[self.tr(title),self.tr('kids' if query.get('collection')=='kids' else 'all_works')]
-        if query.get('topic'):path.append(self.tr('topic_'+query['topic']))
-        self.window.setProperty('teny.context',' · '.join([' → '.join(path)]+active))
-        self.fill(self.tr(title),items,self.focus_token)
 
     def filter_label(self,key,value):
         if key=='sound_types':value=', '.join(self.tr('sound_'+v) for v in value)
@@ -363,21 +196,6 @@ class App(object):
         elif key=='sort':value=self.tr('sort_'+value)
         return self.tr(key)+': '+text(value)
 
-    def library_menu(self,position):
-        item=self.items[position] if 0<=position<len(self.items) else None
-        keys=(['filters'] if self.route in ('library','search') else [])+['files','settings','updates','refresh','news']
-        if item and item.get('content_key') and item.get('route')!='news':keys.insert(0,'card_actions')
-        heading=self.tr('more')+(' · '+item.get('title','') if item and item.get('content_key') else '')
-        selected=xbmcgui.Dialog().select(heading,[self.tr(k) for k in keys])
-        if selected<0:return
-        key=keys[selected]
-        if key=='card_actions':self.card_actions(item)
-        elif key=='files':self.open_file()
-        elif key=='settings':self.show_settings()
-        elif key=='updates':self.show_updates()
-        elif key=='filters':self.filter_dialog()
-        elif key=='refresh':self.client.submit('catalog.refresh',callback=lambda value,error:self.error(error) if error else xbmcgui.Dialog().notification(self.tr('library'),self.tr('loading')))
-        elif key=='news':self.news_list()
 
     def choose_collection(self):
         selected=xbmcgui.Dialog().select(self.tr('collection'),[self.tr('all_works'),self.tr('kids')],preselect=1 if self.query.get('collection')=='kids' else 0)
@@ -386,7 +204,6 @@ class App(object):
 
     def set_collection(self,value):
         if value==self.query.get('collection',''):return
-        self.remember_focus()
         for query in (self.query,self.nav.current['base_query']):
             if value:query['collection']=value
             else:query.pop('collection',None)
@@ -405,7 +222,7 @@ class App(object):
             if field not in keys:raise TenyError('ui.invalid_route')
             key=field
         if self.route not in ('library','search'):
-            self.remember_focus();self.nav.enter('search');self.reset_focus=True
+            self.nav.enter('search');self.reset_focus=True
         if key=='reset':self.nav.reset_filters();self.reload();return
         if key=='collection':self.choose_collection();return
         if key=='sound_types':
@@ -483,40 +300,6 @@ class App(object):
             if choice==0:self.news_list()
             elif choice==1:self.set_setting('news_on_home',not self.settings.get('news_on_home',True))
 
-    def click(self,ident,position,token=None):
-        self.last_back=0
-        if ident in (106,200) and token:
-            position=next((i for i,item in enumerate(self.items) if self.screen_action(item)==token),-1)
-            if position<0 and ident==200:return
-        if ident==101:self.opening=None;self.nav.home();self.reset_focus=True;self.render_home()
-        elif ident==102:self.open_file()
-        elif ident==103:
-            value=self.keyboard_text('search',self.query.get('q',''))
-            if value is not None:self.navigate('search',query={'q':value})
-        elif ident==104:self.show_settings()
-        elif ident==105:self.show_updates()
-        elif ident==106:self.library_menu(position)
-        elif ident==113:self.request_exit()
-        elif ident==131 and self.route=='library':self.filter_dialog()
-        elif ident==132 and self.route=='library':self.choose_collection()
-        elif ident==130 and self.route=='library' and 0<=position<len(ALPHABET):
-            letter=ALPHABET[position]
-            if token!='initial:'+str(self.nav.epoch)+':'+letter:return
-            self.remember_focus()
-            if letter:self.query['initial']=letter
-            else:self.query.pop('initial',None)
-            self.query.pop('offset',None);self.nav.current['focus_control']=130;self.nav.current['position']=0
-            self.focus_token=None;self.reset_focus=True;self.reload()
-        elif ident in (107,108,109) and self.route=='library' and section_kind(self.kind)=='hands':
-            self.section('figure' if ident==108 else 'hands','lesson' if ident==109 else None,tab=True)
-        elif ident==200 and 0<=position<len(self.items):
-            item=self.items[position];route=item.get('route')
-            if route=='section':self.section(item['section'])
-            elif route=='hands_type':self.section(item['section'],item.get('hand_type'))
-            elif route=='files':self.open_file()
-            elif route=='news':self.show_news(item)
-            elif route=='page':self.query['offset']=item['offset'];self.focus_token=None;self.nav.current['position']=0;self.reset_focus=True;self.reload()
-            else:self.open_item(item)
 
     def open_file(self):
         value=xbmcgui.Dialog().browse(1,self.tr('files'),'files','.teny|.teny-hands|.teny-figure|.teny-voice|.teny-film-voice|.cbz|.zip|.json|.png|.jpg|.jpeg|.webp',False,False,self.settings.get('read_folder',''))
@@ -534,7 +317,7 @@ class App(object):
 
     def open_item(self,item):
         if self.opening is not None:return
-        self.remember_focus();self.focus_token=item_token(item);self.return_screen=self.nav.snapshot()
+        self.focus_token=item_token(item);self.return_screen=self.nav.snapshot()
         self.open_serial+=1;serial=self.open_serial;epoch=self.nav.epoch;self.opening=serial
         def opened(result,error):
             if not self.running or self.opening!=serial or not self.nav.accepts(epoch):
@@ -546,7 +329,6 @@ class App(object):
             self.current_item=item;self.active_session=result.get('session_id');self.nav.renew()
             self.last_snapshot_serial=result.get('snapshot_serial',0);self.caption_key=None;self.caption_target=None;self.overlay_window_id=None
             self.caption_surface=None;self.caption_image_key=None
-            if self.window:self.window.close()
             self.scene=SceneWindow('Scene.xml',self.path,'Default','1080i');self.scene.app=self;self.scene.session_id=self.active_session;self.scene.show()
             filename='OverlayLight.xml' if theme(self.settings.get('theme','auto'))=='light' else 'Overlay.xml'
             self.overlay=Overlay(filename,self.path,'Default','1080i');self.overlay.app=self;self.overlay.session_id=self.active_session;self.overlay.show()
@@ -619,6 +401,7 @@ class App(object):
             session=self.active_session
             self.client.submit('resume.choose',{'choice':'resume' if choice==0 else 'restart' if choice==1 else 'cancel','session_id':session},lambda value,error:self.command_result(value,error,session))
             self.resume_dialog=False;return
+        if not state.get('error'):self.last_error=None
         if state.get('error') and state['error']!=self.last_error:
             self.last_error=state['error'];self.error(TenyError(state['error']['code'],state['error'].get('message','')))
         frame=state.get('frame');key=(frame,state.get('frame_generation'),state.get('sequence'))
@@ -634,33 +417,48 @@ class App(object):
         opened=bool(state.get('control_open'));control=self.overlay.getControl(400);control.setVisible(opened and not self.native_ui)
         count=state.get('unit_count',0);kind=state.get('kind')
         transport=state.get('phase') not in ('closed','final','error') and (state.get('phase')!='preparing' or bool(count))
-        self.overlay.getControl(401).setEnabled(transport)
+        retry_frame=state.get('phase')=='error' and bool(count)
+        self.overlay.getControl(401).setEnabled(transport or retry_frame)
         self.overlay.getControl(402).setEnabled(bool(count) and kind not in ('video','figure'))
         if opened and not self.panel_open_last and not self.native_ui:self.overlay.setFocusId(401)
-        if opened and not self.native_ui and (self.overlay.getFocusId()==401 and not transport or self.overlay.getFocusId()==402 and (not count or kind in ('video','figure'))):self.overlay.setFocusId(405)
+        if opened and not self.native_ui and (self.overlay.getFocusId()==401 and not (transport or retry_frame) or self.overlay.getFocusId()==402 and (not count or kind in ('video','figure'))):self.overlay.setFocusId(405)
         show_dialog=opened and not self.panel_open_last and self.native_ui and not self.control_dialog_active
         self.panel_open_last=opened
         self.draw_caption(state)
         self.overlay.getControl(311).setLabel((state.get('current') or {}).get('title',''))
-        for ident,label in [(401,'play' if state.get('explicit_pause') or state.get('transport_intent')=='stopped' else 'pause'),(402,'mode'),(403,'sound'),(404,'text'),(405,'more'),(406,'stop')]:self.overlay.getControl(ident).setLabel(self.tr(label))
-        status=self.tr('preparing') if state.get('phase')=='preparing' else self.tr('complete') if state.get('phase')=='final' else self.tr('viewer_stopped') if state.get('transport_intent')=='stopped' else self.tr('pause') if state.get('explicit_pause') else ''
+        for ident,label in [(401,'retry' if retry_frame else 'play' if state.get('explicit_pause') or state.get('transport_intent')=='stopped' else 'pause'),(402,'mode'),(403,'sound'),(404,'text'),(405,'more'),(406,'stop')]:self.overlay.getControl(ident).setLabel(self.tr(label))
+        status=self.tr('failed') if state.get('phase')=='error' else self.tr('preparing') if state.get('phase')=='preparing' else self.tr('complete') if state.get('phase')=='final' else self.tr('viewer_stopped') if state.get('transport_intent')=='stopped' else self.tr('pause') if state.get('explicit_pause') else ''
         if count:status=str(state.get('index',0)+1)+' / '+str(count)+(' · '+status if status else '')
         self.overlay.getControl(312).setLabel(status)
         self.draw_preparation(state)
         if show_dialog:self.control_dialog()
 
     def draw_preparation(self,state):
+        from .compat import monotonic
         pending=state.get('preparation')
         if pending and pending.get('generation')!=state.get('generation'):pending=None
         if state.get('phase') in ('closed','final','error'):pending=None
+        if pending:
+            key=(state.get('session_id'),pending.get('generation'))
+            if key!=self.loading_key:self.loading_key=key;self.loading_since=monotonic()
+            if pending.get('stage') in ('audio','audio_prepare','audio_buffer','text') and monotonic()-self.loading_since<1:pending=None
+        else:self.loading_key=None
+        bulk=state.get('voice_download') if state.get('phase') not in ('closed','final','error') else None
+        if bulk and bulk.get('state') in ('running','failed'):pending=dict(bulk,stage=bulk.get('stage','archive_audio'))
+        failed=bool(pending and pending.get('state')=='failed')
         self.overlay.setProperty('teny.loading','true' if pending else 'false')
+        self.overlay.setProperty('teny.loading_retry','true' if failed else 'false')
+        self.overlay.getControl(323).setLabel(self.tr('retry'))
+        if not failed and self.overlay.getFocusId()==323:self.overlay.setFocusId(399)
         total=pending.get('total') if pending else None
-        known=isinstance(total,integer_types+(float,)) and total>0
+        known=not failed and isinstance(total,integer_types+(float,)) and total>0
         self.overlay.setProperty('teny.loading_determinate','true' if pending and known else 'false')
-        self.overlay.setProperty('teny.loading_indeterminate','true' if pending and not known else 'false')
+        self.overlay.setProperty('teny.loading_indeterminate','true' if pending and not known and not failed else 'false')
         if not pending:return
         stage=pending.get('stage')
-        label=self.tr('loading_soundtrack' if stage=='audio' else 'preparing_sound' if stage in ('audio_prepare','audio_buffer') else 'preparing' if stage=='text' else 'loading')
+        label=self.tr('loading_soundtrack' if stage in ('audio','archive_audio','audio_package') else 'preparing_sound' if stage in ('audio_prepare','audio_buffer') else 'preparing' if stage=='text' else 'loading')
+        if stage=='archive_audio':label+=' · '+str(pending.get('done',0))+' / '+str(total or 0)
+        if failed:label+=' · '+self.tr('failed')
         if known:
             percent=max(0,min(100,int(100.*pending.get('done',0)/total)))
             self.overlay.getControl(321).setPercent(percent);label+=' · '+str(percent)+'%'
@@ -750,6 +548,7 @@ class App(object):
                 self.update_stage(state,None,session)
                 count=state.get('unit_count',0);kind=state.get('kind')
                 options=[]
+                if state.get('phase')=='error' and count:options.append('retry')
                 if state.get('phase')=='final' and state.get('next_part'):options.append('collection_next')
                 if state.get('phase') not in ('final','error') and (state.get('phase')!='preparing' or count):options+=['play']
                 if count>1 and kind not in ('video','figure'):options.append('mode')
@@ -764,6 +563,7 @@ class App(object):
                 if choice<0:return
                 selected=options[choice]
                 if selected=='play':self.command_sync('play' if resume else 'pause');return
+                if selected=='retry':self.retry_frame();return
                 if selected=='collection_next':self.open_next_part();return
                 if selected=='close_work':
                     # The returned selection can still have a closing
@@ -823,8 +623,11 @@ class App(object):
         elif ident in (12,13,14,15,16,17,79,229):self.command(STEP[ident])
 
     def stage_click(self,ident):
+        if ident==323 and not self.state.get('white_field') and (self.state.get('voice_download') or {}).get('state')=='failed':
+            self.client.submit('voice.download_retry',{'session_id':self.active_session});return
         if not self.panel_open_last or self.state.get('white_field'):return
-        if ident==401 and self.state.get('phase') not in ('closed','final','error') and (self.state.get('phase')!='preparing' or self.state.get('unit_count')):self.command('play' if self.state.get('explicit_pause') or self.state.get('transport_intent')=='stopped' else 'pause')
+        if ident==401 and self.state.get('phase')=='error' and self.state.get('unit_count'):self.retry_frame()
+        elif ident==401 and self.state.get('phase') not in ('closed','final','error') and (self.state.get('phase')!='preparing' or self.state.get('unit_count')):self.command('play' if self.state.get('explicit_pause') or self.state.get('transport_intent')=='stopped' else 'pause')
         elif ident==402:
             if not self.state.get('unit_count') or self.state.get('kind') in ('video','figure'):return
             value=xbmcgui.Dialog().select(self.tr('mode'),[self.tr('manual'),self.tr('auto')])
@@ -833,6 +636,10 @@ class App(object):
         elif ident==404:self.show_full_text()
         elif ident==405:self.more_dialog()
         elif ident==406:self.command('stop')
+
+    def retry_frame(self):
+        self.command_sync('repeat_unit')
+        self.command_sync('play')
 
     def modal(self,owner,operation):
         session=self.active_session
@@ -854,6 +661,7 @@ class App(object):
             if self.state.get('kind')!='slides':options[0:0]=['voice','voice_gain']
             voices=self.client.sync('voice.options')
             if voices.get('error'):options.append('retry')
+            if (self.state.get('voice_download') or {}).get('state')=='failed':options.append('download_retry')
             if voices.get('variants'):options[0:0]=['voice_language','voice_variant']
             if projector_applicable(self.state.get('kind')):
                 options.append('projector_effects')
@@ -866,6 +674,7 @@ class App(object):
             if config.get('mode') in ('file','folder'):options+=['music_next','music_shuffle','music_repeat']
             labels=[self.tr(k)+' · '+self.tr('enabled_state' if values.get(k) else 'disabled_state') if k in ('projector_hum','frame_click') else self.tr(k) for k in options]
             for i,name in enumerate(options):
+                if name=='download_retry':labels[i]=self.tr('retry')+' · '+self.tr('loading_soundtrack')
                 if name=='voice':
                     modes={'off':'no_voice','auto':'automatic','archive':'archive_voice','package':'package_voice'}
                     if voices.get('mode') in modes:labels[i]+=' · '+self.tr(modes[voices['mode']])
@@ -880,6 +689,7 @@ class App(object):
             key=options[selected]
             if key=='voice':self.choose_voice(self.state['current'])
             elif key=='retry':self.client.sync('voice.retry')
+            elif key=='download_retry':self.client.sync('voice.download_retry',{'session_id':self.active_session})
             elif key in ('voice_language','voice_variant'):
                 choices=sorted(set(v['language'] for v in voices['variants'])) if key=='voice_language' else [None]+[v['id'] for v in voices['variants'] if v['language']==voices['language']]
                 labels=choices if key=='voice_language' else [self.tr('automatic')]+[next(v.get('narrator') or v['id'] for v in voices['variants'] if v['id']==ident) for ident in choices[1:]]
@@ -1225,7 +1035,6 @@ class App(object):
         try:self.modal('settings',operation) if self.scene else operation()
         except Exception as error:self.error(error)
         # The addon-ID settings monitor flushes OK before closing PIN access.
-        if self.window and not self.scene and self.running and not self.refresh_main_appearance():self.render_current()
 
     def native_setting_action(self,key):
         from .settings_schema import ACCESS,CATEGORIES
@@ -1495,73 +1304,61 @@ class App(object):
         self.client.sync('network.configure',config)
         self.network_mode=modes[index]
 
+
+
+
+
     def show_updates(self):
-        if self.updates_window:return
-        self.update_serial+=1;serial=self.update_serial;self.update_poll=False
-        self.update_parent=None;self.update_intent=None;self.update_opening=False
-        if self.scene:
-            focus=self.overlay.getFocusId();self.update_parent=(self.active_session,focus)
-            self.client.sync('command',{'command':'modal_enter','owner':'updates','focus':focus,'session_id':self.active_session})
-        self.updates_window=UpdatesDialog('Updates.xml',self.path,'Default','1080i');self.updates_window.app=self;self.updates_window.serial=serial;self.updates_window.show()
-        self.client.submit('updates.state',callback=lambda value,error:self.updates_state(value,error,serial))
+        def operation():
+            while self.running:
+                state=self.client.sync('updates.state');available=state.get('available') or {}
+                status=self.tr('loading') if state.get('busy') else self.tr('update_available') if available.get('available') else self.tr('update_current')
+                if state.get('ready'):status+=' · '+self.tr('update_prepared')
+                if available.get('packages',{}).get('script.teny.svet',{}).get('version'):status+=' '+available['packages']['script.teny.svet']['version']
+                if state.get('error'):status+=' · '+error_ui.message(TenyError(state['error'].get('code','update.failed')),self.tr)
+                choices=['open_kodi','check_update','prepare_update','advanced']
+                selected=xbmcgui.Dialog().select(self.tr('updates')+' · '+status,[self.tr(k) for k in choices])
+                if selected<0:return
+                if selected in (1,2):
+                    self.client.sync('updates.check' if selected==1 else 'updates.prepare');continue
+                if selected==3:self.update_preferences();continue
+                if not available.get('available') or state.get('busy'):
+                    xbmcgui.Dialog().ok(self.tr('updates'),status);continue
+                intent=uuid.uuid4().hex;progress=None;launched=False
+                try:
+                    self.client.sync('updates.open',{'intent_id':intent})
+                    progress=xbmcgui.DialogProgress();progress.create(self.tr('updates'),self.tr('loading'))
+                    while not self.monitor.abortRequested() and not progress.iscanceled():
+                        current=self.client.sync('updates.state')
+                        if current.get('handoff_id')==intent and current.get('handoff')=='ready':
+                            progress.close();progress=None
+                            self.client.sync('updates.launch',{'intent_id':intent});launched=True;return
+                        if current.get('error'):raise TenyError(current['error'].get('code','update.failed'))
+                        if not current.get('busy') and current.get('handoff')!='preparing':raise TenyError('update.prepare_required')
+                        self.monitor.waitForAbort(.2)
+                finally:
+                    if progress:progress.close()
+                    if not launched:self.client.sync('updates.cancel_handoff',{'intent_id':intent})
+        return self.modal('updates',operation) if self.scene else operation()
 
-    def updates_state(self,value,error,serial=None):
-        if serial is not None and serial!=self.update_serial:return
-        self.update_poll=False
-        if not self.updates_window:return
-        if error:self.updates_window.getControl(501).setText(error_ui.message(error,self.tr));return
-        if self.update_intent and value.get('handoff_id')==self.update_intent and value.get('handoff')=='ready':self.close_updates(launch=True);return
-        available=value.get('available') or {}
-        status=self.tr('update_available') if available.get('available') else self.tr('update_current')
-        release=value.get('release') if available.get('available') else value.get('installed_version')
-        if release:status+=' '+text(release)
-        if value.get('ready'):status+='\n'+self.tr('update_prepared')
-        if value.get('activity')=='prepare':status+='\n'+self.tr('preparing')
-        if value.get('busy'):status+='\n'+self.tr('loading')
-        if value.get('error'):status+='\n\n'+error_ui.message(value['error'],self.tr)
-        self.updates_window.getControl(500).setLabel(self.tr('updates'))
-        self.updates_window.getControl(501).setText(status+'\n\n'+self.tr('update_policy_details'))
-        self.updates_window.getControl(502).setEnabled(bool(value.get('available')) and not value.get('busy',False) and not self.update_opening)
-
-    def updates_action(self,ident):
-        if ident==502:
-            if self.update_opening:return
-            serial=self.update_serial;intent=uuid.uuid4().hex;self.update_intent=intent;self.update_opening=True
-            self.updates_window.getControl(502).setEnabled(False)
-            def opened(value,error):
-                if serial!=self.update_serial:
-                    self.client.submit('updates.cancel_handoff',{'intent_id':intent});return
-                self.update_opening=False
-                if error:return self.error(error)
-                self.client.submit('updates.state',callback=lambda value,error:self.updates_state(value,error,serial))
-            self.client.submit('updates.open',{'intent_id':intent},callback=opened)
-        elif ident==503:
-            options=['check_update','prepare_update','update_interval','update_mode','show_on_home']
-            choice=xbmcgui.Dialog().select(self.tr('advanced'),[self.tr(k) for k in options])
-            if choice in (0,1):self.client.submit('updates.check' if choice==0 else 'updates.prepare',callback=lambda value,error:self.error(error) if error else None)
-            elif choice==2:
-                intervals=['manual','startup','1h','6h','24h'];selected=xbmcgui.Dialog().select(self.tr('update_interval'),[self.tr('interval_'+k) for k in intervals])
-                if selected>=0:self.client.submit('settings.set',{'key':'update_interval','value':intervals[selected]},self.settings_result)
-            elif choice==3:
-                modes=['check_only','check_and_download'];selected=xbmcgui.Dialog().select(self.tr('update_mode'),[self.tr(k) for k in modes])
-                if selected>=0:self.client.submit('settings.set',{'key':'update_mode','value':modes[selected]},self.settings_result)
-            elif choice==4:
-                value=xbmcgui.Dialog().yesno(self.tr('show_on_home'),self.tr('show_on_home'))
-                self.client.submit('settings.set',{'key':'update_on_home','value':value},self.settings_result)
-        elif ident==504:
-            self.close_updates()
-
-    def close_updates(self,launch=False):
-        if not self.updates_window:return
-        self.updates_window.close();self.updates_window=None;self.update_serial+=1;self.update_poll=False
-        parent=self.update_parent;self.update_parent=None
-        intent=self.update_intent;self.update_intent=None;self.update_opening=False
+    def update_preferences(self):
         try:
-            if intent:self.client.sync('updates.launch' if launch else 'updates.cancel_handoff',{'intent_id':intent})
-        except TenyError as error:self.error(error)
-        if parent and self.scene and parent[0]==self.active_session:
-            self.client.submit('command',{'command':'modal_leave','owner':'updates','session_id':parent[0]})
-            if self.panel_open_last:self.overlay.setFocusId(parent[1])
+            if self.authorize_settings():self.edit_update_preferences()
+        finally:self.client.sync('settings.close')
+
+    def edit_update_preferences(self):
+        keys=['update_interval','update_mode','show_on_home']
+        while self.running:
+            selected=xbmcgui.Dialog().select(self.tr('advanced'),[self.tr(k) for k in keys])
+            if selected<0:return
+            self.refresh_settings();key=keys[selected]
+            if key=='update_interval':
+                values=['manual','startup','1h','6h','24h'];labels=[self.tr('interval_'+v) for v in values];setting=key
+            elif key=='update_mode':values=['check_only','check_and_download'];labels=[self.tr(v) for v in values];setting=key
+            else:values=[False,True];labels=[self.tr('off'),self.tr('on')];setting='update_on_home'
+            current=self.settings.get(setting);choice=xbmcgui.Dialog().select(self.tr(key),labels,preselect=values.index(current) if current in values else 0)
+            if choice>=0:self.set_setting(setting,values[choice])
+
 
     def settings_result(self,value,error):
         if error:self.error(error)
@@ -1600,15 +1397,6 @@ class App(object):
                 value=int(answer)
             self.set_setting(key,value)
 
-    def refresh_main_appearance(self,remember=True):
-        if not self.main_xml:return False
-        filename='MainLight.xml' if theme(self.settings.get('theme','auto'))=='light' else 'Main.xml'
-        if filename==self.main_xml:return False
-        if remember:self.remember_focus()
-        self.reset_focus=True;previous=self.window;ui_launch.release(previous,self.frontend_id,xbmcgui)
-        previous.close();previous.app=None
-        self.window=MainWindow(filename,self.path,'Default','1080i');self.window.app=self;self.main_xml=filename
-        self.window.show();return True
 
     def leave_stage(self,replacing=False):
         if not self.scene:return
@@ -1616,21 +1404,7 @@ class App(object):
         self.overlay.close();self.scene.close();self.scene=self.overlay=self.surface=self.white_surface=None;self.frame_key=None
         self.caption_surface=None;self.caption_image_key=None
         self.active_session=None;self.pending_poll=False;self.panel_open_last=False;self.last_error=None
-        if self.native_ui:
-            if not replacing:self.running=False
-            return
-        if self.return_screen:self.nav.restore(self.return_screen)
-        self.reset_focus=True;self.last_back=0
-        if not self.refresh_main_appearance(remember=False):self.window.show()
-
-    def back(self):
-        if self.opening is not None:
-            self.opening=None;self.nav.renew();self.client.submit('frontend.close',{'frontend_id':self.frontend_id})
-            return
-        self.remember_focus()
-        if self.nav.back():self.last_back=0;self.reset_focus=True;self.render_current();return
-        if self.route!='home':self.nav.home();self.reset_focus=True;self.render_home();return
-        self.request_exit()
+        if not replacing:self.running=False
 
 def main(argv=None):
     args=sys.argv[1:] if argv is None else argv

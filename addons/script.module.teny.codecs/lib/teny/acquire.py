@@ -100,7 +100,7 @@ class Acquirer(object):
                 if resources:resources.export_bundle(bundle,cancel)
                 self.complete(bundle,cancel,progress)
             else:
-                bundle.index['complete']=bundle.index.get('source_type')!='original' and all(v.get('package') for v in bundle.index['voices'])
+                bundle.index['complete']=bundle.index.get('source_type')!='original' and not bundle.index.get('video_remote') and all(v.get('package') for v in bundle.index['voices'])
                 bundle.index['state']='ready' if bundle.index['complete'] else 'viewable';bundle.flush();bundle.validate(cancel,bundle.index['complete'])
             return bundle
         except TenyError as error:
@@ -188,13 +188,24 @@ class Acquirer(object):
         position=min(max(0,int(bundle.index['options'].get('position',0))),len(plan['frames'])-1)
         self.frame(bundle,position,cancel,progress)
     def _video(self,bundle,item,plan,cancel,progress):
-        from .video_sources import obtain_video
-        name=obtain_video(bundle,plan['url'],self.fetcher,cancel,progress)
+        from .video_sources import obtain_video,resolve_video
+        remote=resolve_video(plan['url'],self.fetcher,cancel,progress) if bundle.index['mode']=='open' else None
+        name=None if remote else obtain_video(bundle,plan['url'],self.fetcher,cancel,progress)
         metadata={k:v for k,v in item.items() if k not in ('playback','path','managed_uri')};metadata['id']=item.get('id') or item.get('copy_key')
         from .identity import archive_key,key
         ck=item.get('content_key') or archive_key(bundle.index['namespace'],'film',item['edition_id'],item['copy_key'])
-        digest=text(hashlib.sha256(json_bytes(sorted((v['sha256'],v['bytes']) for v in bundle.index['assets'].values() if v['role'] in ('video','video-asset')))).hexdigest());rk=key('rk1','video-source',ck,digest)
+        identity={'stream_source':plan['url']} if remote else sorted((v['sha256'],v['bytes']) for v in bundle.index['assets'].values() if v['role'] in ('video','video-asset'))
+        digest=text(hashlib.sha256(json_bytes(identity)).hexdigest());rk=key('rk1','video-source',ck,digest)
         bundle.index.update(source_type='video',source_name=name,metadata=metadata,kind='video',content_key=ck,revision_key=rk,source_digest=digest,video_duration_ms=plan.get('duration_ms'));bundle.flush()
+        if remote:bundle.index['video_remote']=remote;bundle.flush()
+    def materialize_video(self,bundle,cancel=None,progress=None):
+        remote=bundle.index.get('video_remote')
+        if remote:
+            from .video_sources import obtain_video
+            name=obtain_video(bundle,remote['source_url'],self.fetcher,cancel,progress)
+            with bundle.lock:
+                bundle.index['source_name']=name;bundle.index.pop('video_remote',None);bundle.flush()
+        return bundle.local(bundle.index['source_name'],cancel)
     def _locator(self,ident,version):
         local=next((i for i in self.bundled if i['id']==ident and i.get('version')==version),None)
         if local:return local
@@ -297,6 +308,16 @@ class Acquirer(object):
         if head[:4]==b'RIFF' and head[8:12]==b'WEBP':return '.webp'
         raise TenyError('format.invalid_image')
     def archive_clip(self,bundle,position,cancel=None,progress=None,complete=False):
+        if bundle.index.get('source_type')=='original' and (complete or bundle.index.get('archive_enabled')):
+            return self.archive_downloads(bundle).clip(position,cancel,progress)
+        return self._archive_clip(bundle,position,cancel,progress,complete)
+    def archive_downloads(self,bundle):
+        with bundle.lock:
+            if not hasattr(bundle,'archive_downloads'):
+                from .archive_audio import ArchiveAudio
+                bundle.archive_downloads=ArchiveAudio(self,bundle)
+            return bundle.archive_downloads
+    def _archive_clip(self,bundle,position,cancel=None,progress=None,complete=False,background=False):
         if bundle.index.get('source_type')=='package' and (complete or bundle.index.get('archive_enabled')):
             sounds=bundle.index['metadata'].get('archive_audio') or []
             if position<len(sounds) and sounds[position]:
@@ -310,9 +331,10 @@ class Acquirer(object):
         if not complete and not bundle.index.get('archive_enabled') or position>=len(sounds) or not sounds[position]:return None
         name='archive/%06d.mp3'%position
         with bundle.asset_lock(name):
-            if name not in bundle.index['assets']:self._get(bundle,sounds[position],name,'archive-audio',cancel,progress,headers={'Referer':original.get('referer') or self.base})
+            if name not in bundle.index['assets']:self._get(bundle,sounds[position],name,'archive-audio',cancel,progress,headers={'Referer':original.get('referer') or self.base},priority=2 if background else None)
             return bundle.local(name,cancel)
     def complete(self,bundle,cancel=None,progress=None):
+        if bundle.index.get('video_remote'):self.materialize_video(bundle,cancel,progress)
         original=bundle.index.get('original')
         if original and bundle.index['source_type']=='original':
             for i in range(len(original['frames'])):

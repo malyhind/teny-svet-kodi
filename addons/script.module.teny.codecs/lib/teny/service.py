@@ -121,7 +121,9 @@ class Actor(Loading,TextFlow):
                 elif message:
                     try:self.worker_message(message)
                     except Exception as error:self.error=TenyError('runtime.result',text(error)).as_dict()
-                try:self.tick();self.schedule()
+                try:
+                    if hasattr(self.media,'pump_events'):self.media.pump_events()
+                    self.tick();self.schedule()
                 except Exception as error:self.error=TenyError('runtime.tick',text(error)).as_dict()
         except Exception as error:
             self.startup_error=error if isinstance(error,TenyError) else TenyError('service.startup',text(error))
@@ -145,6 +147,7 @@ class Actor(Loading,TextFlow):
         result=self.session.snapshot() if self.session else {'phase':'closed','generation':0}
         result.update(frame=self.frame,sequence=self.frame_sequence,frame_generation=self.frame_generation,current=self.current,error=self.error,
                       caption=caption,jobs=[j for j in self.jobs.values() if j['kind']!='render'],light=dict(self.light.__dict__))
+        result['voice_download']=self.voice_download()
         result['resume_required']=self.pending_resume is not None
         if self.pending_resume:result['resume']=dict(self.pending_resume['saved'],title=(self.current or {}).get('title',''))
         result['unit_count']=len(self.session.units) if self.session else 0
@@ -169,6 +172,15 @@ class Actor(Loading,TextFlow):
         if self.session.media_pending:
             return {'generation':self.session.generation,'stage':'audio_buffer','done':0,'total':None}
         return None
+
+    def voice_download(self):
+        context=self.prepared
+        job=self.jobs.get(getattr(context,'voice_download_id',None))
+        if not job or not self.session or self.session.phase=='closed':return None
+        if job['state'] not in ('running','failed'):return None
+        value={key:job.get(key) for key in ('id','state','done','total','error')}
+        value['stage']='archive_audio' if job['plan'].get('archive_audio') else 'audio_package'
+        return value
 
     def caption(self):
         if not self.session or not self.prepared:return ''
@@ -407,13 +419,13 @@ class Actor(Loading,TextFlow):
                 for ident,job in list(self.jobs.items()):
                     plan=job.get('plan',{})
                     if job['kind']=='voice.import' and plan.get('automatic') and plan.get('auto_kind') and key=='auto_voice_'+plan['auto_kind'] and not self.prefs.get(key,plan.get('auto_content')):self.workers.cancel(ident)
-                if self.session and self.prepared and self.session.resources_ready:
+                if self.session and self.prepared:
                     from .voice_policy import section
                     kind=section(self.prepared.kind)
                     if kind and not self.prefs.get('auto_voice_'+kind,self.session.content_key):
                         for ident,context in list(self.voice_jobs.items()):
                             if context is self.prepared:self.workers.cancel(ident)
-                    else:self.background_voices()
+                    elif self.session.resources_ready:self.background_voices()
             if key in ('news_on_home','update_on_home'):self.home_dirty=True
             if key=='text_enabled' and self.session:
                 self.session.dispatch('text_enabled',enabled=self.prefs.get('text_enabled',self.session.content_key));self.process_events()
@@ -470,6 +482,10 @@ class Actor(Loading,TextFlow):
         if method=='voice.delete':return self.delete_voice(params)
         if method=='voice.retry':
             require(self.session and self.prepared,'playback.no_session');self.pending_voice=(uuid.uuid4().hex,self.loading_options(self.current));self.session.dispatch('repeat_unit');self.process_events();return True
+        if method=='voice.download_retry':
+            require(self.session and self.prepared and self.session.phase!='closed','playback.no_session')
+            require(params.get('session_id',self.session.session_id)==self.session.session_id,'playback.stale_session')
+            return self.background_voices(retry=True)
         if method=='voice.settings':
             from .voice_policy import section
             item=self.resolve_loading_item(params) if params.get('item') or params.get('content_key') else {};kind=section(item.get('kind')) or params.get('kind');require(kind in ('film','theatre','hands'),'voice.not_available')
@@ -687,6 +703,7 @@ class Actor(Loading,TextFlow):
             if event['generation']!=self.session.generation:continue
             kind=event['type']
             if kind=='prepare':
+                self.error=None
                 self.close_stream();self.media.stop();self.render_time=None;self.plan=None
                 self.caption_layouts={};self.text_pending=None
                 generation=self.session.generation;index=self.session.index;skip=self.session.voice_policy=='skip';prepared=self.prepared
@@ -707,7 +724,7 @@ class Actor(Loading,TextFlow):
                 def unit(cancel,progress,context=prepared,position=index,skip_voice=skip,clocks=scope_times,levels=gains,duck_gain=duck,effect_options=effects,use_sfx=native,gui_level=gui,music_config=config,music_manager=manager,request=music_request,play_position=media_position,text_settings=text_options,text_folder=text_cache,owner=text_session,narration_language=voice_language,narration_variant=voice_variant):
                     require(use_sfx or music_config['mode'] in ('package','off'),'audio.kodi_host_required')
                     progress(0,None,stage='audio')
-                    plan=context.audio_plan(position,skip_voice,voice_language=narration_language,voice_id=narration_variant,cancel=cancel,progress=progress,scope_times=clocks,allow_native=levels['voice']==1,music_override=music_config['mode']!='package')
+                    plan=context.audio_plan(position,skip_voice,voice_language=narration_language,voice_id=narration_variant,cancel=cancel,progress=progress,scope_times=clocks,allow_native=levels['voice']==1,music_override=music_config['mode']!='package',allow_native_music=levels['music']==1)
                     progress(0,None,stage='audio_prepare')
                     plan.start_levels=dict(levels);plan.start_duck_gain=duck_gain
                     plan.effect_options=effect_options
@@ -727,6 +744,7 @@ class Actor(Loading,TextFlow):
                         if music_manager:plan.music_serial=music_manager.prepare(plan,levels['music'],duck_gain,gui_level,play_position,cancel,request)
                     if context.kind=='video' and (plan.segments or levels['original_video']!=1) and not hasattr(plan,'kodi_layers'):
                         from .video_mix import prepare
+                        if getattr(context,'video_remote',None):context.local_video(cancel,progress)
                         identity={'assets':sorted((k,v['sha256']) for k,v in context.bundle.index['assets'].items())}
                         plan.video_file=prepare(context.video_path,plan,os.path.join(context.bundle.cache,'video-mix'),identity,levels,duck_gain,cancel,progress)
                     plan.text_windows=windows_for(context,position,plan)
@@ -790,7 +808,9 @@ class Actor(Loading,TextFlow):
         catalog=getattr(self,'catalog',None);session=self.session
         if not catalog or not hasattr(catalog,'editions') or not session or not session.published or not session.resources_ready or session.phase in ('closed','error','preparing'):return
         if session.kind=='video' and not self.media.owned():return
-        copy_id=getattr(self,'selected_input_copy',None) or session.copy_id;marker=(session.session_id,session.content_key,session.revision_key,copy_id)
+        copy_id=getattr(self,'selected_input_copy',None) or session.copy_id
+        if (self.current or {}).get('ownership')=='managed-temp':copy_id=session.copy_id
+        marker=(session.session_id,session.content_key,session.revision_key,copy_id)
         if getattr(self,'opened_marker',None)==marker:return
         catalog.editions.opened(dict(self.current or {},content_key=session.content_key,revision_key=session.revision_key),copy_id);self.opened_marker=marker
 
@@ -813,16 +833,19 @@ class Actor(Loading,TextFlow):
             self.native_clip=dict(clip)
             info=self.gw('register_media',{'epoch':self.session.generation,'path':clip['path'],'filename':os.path.basename(clip['path'])})
             url='http://127.0.0.1:'+str(self.gateway['port'])+info['path'];self.session.media_pending=True
-            self.media.start(url,-clip['from_ms'],generation=self.session.generation);self.media.seek(clip['from_ms']+self.session.time_ms)
+            self.media.start(url,-clip['from_ms'],generation=self.session.generation,start_ms=clip['from_ms']+self.session.time_ms)
             return
         if self.prepared and self.session.kind=='video':
             if self.media.owned():self.media.pause(False);return
             mixed=getattr(self.plan,'video_file',None)
-            files={os.path.basename(mixed):mixed} if mixed else dict(self.prepared.video_files);name=os.path.basename(mixed or self.prepared.video_path)
-            info=self.gw('register_media',{'epoch':self.session.generation,'files':files,'filename':name})
+            remote=getattr(self.prepared,'video_remote',None)
+            if remote and not mixed:
+                info=self.gw('register_media',dict(remote,epoch=self.session.generation,live=True,video=True))
+            else:
+                files={os.path.basename(mixed):mixed} if mixed else dict(self.prepared.video_files);name=os.path.basename(mixed or self.prepared.video_path)
+                info=self.gw('register_media',{'epoch':self.session.generation,'files':files,'filename':name})
             url='http://127.0.0.1:'+str(self.gateway['port'])+info['path'];self.session.media_pending=True
-            self.media.start(url,0,video=True,generation=self.session.generation)
-            if self.session.time_ms:self.media.seek(self.session.time_ms)
+            self.media.start(url,0,video=True,generation=self.session.generation,start_ms=self.session.time_ms)
             return
         if self.plan and hasattr(self.plan,'kodi_layers'):
             self.activate_sounds();return
@@ -865,7 +888,7 @@ class Actor(Loading,TextFlow):
 
     def _activate_sounds(self,restart=False):
         if not getattr(self,'sfx',None) or not self.session or not self.plan:return
-        if self.session.transport_intent!='play' or self.session.explicit_pause or self.session.modal_pause:return
+        if self.session.transport_intent!='play' or self.session.explicit_pause or self.session.modal_pause or getattr(self.session,'white_field',False):return
         if not self.session.published or not self.session.resources_ready or self.session.media_pending:return
         effects=getattr(self.plan,'effects',{})
         self.sfx.effects(effects.get('hum'),effects.get('click'))
@@ -878,7 +901,7 @@ class Actor(Loading,TextFlow):
 
     def queue_render(self,force=False):
         if not self.prepared or not self.session or self.session.phase in ('closed','error'):return
-        value=min(self.session.time_ms,self.session.action_ms)
+        value=min(self.session.time_ms,self.session.action_ms) if getattr(self.prepared,'animated',True) else 0
         if self.rendering or not force and value==self.render_time:return
         self.rendering=True;self.sequence+=1
         generation,index,sequence=self.session.generation,self.session.index,self.sequence
@@ -898,9 +921,12 @@ class Actor(Loading,TextFlow):
         if message.get('type','').startswith('player_'):
             if message.get('generation') is not None and self.session and message['generation']!=self.session.generation:return
             if self.session and message['type']=='player_started' and self.media.owned():
-                self.session.media_pending=False;self.session.last_tick=self.session.clock();self.activate_sounds();self.record_opened()
+                self.session.media_pending=False;self.session.last_tick=self.session.clock()
+                if self.session.phase in ('closed','final','error') or self.session.transport_intent!='play':self.media.stop()
+                elif self.session.explicit_pause or self.session.modal_pause or self.session.white_field or self.suspended or self.system_pause_session==self.session.session_id:self.media.pause(True)
+                else:self.activate_sounds();self.record_opened()
             if self.session and message['type']=='player_paused' and self.media.owned():
-                if not self.session.modal_pause and not self.suspended and self.system_pause_session!=self.session.session_id:
+                if not self.session.modal_pause and not getattr(self.session,'white_field',False) and not self.suspended and self.system_pause_session!=self.session.session_id:
                     self.session.dispatch('pause');self.process_events()
             if self.session and message['type']=='player_resumed' and self.media.owned():
                 if self.suspended or self.system_pause_session==self.session.session_id or self.session.modal_pause or self.session.transport_intent!='play':self.media.pause(True)
@@ -955,8 +981,12 @@ class Actor(Loading,TextFlow):
         context=self.voice_jobs.pop(ident,None)
         if context:
             if job['state']=='ready' and context is self.prepared and self.session.phase!='closed' and context.bundle.index['scope_id']==self.catalog.scope:
-                self.registry.commit(context.bundle,self.policy,self.prefs)
-                self.save_context_voices(context)
+                try:
+                    self.registry.commit(context.bundle,self.policy,self.prefs)
+                    self.save_context_voices(context)
+                except TenyError as error:
+                    job.update(state='failed',error=error.as_dict())
+                    if self.journal and not self.db.readonly:self.journal.save(job)
             return
         owner=self.catalog_jobs.pop(ident,None)
         if owner:
@@ -1036,7 +1066,10 @@ class Actor(Loading,TextFlow):
                     replacement.close();value.prepared_context=None;self.voice_error=error.as_dict()
                     if getattr(self,'pending_voice',None) and self.pending_voice[0]==value.voice_change:self.pending_voice=None
                     self.session.dispatch('repeat_unit');self.process_events();return
-                if self.prepared:self.prepared.close()
+                if self.prepared:
+                    for ident,context in list(self.voice_jobs.items()):
+                        if context is self.prepared:self.workers.cancel(ident)
+                    self.prepared.close()
                 self.prepared=replacement;value.prepared_context=None
             if getattr(value,'voice_change',None):
                 if getattr(self,'pending_voice',None) and self.pending_voice[0]==value.voice_change:self.pending_voice=None
@@ -1131,20 +1164,28 @@ class Actor(Loading,TextFlow):
         if item:item['catalog_collection']=self.session.catalog_collection
         self.collection_next_cache=(cache_key,item);return item
 
-    def background_voices(self):
+    def background_voices(self,retry=False):
         context=self.prepared
         from .voice_policy import section
+        from .voice_assets import archive_selected
         kind=section(getattr(context,'kind',None))
-        if not hasattr(context,'bundle') or not kind or not self.prefs.get('auto_voice_'+kind,self.current.get('content_key')):return
+        if not self.session or self.session.phase=='closed' or not hasattr(context,'bundle') or not kind or not (retry or self.prefs.get('auto_voice_'+kind,self.current.get('content_key'))):return
         if context in self.voice_jobs.values():return
-        if not any(not v.get('package') for v in context.bundle.index['voices']):self.save_context_voices(context);return
+        last=self.jobs.get(getattr(context,'voice_download_id',None))
+        if last and last['state']=='failed' and not retry:return
+        archive=archive_selected(context.bundle) and bool((context.bundle.index.get('original') or {}).get('archive_audio'))
+        missing_archive=archive and bool(context.bundle.missing_archive_audio())
+        if not missing_archive and not any(not v.get('package') for v in context.bundle.index['voices']):self.save_context_voices(context);return
         def complete(cancel,progress):
+            if archive:context.acquirer.archive_downloads(context.bundle).fill(cancel,progress)
             for voice in context.bundle.index['voices']:
-                if not voice.get('package'):context.acquirer._voice_package(context.bundle,voice,cancel,progress,background=True)
+                if not voice.get('package'):context.acquirer._voice_package(context.bundle,voice,cancel,None if archive else progress,background=True)
             if context.bundle.index['source_type']!='original':
                 context.bundle.index.update(complete=True,state='ready');context.bundle.flush()
             return True
-        ident=self.submit('voice.complete',complete,plan={'scope_id':self.catalog.scope});self.voice_jobs[ident]=context
+        ident=self.submit('voice.complete',complete,plan={'scope_id':self.catalog.scope,'bundle_id':context.bundle.index['bundle_id'],'archive_audio':archive});self.voice_jobs[ident]=context;context.voice_download_id=ident
+        if archive:self.jobs[ident].update(context.acquirer.archive_downloads(context.bundle).snapshot())
+        return {'job_id':ident}
 
     def save_context_voices(self,context):
         saved=self.saved_voices();root=self.registry.root_spec('save',self.prefs)

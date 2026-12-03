@@ -19,12 +19,14 @@ class Plugin(object):
     def endOfDirectory(self,*args,**kwargs):self.calls.append((args,kwargs))
 
 class NativeBrowserContract(unittest.TestCase):
-    def test_with_sound_toggle_is_native_section_control_and_preserves_filters(self):
+    def test_with_sound_category_is_exclusive_and_clears_the_previous_category_filters(self):
         query={'kind':'film','collection':'kids','topic':'fairy-tales','q':'test','source':'su','offset':60}
         self.browser('section',query).run();labels=[r[1].values['label'] for r in self.plugin.rows];self.assertIn(self.ui.tr('with_sound'),labels)
         self.assertEqual(labels[1],self.ui.tr('with_sound'));self.assertLess(labels.index(self.ui.tr('with_sound')),labels.index(self.ui.tr('filters')))
         self.assertTrue(self.plugin.rows[1][2]);self.assertEqual(self.plugin.rows[1][1].values['teny.row_role'],'navigation')
-        self.action('with_sound',query);expected=dict(query,with_sound=True);expected.pop('offset');self.assertEqual(self.updated_query(),expected)
+        self.assertEqual(self.plugin.rows[1][1].art['thumb'],self.ui.section_art('film'))
+        sound_query=json.loads(module.parameters(self.plugin.rows[1][0].split('?',1)[1])['query']);self.assertEqual(sound_query,{'kind':'film','with_sound':True})
+        self.action('with_sound',query);expected={'kind':'film','with_sound':True};self.assertEqual(self.updated_query(),expected)
         self.action('with_sound',expected);expected.pop('with_sound');self.assertEqual(self.updated_query(),expected)
         self.browser('list',dict(expected,with_sound=True)).run();self.assertTrue(self.client.sync_calls[-1][1]['with_sound'])
         for invalid in (1,'yes',None):
@@ -53,7 +55,7 @@ class NativeBrowserContract(unittest.TestCase):
         for key in ['tools','settings','updates','jobs','exit_addon']:self.assertNotIn(self.ui.tr(key),labels)
         self.assertTrue(all(row[1].values['teny.row_role']!='work' for row in self.plugin.rows))
         self.assertTrue(all(row[2] for row in self.plugin.rows[:4]));self.assertEqual(self.plugin.content,'files');self.assertFalse(self.plugin.calls[-1][1]['cacheToDisc'])
-        self.assertIsNone(self.ui.window);self.assertFalse(self.builtins)
+        self.assertIsNone(getattr(self.ui,'window',None));self.assertFalse(self.builtins)
     def test_native_view_preserves_backend_page_order_instead_of_resorting_each_page(self):
         self.responses['catalog.query']={'items':[{'title':v,'kind':'film','content_key':v} for v in ['B','A']],'total':62}
         self.browser('list',{'kind':'film','sort':'year_desc'}).run()
@@ -92,7 +94,7 @@ class NativeBrowserContract(unittest.TestCase):
         self.browser('list',listing).run()
         self.assertEqual(len(self.plugin.rows),1)
         row=self.plugin.rows[-1];self.assertFalse(row[2]);self.assertEqual(row[1].values['IsPlayable'],'false');self.assertTrue(row[1].context)
-        self.assertIsNone(self.ui.window)
+        self.assertIsNone(getattr(self.ui,'window',None))
     def test_alphabet_cancel_and_selection_use_native_dialog_without_dropping_context(self):
         query={'kind':'slides','collection':'kids','topic':'poetry','offset':60}
         fixtures.Dialog.answers=[-1];self.action('alphabet',query);self.assertFalse(self.builtins)

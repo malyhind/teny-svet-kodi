@@ -7,6 +7,10 @@ from .formats import Package
 from .acquire import film_track
 from .sources import binding
 
+def archive_selected(bundle):
+    source=bundle.index.get('options',{}).get('voice_source')
+    return source!='off' and bool(bundle.index.get('archive_enabled')) and (source=='archive' or not bundle.index['voices'])
+
 class VoiceAssets(object):
     def __init__(self,bundle,acquirer):self.bundle,self.acquirer=bundle,acquirer;self.extracted={};self.texts={};self.unrecorded=set()
     def _package(self,voice,cancel=None):
@@ -64,7 +68,7 @@ class VoiceAssets(object):
         resources=[];voices=[];paths={};source=self.bundle.index['options'].get('voice_source');self.unrecorded.discard(position)
         if source=='off':return {'resources':[],'voices':[]},paths,None
         if self.bundle.index['kind'] in ('film','slides'):
-            if self.bundle.index.get('archive_enabled') and (source=='archive' or not self.bundle.index['voices']):
+            if archive_selected(self.bundle):
                 clip=self.acquirer.archive_clip(self.bundle,position,cancel,progress)
                 if clip:
                     ident='archive:'+str(position);resources.append({'id':ident,'kind':'file','path':clip});paths[ident]=clip

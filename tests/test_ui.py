@@ -107,9 +107,6 @@ class UserInterfaceContract(unittest.TestCase):
         Dialog.answers=[];Dialog.messages=[];Dialog.options=[];Window.events=[];Keyboard.confirmed=True
     def stage(self,session='current'):
         self.app.scene=Window();self.app.overlay=Window();self.app.active_session=session;self.app.state={'session_id':session}
-    def test_single_back_at_root_exits_addon_without_quitting_kodi(self):
-        a=self.app;a.render_home();a.back();self.assertFalse(a.running)
-        self.assertFalse(Dialog.messages)
     def test_exit_during_preparation_closes_frontend_even_before_scene_exists(self):
         a=self.app;a.open_item({'path':'/first','content_key':'first'});a.request_exit();a.close_ui()
         self.assertIsNone(a.scene);self.assertEqual(self.client.sync_calls[-1],('frontend.close',{'frontend_id':a.frontend_id}))
@@ -120,10 +117,7 @@ class UserInterfaceContract(unittest.TestCase):
         with patch.object(module.xbmc,'executebuiltin',side_effect=lambda name:Window.events.append(name),create=True):a.close_ui()
         self.assertEqual(Window.events[0],'frontend.close');self.assertEqual(Window.events[-1],'client.close');self.assertNotIn('Quit',Window.events)
     def test_library_and_viewer_menus_leave_exit_to_standard_back(self):
-        a=self.app;a.render_home();Dialog.answers=[-1];a.library_menu(0)
-        self.assertTrue(a.running);self.assertNotIn(a.tr('exit_addon'),Dialog.messages[-1][1])
-        self.assertNotIn(a.tr('jobs'),Dialog.messages[-1][1])
-        self.stage();a.state={'kind':'video','unit_count':0};Dialog.answers=[-1];a.more_dialog()
+        a=self.app;self.stage();a.state={'kind':'video','unit_count':0};Dialog.answers=[-1];a.more_dialog()
         self.assertTrue(a.running);self.assertEqual(Dialog.messages[-1][1],[a.tr('info')])
     def test_viewer_material_actions_are_direct_and_do_not_repeat_copy_or_info(self):
         a=self.app;self.stage();a.state={'kind':'theatre','unit_count':2,'current':{'kind':'theatre','content_key':'work','ownership':'managed-saved'}}
@@ -135,106 +129,30 @@ class UserInterfaceContract(unittest.TestCase):
         a.show_jobs=lambda:opened.append('jobs');a.native_setting_action('jobs');self.assertEqual(opened,['jobs'])
         from teny.settings_schema import CATEGORIES
         self.assertIn(('action','jobs'),dict(CATEGORIES)['storage'])
-    def test_back_cancels_preparing_level_without_also_exiting_root(self):
-        a=self.app;a.open_item({'path':'/first','content_key':'first'});a.back();self.assertTrue(a.running);self.assertIsNone(a.opening)
-        self.assertEqual(self.client.calls[-1][:2],('frontend.close',{'frontend_id':a.frontend_id}))
-    def test_back_restores_parent_query_page_and_exact_focus_after_viewer_init(self):
-        a=self.app;a.render_home();a.window.getControl(200).selectItem(3)
-        a.section('hands');self.assertEqual(a.query,{'kind':'hands','hand_type':'show'});a.click(109,-1)
-        self.client.answer('catalog.enter',False);self.client.answer('catalog.query',{'items':[{'title':'A','content_key':'a'},{'title':'B','content_key':'b'}],'total':2})
-        a.query.update(topic='fairy-tales',offset=60);a.window.getControl(200).selectItem(1)
-        a.open_item(a.items[1]);self.client.answer('open',{'session_id':'viewer','phase':'preparing'})
-        a.leave_stage();a.handle(('main_init',))
-        self.assertEqual(a.route,'library');self.assertEqual(a.query['offset'],60);self.assertEqual(a.query['hand_type'],'lesson')
-        self.client.answer('catalog.query',{'items':[{'content_key':'a'},{'content_key':'b'}],'total':62})
-        self.assertEqual(a.items[a.window.getControl(200).position]['content_key'],'b')
-        a.back();self.assertEqual(a.route,'home');self.assertEqual(a.window.getControl(200).position,3)
-    def test_hands_tabs_are_lateral_and_not_an_extra_back_stack(self):
-        a=self.app;a.render_home();a.section('hands');self.client.answer('catalog.enter',False)
-        self.client.answer('catalog.query',{'items':[],'total':0});self.assertTrue(a.window.getControl(120).visible)
-        for ident,kind,subtype in [(108,'figure',None),(109,'hands','lesson'),(107,'hands','show')]:
-            a.click(ident,-1);self.client.answer('catalog.enter',False);self.client.answer('catalog.query',{'items':[],'total':0})
-            self.assertEqual(a.kind,kind);self.assertEqual(a.query.get('hand_type'),subtype);self.assertEqual(len(a.nav.stack),1)
-        a.back();self.assertEqual(a.route,'home');self.assertFalse(a.window.getControl(120).visible)
-    def test_alphabet_preserves_filters_resets_page_and_rejects_late_screen_command(self):
-        a=self.app;a.section('hands','lesson');self.client.answer('catalog.enter',False)
-        self.client.answer('catalog.query',{'items':[],'total':0});a.query.update(topic='nature',offset=60)
-        position=module.ALPHABET.index('Б');old='initial:'+str(a.nav.epoch)+':Б'
-        a.click(130,position,old);self.assertEqual(a.query,{'kind':'hands','hand_type':'lesson','topic':'nature','initial':'Б'})
-        self.client.answer('catalog.query',{'items':[],'total':0});self.assertEqual(a.window.focus,130)
-        a.click(130,position,old);self.assertEqual(len([c for c in self.client.calls if c[0]=='catalog.query']),2)
-        a.click(130,0,'initial:'+str(a.nav.epoch)+':');self.assertNotIn('initial',a.query);self.assertEqual(a.query['topic'],'nature')
-    def test_context_action_on_header_does_not_target_an_unfocused_card(self):
-        w=module.MainWindow();calls=[];w.onClick=calls.append
-        action=types.SimpleNamespace(getId=lambda:117)
-        for control in [101,108,130,131]:w.setFocusId(control);w.onAction(action)
-        self.assertFalse(calls);w.setFocusId(200);w.onAction(action);self.assertEqual(calls,[106])
-    def test_late_catalog_reply_does_not_replace_search_or_newer_query(self):
-        a=self.app;a.section('film');self.client.answer('catalog.enter',False)
-        old=[c for c in self.client.calls if c[0]=='catalog.query'][-1][2]
-        a.click(103,-1);self.assertEqual(a.route,'search');self.assertEqual(a.query,{'q':'сказки'})
-        self.client.answer('catalog.query',{'items':[{'content_key':'new'}],'total':1})
-        old({'items':[{'content_key':'old'}],'total':1},None)
-        self.assertEqual(a.items[0]['content_key'],'new')
-    def test_default_kids_entry_is_context_and_lateral_hands_tab_keeps_filters(self):
-        a=self.app;a.section('film');self.client.answer('catalog.enter',{'entry_query':{'collection':'kids','topic':'fairy-tales'}})
-        self.assertEqual(a.query,{'kind':'film','collection':'kids','topic':'fairy-tales'})
-        Dialog.answers=[9];a.filter_dialog();self.assertEqual(a.query,{'kind':'film','collection':'kids'})
-        a.section('hands','show');self.client.answer('catalog.enter',False);a.query.update(topic='nature',initial='Б',offset=60)
-        a.click(109,-1);self.client.answer('catalog.enter',{'entry_query':{'topic':'history'}})
-        self.assertEqual(a.query,{'kind':'hands','hand_type':'lesson','topic':'nature','initial':'Б'})
-    def test_visible_kids_selector_preserves_other_filters_without_changing_preferences(self):
-        a=self.app;a.nav.enter('library','film',{'kind':'film','topic':'history','offset':60,'author':'Author','initial':'Б'},base_query={'kind':'film'})
-        a.fill(a.tr('film'),[{'content_key':'work'}]);a.window.setFocusId(132);Dialog.answers=[1];a.click(132,-1)
-        self.assertEqual(a.query,{'kind':'film','collection':'kids','author':'Author','initial':'Б'})
-        self.assertEqual(a.nav.current['base_query'],{'kind':'film','collection':'kids'})
-        self.assertFalse(self.client.sync_calls)
-        self.client.answer('catalog.query',{'items':[{'content_key':'child'}],'total':1})
-        self.assertEqual(a.window.getFocusId(),132)
-        self.assertIn(a.tr('film')+' → '+a.tr('kids'),a.window.properties['teny.context'])
-        Dialog.answers=[9];a.filter_dialog();self.assertEqual(a.query,{'kind':'film','collection':'kids'})
-    def test_collection_cancel_or_reselect_keeps_page_query_focus_and_epoch(self):
-        a=self.app;a.nav.enter('library','slides',{'kind':'slides','collection':'kids','offset':60,'topic':'poetry'})
-        a.fill(a.tr('slides'),[]);a.window.setFocusId(132);before=a.nav.snapshot();epoch=a.nav.epoch
-        for choice in [-1,1]:
-            Dialog.answers=[choice];a.click(132,-1)
-            self.assertEqual(a.nav.snapshot(),before);self.assertEqual(a.nav.epoch,epoch);self.assertEqual(a.window.getFocusId(),132)
-        self.assertFalse(self.client.calls)
-        Dialog.answers=[0];a.click(132,-1)
-        self.assertEqual(a.query,{'kind':'slides'});self.assertNotIn('collection',a.nav.current['base_query'])
-    def test_pending_entry_default_cannot_replace_explicit_collection(self):
-        a=self.app;a.section('film');a.set_collection('kids')
-        self.client.answer('catalog.enter',{'entry_query':{'topic':'history'}})
-        self.assertEqual(a.query,{'kind':'film','collection':'kids'})
-        self.assertEqual(sum(m=='catalog.query' for m,p,c in self.client.calls),1)
-    def test_each_section_uses_its_own_entry_and_explicit_children_path(self):
-        a=self.app
-        for kind in ['film','slides','theatre','hands']:
-            a.section(kind);self.client.answer('catalog.enter',{'entry_query':{'collection':'kids','topic':'poetry'}})
-            self.client.answer('catalog.query',{'items':[],'total':0})
-            self.assertEqual(self.client.calls[-2][:2],('catalog.enter',{'kind':kind}))
-            self.assertIn(a.tr(kind)+' → '+a.tr('kids')+' → '+a.tr('topic_poetry'),a.window.properties['teny.context'])
-            self.assertTrue(a.window.getControl(132).visible)
+    def test_collection_cancel_or_reselect_keeps_native_query_and_epoch(self):
+        from test_browser import module as native
+        Commands=native.Commands
+        from unittest.mock import patch
+        a=Commands(self.client,Addon(),object());a.nav.enter('library','slides',{'kind':'slides','collection':'kids','offset':60,'topic':'poetry'})
+        before=a.nav.snapshot();epoch=a.nav.epoch
+        with patch.object(module.xbmc,'executebuiltin',create=True) as update:
+            for choice in [-1,1]:
+                Dialog.answers=[choice];a.choose_collection()
+                self.assertEqual(a.nav.snapshot(),before);self.assertEqual(a.nav.epoch,epoch)
+            update.assert_not_called();Dialog.answers=[0];a.choose_collection();update.assert_called_once()
+        self.assertEqual(a.query,{'kind':'slides'})
     def test_global_kids_topic_filter_uses_read_only_context_not_invalid_kind_settings(self):
-        a=self.app;a.nav.enter('search',query={'collection':'kids','q':'сказки'})
+        from test_browser import module as native
+        Commands=native.Commands
+        a=Commands(self.client,Addon(),object());a.nav.enter('search',query={'collection':'kids','q':'сказки'})
         def sync(method,params=None,**kwargs):
             self.client.sync_calls.append((method,params));self.assertEqual(method,'catalog.topics')
             return {'topics':['fairy-tales','poetry']}
-        self.client.sync=sync;Dialog.answers=[1,2];a.filter_dialog()
+        self.client.sync=sync;Dialog.answers=[1,2]
+        with unittest.mock.patch.object(module.xbmc,'executebuiltin',create=True):a.filter_dialog()
         self.assertEqual(self.client.sync_calls,[('catalog.topics',{'kind':None,'collection':'kids'})])
         self.assertEqual(a.query,{'collection':'kids','q':'сказки','topic':'poetry'})
         self.assertEqual(Dialog.messages[-1][1][0],a.tr('all_kids_topics'))
-    def test_kids_breadcrumb_and_catalogue_context_survive_viewer_return(self):
-        a=self.app;a.nav.enter('library','slides',{'kind':'slides','collection':'kids','topic':'poetry','offset':60})
-        a.list_result({'items':[{'content_key':'child','kind':'slides'}],'total':61},None)
-        self.assertIn(a.tr('slides')+' → '+a.tr('kids')+' → '+a.tr('topic_poetry'),a.window.properties['teny.context'])
-        a.window.setFocusId(132);a.open_item(a.items[-1]);self.client.answer('open',{'session_id':'child-viewer','phase':'preparing'})
-        a.leave_stage();a.handle(('main_init',));self.client.answer('catalog.query',{'items':[{'content_key':'child'}],'total':61})
-        self.assertEqual(a.query,{'kind':'slides','collection':'kids','topic':'poetry','offset':60});self.assertEqual(a.window.getFocusId(),132)
-    def test_cancelled_on_screen_search_does_not_change_screen_query_or_focus(self):
-        a=self.app;a.render_home();a.window.setFocusId(103);Keyboard.confirmed=False
-        before=dict(a.nav.current);a.click(103,-1)
-        self.assertEqual(a.nav.current,before);self.assertEqual(a.window.focus,103)
     def test_embedded_apple_input_uses_remote_gui_instead_of_touch_factory(self):
         from unittest.mock import patch
         for platform in ['System.Platform.IOS','System.Platform.TVOS']:
@@ -304,53 +222,19 @@ class UserInterfaceContract(unittest.TestCase):
         values=self.settings_backend()
         with patch.object(module.xbmcgui,'Window',return_value=Window(),create=True):self.app.show_settings()
         self.assertTrue(values['text_enabled']);self.assertFalse(any(m=='settings.set' for m,p in self.client.sync_calls))
-    def test_current_card_name_and_all_removed_toolbar_commands_are_in_more(self):
-        self.app.items=[{'content_key':'work','title':'Selected work'}];self.app.library_menu(0)
-        title,labels=Dialog.messages[-1];self.assertIn('Selected work',title)
-        for key in ['files','settings','updates','card_actions']:self.assertIn(self.app.tr(key),labels)
-        self.assertNotIn(self.app.tr('exit_addon'),labels)
     def test_native_configure_uses_localized_categories_and_direct_native_controls(self):
         root=ET.parse(os.path.join(ROOT,'addons/script.teny.svet/resources/settings.xml')).getroot()
         self.assertGreater(len(root.findall('category')),1)
         self.assertTrue(root.findall('.//setting[@type="bool"]'))
         self.assertFalse(any(row.get('action')=='RunScript(script.teny.svet,settings)' for row in root.findall('.//setting')))
 
-    def test_theme_rebuild_keeps_card_and_header_focus_without_reopening_media(self):
-        a=self.app;a.render_home();a.window.getControl(200).selectItem(2);a.window.setFocusId(106)
-        a.main_xml='Main.xml';a.settings['theme']='light';old=a.window
-        self.assertTrue(a.refresh_main_appearance());a.handle(('main_init',))
-        self.assertTrue(old.closed);self.assertEqual(a.main_xml,'MainLight.xml');self.assertEqual(a.window.getFocusId(),106)
-        self.assertEqual(a.window.getControl(200).position,2);self.assertFalse(any(m in ('open','command') for m,p,c in self.client.calls))
-    def test_theme_change_on_return_does_not_replace_saved_focus_with_closed_window_focus(self):
-        a=self.app;a.render_home();a.remember_focus();a.return_screen=a.nav.snapshot();a.return_screen['focus_control']=106
-        self.stage();a.window.setFocusId(0);a.main_xml='Main.xml';a.settings['theme']='light';a.leave_stage();a.handle(('main_init',))
-        self.assertEqual(a.window.getFocusId(),106)
-    def test_catalogue_update_moves_focus_before_reset_and_restores_selected_card(self):
-        from unittest.mock import patch
-        a=self.app;a.render_home();a.window.getControl(200).selectItem(2);a.window.setFocusId(200)
-        control=a.window.getControl(200);reset=control.reset;during=[]
-        def guarded_reset():during.append(a.window.getFocusId());reset()
-        with patch.object(control,'reset',side_effect=guarded_reset):a.compose_home()
-        self.assertEqual(during,[101]);self.assertEqual(a.window.getFocusId(),200);self.assertEqual(control.position,2)
-    def test_home_replies_compose_once_and_keep_user_focus_on_header(self):
-        a=self.app;a.render_home();a.window.setFocusId(103)
-        news={'items':[{'id':'1','title':'News'}],'unread':['1'],'scope_id':'public'}
-        self.client.answer('news.list',news)
-        self.client.answer('history',[{'kind':'lesson','content_key':'lesson','revision_key':'r','metadata_json':'{"title":"Lesson"}'}])
-        self.assertEqual(len(a.items),6);self.assertEqual(a.window.focus,103)
-        self.client.answer('news.list',news);self.assertEqual(len(a.items),6)
-        a.section('slides');self.client.answer('news.list',news);self.assertEqual(a.route,'library')
     def test_reset_filters_preserves_hands_subsection(self):
-        a=self.app;a.section('hands','lesson');a.query.update(topic='nature',offset=60)
-        Dialog.answers=[9];a.filter_dialog()
+        from test_browser import module as native
+        Commands=native.Commands
+        a=Commands(self.client,Addon(),object());a.nav.enter('library','hands',{'kind':'hands','hand_type':'lesson','topic':'nature','offset':60},base_query={'kind':'hands','hand_type':'lesson'})
+        Dialog.answers=[9]
+        with unittest.mock.patch.object(module.xbmc,'executebuiltin',create=True):a.filter_dialog()
         self.assertEqual(a.query,{'kind':'hands','hand_type':'lesson'})
-    def test_cancelled_open_closes_only_its_session_and_allows_next_open(self):
-        a=self.app;a.render_home();item={'path':'/first','content_key':'first'};a.open_item(item);a.open_item(item)
-        self.assertEqual(len([c for c in self.client.calls if c[0]=='open']),1)
-        a.back();a.open_item({'path':'/second','content_key':'second'})
-        self.client.answer('open',{'session_id':'obsolete'},occurrence=0)
-        self.assertIsNone(a.scene);self.assertEqual(self.client.calls[-1][1],{'command':'close','session_id':'obsolete'})
-        self.client.answer('open',{'session_id':'new'},occurrence=1);self.assertEqual(a.active_session,'new')
     def test_old_snapshot_cannot_close_or_unblock_poll_for_new_session(self):
         self.stage();a=self.app;a.pending_poll=True
         a.update_stage({'session_id':'old','phase':'closed'},None,'old')
@@ -362,27 +246,9 @@ class UserInterfaceContract(unittest.TestCase):
         a.scene=None;a.overlay=None
         for event in [('overlay_init',),('stage_action',7),('stage_click',401),('updates_init',),('updates_action',502)]:a.handle(event)
         self.assertFalse(self.client.calls)
-    def test_click_on_previous_catalog_snapshot_does_not_open_replaced_item(self):
-        a=self.app;a.nav.enter('library','film',{'kind':'film'})
-        old={'content_key':'work','revision_key':'old','title':'Old'};token=action_token(old)
-        a.fill('Film',[{'content_key':'work','revision_key':'new','title':'New'}]);a.handle(('click',200,0,token))
-        self.assertFalse(any(c[0]=='open' for c in self.client.calls))
-    def test_pending_query_rejects_old_card_ok_but_more_keeps_general_commands(self):
-        a=self.app;a.nav.enter('library','film',{'kind':'film'})
-        a.list_result({'items':[{'content_key':'old','title':'Old','revision_key':'same'}],'total':1},None)
-        token=a.window.getControl(200).items[0].values['teny_action']
-        a.set_collection('kids');a.click(200,0,token);self.assertFalse(any(m=='open' for m,p,c in self.client.calls))
-        a.click(106,0,token);self.assertNotIn(a.tr('card_actions'),Dialog.messages[-1][1])
-        for key in ['files','settings']:self.assertIn(a.tr(key),Dialog.messages[-1][1])
-        self.assertNotIn(a.tr('exit_addon'),Dialog.messages[-1][1])
-    def test_current_screen_card_token_opens_its_section(self):
-        a=self.app;a.render_home();token=a.window.getControl(200).items[0].values['teny_action']
-        a.click(200,0,token);self.assertEqual(a.kind,'film');self.assertEqual(a.route,'library')
-    def test_input_from_old_overlay_and_old_updates_dialog_does_not_reach_new_owner(self):
+    def test_input_from_old_overlay_does_not_reach_new_owner(self):
         self.stage();a=self.app
         a.handle(('stage_action',13,'previous-session'));self.assertFalse(self.client.calls)
-        a.show_updates();serial=a.update_serial
-        a.handle(('updates_action',504,serial-1));self.assertIsNotNone(a.updates_window)
     def test_domain_restart_without_session_returns_from_old_viewer(self):
         a=self.app;a.nav.enter('library','film',{'kind':'film'});a.return_screen=a.nav.snapshot();self.stage()
         a.update_stage({'phase':'closed'},None,'current');self.assertIsNone(a.scene);self.assertEqual(a.route,'library')
@@ -401,6 +267,22 @@ class UserInterfaceContract(unittest.TestCase):
         a.scene.fail_add=False;a.update_stage(state,None)
         ack=[c for c in self.client.calls if c[0]=='frame_published'][-1][1]
         self.assertEqual(ack,{'generation':7,'sequence':11,'session_id':'current'});self.assertNotIn(id(old),a.scene.controls)
+    def test_mouse_and_audio_download_updates_do_not_reallocate_or_resize_the_frame(self):
+        from unittest.mock import patch
+        self.stage();a=self.app;a.native_ui=True;created=[]
+        class Picture(Control):
+            def __init__(self,*args,**kwargs):
+                super(Picture,self).__init__(*args,**kwargs);self.rectangle=args[:4];created.append(self)
+        state={'session_id':'current','phase':'waiting','frame':'/page.png','frame_generation':7,'sequence':11,'index':13,'unit_count':53}
+        with patch.object(module.xbmcgui,'ControlImage',Picture),patch.object(module.xbmc,'getInfoLabel',return_value='',create=True):
+            a.update_stage(state,None);first=a.surface;rectangle=first.rectangle
+            for position in range(1,12):
+                for mouse_action in range(100,111):a.stage_action(mouse_action)
+                progress={'id':'whole-track','state':'running','stage':'archive_audio','done':position,'total':12} if position<11 else None
+                a.update_stage(dict(state,time_ms=position*1000,voice_download=progress),None)
+                self.assertIs(a.surface,first);self.assertEqual(first.rectangle,rectangle)
+        self.assertEqual(created,[first]);self.assertEqual(sum(m=='frame_published' for m,p,c in self.client.calls),1)
+        self.assertFalse(any(m=='command' for m,p,c in self.client.calls))
     def test_resume_cancel_is_explicit_and_session_bound(self):
         self.stage();Dialog.answers=[-1]
         self.app.update_stage({'session_id':'current','phase':'preparing','resume_required':True,'resume':{'index':12,'title':'Saved'}},None)
@@ -422,25 +304,13 @@ class UserInterfaceContract(unittest.TestCase):
         Dialog.answers=[-1];a.more_dialog();labels=Dialog.messages[-1][1]
         for key in ('view_hands','view_shadow','white','light'):self.assertNotIn(a.tr(key),labels)
     def test_copy_selection_sends_exact_copy_and_revision(self):
-        a=self.app;a.render_home();Dialog.answers=[1]
+        a=self.app;Dialog.answers=[1]
         a.show_copies({'content_key':'work','title':'Work'})
         values=[{'content_key':'work','revision_key':'one','copy_id':'c1','state':'ready','managed_uri':'/one'},
                 {'content_key':'work','revision_key':'two','copy_id':'c2','state':'ready','managed_uri':'/two'}]
         self.client.answer('copies',values)
         request=[c for c in self.client.calls if c[0]=='open'][-1][1]['item']
         self.assertEqual(request['copy_id'],'c2');self.assertEqual(request['revision_key'],'two')
-    def test_update_manager_handoff_closes_modal_before_launch_and_ignores_old_dialog_reply(self):
-        a=self.app;a.show_updates();old=a.update_serial;a.close_updates();a.show_updates()
-        a.updates_state({'handoff':'ready'},None,old);self.assertIsNotNone(a.updates_window)
-        Window.events=[];a.update_intent='current-intent';a.updates_state({'handoff':'ready','handoff_id':'current-intent'},None,a.update_serial)
-        self.assertIsNone(a.updates_window);self.assertEqual(Window.events[:2],['window.close','updates.launch'])
-    def test_update_dialog_does_not_call_partial_or_missing_preparation_ready(self):
-        a=self.app;a.show_updates()
-        value={'available':{'available':True},'release':'1.2.3','prepared':{'one':{'path':'missing'}},'ready':False}
-        a.updates_state(value,None);label=a.updates_window.getControl(501).label
-        self.assertIn('1.2.3',label);self.assertNotIn(a.tr('update_prepared'),label)
-        value.update(ready=True);a.updates_state(value,None)
-        self.assertIn(a.tr('update_prepared'),a.updates_window.getControl(501).label)
     def test_error_dialog_and_update_failure_use_localized_summary_without_changing_view(self):
         import copy
         from teny.errors import TenyError
@@ -448,10 +318,6 @@ class UserInterfaceContract(unittest.TestCase):
         a.error(TenyError('transport.tls','UNTRANSLATED_BACKEND_MESSAGE'))
         self.assertEqual(Dialog.messages[-1][0],a.tr('failed'));self.assertTrue(Dialog.messages[-1][1].startswith(a.tr('error.network')))
         self.assertNotIn('UNTRANSLATED_BACKEND_MESSAGE',Dialog.messages[-1][1]);self.assertEqual(a.nav.current,before);self.assertEqual(a.window.focus,104)
-        a.show_updates();a.updates_state(None,TenyError('service.request_timeout','UNTRANSLATED_BACKEND_MESSAGE'))
-        self.assertTrue(a.updates_window.getControl(501).label.startswith(a.tr('error.service')))
-        a.updates_state({'available':{'available':True},'release':'1.2.3','error':{'code':'repository.schema','message':'UNTRANSLATED_BACKEND_MESSAGE'}},None)
-        label=a.updates_window.getControl(501).label;self.assertIn(a.tr('error.update'),label);self.assertIn('1.2.3',label);self.assertNotIn('UNTRANSLATED_BACKEND_MESSAGE',label)
     def test_cached_news_read_has_no_date_links_or_extra_dialog_and_keeps_navigation(self):
         import copy
         a=self.app;before=copy.deepcopy(a.nav.current);a.window.focus=104
@@ -508,21 +374,10 @@ class UserInterfaceContract(unittest.TestCase):
             self.assertEqual((a.state,a.nav.current),before);self.assertFalse(builtins);self.assertFalse(self.client.calls);self.assertFalse(self.client.sync_calls)
             self.assertEqual(len(images),2);self.assertFalse(any(id(image) in created[0].controls for image in images))
             self.assertEqual(created[0].getControl(3).label,row['url']);self.assertIn(self.app.tr('qr_code'),created[0].getControl(1).label)
-    def test_update_back_cancels_the_same_intent_even_if_open_reply_arrives_late(self):
-        a=self.app;a.show_updates();a.updates_action(502);a.updates_action(502)
-        requests=[c for c in self.client.calls if c[0]=='updates.open'];self.assertEqual(len(requests),1)
-        intent=requests[0][1]['intent_id'];a.close_updates()
-        self.assertEqual(self.client.sync_calls[-1],('updates.cancel_handoff',{'intent_id':intent}))
-        self.client.answer('updates.open',True)
-        self.assertEqual(self.client.calls[-1][:2],('updates.cancel_handoff',{'intent_id':intent}))
-        a.show_updates();a.updates_state({'handoff':'ready','handoff_id':intent},None,a.update_serial)
-        self.assertIsNotNone(a.updates_window)
     def test_kodi_xml_focus_references_and_main_ids_are_present_in_both_themes(self):
         folder=os.path.join(ROOT,'addons/script.teny.svet/resources/skins/Default/1080i')
-        for filename,required in [('Main.xml',{101,103,106,107,108,109,110,114,120,132,200}),('MainLight.xml',{101,103,106,107,108,109,110,114,120,132,200}),('Overlay.xml',{310,311,312,400,401,402,403,404,405,406}),('Updates.xml',{500,501,502,503,504})]:
-            if filename=='MainLight.xml':
-                with open(os.path.join(folder,'Main.xml')) as source:root=ET.fromstring(light_skin(source.read()))
-            else:root=ET.parse(os.path.join(folder,filename)).getroot()
+        for filename,required in [('Overlay.xml',{310,311,312,400,401,402,403,404,405,406})]:
+            root=ET.parse(os.path.join(folder,filename)).getroot()
             ids={int(c.get('id')) for c in root.iter('control') if c.get('id')}
             self.assertTrue(required<=ids,filename)
             for tag in ('onleft','onright','onup','ondown','defaultcontrol'):

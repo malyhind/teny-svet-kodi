@@ -103,6 +103,7 @@ class Bundle(object):
     def validate(self,cancel=None,complete=True):
         self.root.verify();require(self.index.get('content_key') and self.index.get('revision_key'),'storage.incomplete_bundle')
         if complete:require(self.index.get('complete') is True,'storage.incomplete_bundle')
+        if complete:require(not self.index.get('video_remote'),'storage.offline_incomplete')
         for name in list(self.index['assets']):check_cancel(cancel);self.local(name,cancel)
         original=self.index.get('original')
         if complete and original:
@@ -161,7 +162,7 @@ class BundleRegistry(object):
         with bundle.lock:value=json.loads(json_bytes(bundle.index).decode('utf8'))
         require(value['state'] in ('ready','viewable'),'storage.incomplete_bundle')
         require(value['mode']!='save' or value['complete'],'storage.offline_incomplete')
-        bundle.root.verify();metadata=dict(value['metadata']);metadata['package_kind']=metadata.get('kind');metadata['kind']='film' if value['kind']=='video' else value['kind']
+        bundle.root.verify();metadata=dict(value['metadata']);metadata.pop('general_card',None);metadata['package_kind']=metadata.get('kind');metadata['kind']='film' if value['kind']=='video' else value['kind']
         if value['kind'] in ('hands','figure','lesson'):metadata['hands_kind']='figure' if value['kind']=='figure' else metadata.get('package_kind','show')
         if policy:require(policy.allowed(metadata),'policy.denied')
         ck,rk=value['content_key'],value['revision_key'];release=ck+'/'+rk

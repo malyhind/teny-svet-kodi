@@ -75,8 +75,17 @@ class TransferPool(object):
                     job.update(http_status=response.status,headers=dict(response.headers))
                     length=response.headers.get('content-length');total=int(length) if length is not None else None;done=0
                     with open(destination+'.partial','wb') as output:
-                        for block in (() if response.status==304 else response.chunks(cancelled)):
-                            output.write(block);done+=len(block);progress(done,total)
+                        limit=params.get('read_limit')
+                        if limit is not None:
+                            require(isinstance(limit,int) and limit>0,'transport.invalid_range')
+                            while done<limit and response.status!=304:
+                                require(not cancelled(),'job.cancelled')
+                                block=response.read(min(4096,limit-done))
+                                if not block:break
+                                output.write(block);done+=len(block);progress(done,min(total,limit) if total is not None else limit)
+                        else:
+                            for block in (() if response.status==304 else response.chunks(cancelled)):
+                                output.write(block);done+=len(block);progress(done,total)
                         output.flush();os.fsync(output.fileno())
                     require(not cancelled(),'job.cancelled')
                     expected=params.get('expected_size')
@@ -128,11 +137,17 @@ class Fetcher(object):
             with open(result['path'],'rb') as source:data=source.read()
             return data,{'status':result['http_status'],'headers':result.get('headers',{})}
         finally:self.rpc('transfer.discard',{'job_id':result['id']})
-    def download(self,url,cancel=None,progress=None,headers=None,byte_range=None,priority=0,expected_size=None):
+    def prefix(self,url,count,cancel=None,headers=None):
+        result=self.download(url,cancel,headers=headers,byte_range=(0,count-1),read_limit=count)
+        try:
+            with open(result['path'],'rb') as source:return source.read(count)
+        finally:self.discard(result)
+    def download(self,url,cancel=None,progress=None,headers=None,byte_range=None,priority=0,expected_size=None,read_limit=None):
         ident=uuid.uuid4().hex
         params={'job_id':ident,'scope_id':self.scope,'url':url,'headers':headers or {},'priority':priority}
         if byte_range is not None:params['range']=list(byte_range)
         if expected_size is not None:params['expected_size']=expected_size
+        if read_limit is not None:params['read_limit']=read_limit
         self.rpc('transfer.start',params)
         try:
             while True:

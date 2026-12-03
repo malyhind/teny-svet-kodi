@@ -23,22 +23,34 @@ class Ready(object):
         else:
             self.kind='video';duration=bundle.index.get('video_duration_ms')
             self.units=[{'id':'1','duration_ms':duration,'action_ms':duration or 0}]
-            self.video_path=bundle.local(bundle.index['source_name'],cancel)
+            self.video_remote=bundle.index.get('video_remote')
+            self.video_path=None if self.video_remote else bundle.local(bundle.index['source_name'],cancel)
             self.video_files={os.path.basename(name):bundle.local(name,cancel) for name in bundle.index['assets'] if name.startswith('video/')}
         self.voices=VoiceAssets(bundle,acquirer)
+    @property
+    def animated(self):return bool(self.base and self.base.animated)
+
+    def local_video(self,cancel=None,progress=None):
+        self.video_path=self.acquirer.materialize_video(self.bundle,cancel,progress);self.video_remote=None
+        self.video_files={os.path.basename(name):self.bundle.local(name,cancel) for name in self.bundle.index['assets'] if name.startswith('video/')}
+        return self.video_path
+
     def render(self,index,time_ms,target,light=None,view='shadow',cancel=None):
         if self.base:return self.base.render(index,time_ms,target,light,view,cancel)
         if self.kind=='video':
             Image.solid(1,1,(0,0,0,0)).save(target);return target
         return self.acquirer.frame(self.bundle,index,cancel)
-    def audio_plan(self,index,skip=False,voice_language=None,voice_id=None,cancel=None,progress=None,scope_times=None,allow_native=False,music_override=False):
+    def audio_plan(self,index,skip=False,voice_language=None,voice_id=None,cancel=None,progress=None,scope_times=None,allow_native=False,music_override=False,allow_native_music=False):
         audio=dict(self.audio);extra,paths,selected=self.voices.for_unit(self.units[index],index,cancel,progress)
         if music_override:audio['music']=[]
         audio['resources']=list(audio.get('resources',[]))+extra['resources']
         if self.bundle.index['options'].get('voice_source')=='off':audio['voices']=[]
         elif extra['voices']:audio['voices']=extra['voices']
         if allow_native and self.kind!='video':
-            native=AudioPlan.native_voice(audio,self.units[index],lambda r:paths.get(r['id']) or os.path.join(self.base.root,r['path']),selected or voice_id,voice_language or self.metadata.get('language','ru'),skip)
+            native=AudioPlan.native_voice(audio,self.units[index],lambda r:paths.get(r['id']) or os.path.join(self.base.root,r['path']),selected or voice_id,voice_language or self.metadata.get('language','ru'),skip,duration=lambda path:self.formats.duration_ms(path,cancel))
+            if native:return native
+        if allow_native_music and self.kind!='video':
+            native=AudioPlan.native_music(audio,self.units[index],lambda r:paths.get(r['id']) or os.path.join(self.base.root,r['path']),duration=lambda path:self.formats.duration_ms(path,cancel),scope_times=scope_times,voice_id=selected or voice_id,voice_language=voice_language or self.metadata.get('language','ru'),skip_voice=skip)
             if native:return native
         def load(resource):
             path=paths.get(resource['id'])

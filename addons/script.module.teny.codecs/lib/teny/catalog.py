@@ -171,6 +171,8 @@ class Catalog(object):
 
     def local_item(self,row):
         item=json.loads(row['metadata_json']);info=json.loads(row.get('provenance_json') or '{}')
+        # Navigation intent belongs to the caller, never to stored work metadata.
+        item.pop('general_card',None)
         if item.get('_scope_id') not in (None,self.scope) or info.get('scope_id') not in (None,self.scope):return None
         item.update({k:v for k,v in row.items() if k not in ('metadata_json','provenance_json')})
         item['managed_uri']=row['uri'];item.pop('path',None)
@@ -199,7 +201,7 @@ class Catalog(object):
                     item.update(ownership='remote',state='remote');result.append(item)
         for item in self.bundled:
             if item.get('content_key')==content_key and self.policy.allowed(item) and not any(i.get('copy_id')==item.get('copy_id') for i in result):result.append(dict(item,state='ready',ownership='bundled'))
-        return [self.editions.decorate(i) for i in result if not pdf_only(i)]
+        return [dict(self.editions.decorate(i),general_card=False) for i in result if not pdf_only(i)]
 
     def find(self,content_key,revision_key=None,copy_id=None):
         choices=[]

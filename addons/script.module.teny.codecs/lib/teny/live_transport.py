@@ -47,9 +47,15 @@ class LiveRelay(object):
         require(url is not None,'playback.asset_missing')
         try:
             for redirect in range(11):
-                headers={'Icy-MetaData':'1'}
+                headers=dict(self.item.get('headers') or {})
+                if not self.item.get('video'):headers['Icy-MetaData']='1'
                 if handler.headers.get('Range'):headers['Range']=handler.headers['Range']
-                response=self.network.request(url,headers=headers,cancel=token);require(response.status in (200,206),'transport.http',status=response.status)
+                response=self.network.request(url,headers=headers,cancel=token)
+                if response.status==416 and self.item.get('video'):
+                    handler.send_response(416)
+                    if response.headers.get('content-range'):handler.send_header('Content-Range',response.headers['content-range'])
+                    handler.send_header('Content-Length','0');handler.end_headers();sent=True;return
+                require(response.status in (200,206),'transport.http',status=response.status)
                 if getattr(self.network,'settings',{}).get('network_mode')!='home':url=response.url
                 with self.lock:self.routes[key]=url
                 closer=response.interrupt;token.bind(closer)

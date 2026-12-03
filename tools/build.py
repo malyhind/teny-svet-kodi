@@ -137,9 +137,6 @@ def stage_resources(stage,catalog_snapshot=None):
     skin_media=stage/'script.teny.svet/resources/skins/Default/media';skin_media.mkdir(parents=True,exist_ok=True)
     shutil.copy2(media/'white.png',skin_media/'white.png')
     skin=stage/'script.teny.svet/resources/skins/Default/1080i'
-    for name in ['Main.xml','MainLight.xml','Updates.xml']:
-        legacy=skin/name
-        if legacy.exists():legacy.unlink()
     overlay=skin/'Overlay.xml'
     (overlay.parent/'OverlayLight.xml').write_text(light_skin(overlay.read_text()))
     source_assets=ROOT/'source-data/artwork'
@@ -182,6 +179,15 @@ def repository_addon(base_url,data_url=None):
         if line=='modern':ET.SubElement(directory,'hashes').text='sha256'
     metadata(addon,'Репозиторий «Тени и свет»');return addon
 
+def checked_update_accepted(review,version,pending,root=ROOT):
+    scope=review.get('checked_update') or {}
+    hashes=scope.get('source_hashes') or {}
+    return bool(review.get('functional_version')==version and review.get('changed_source_contracts_accepted') is True
+                and scope.get('kind')=='changed-path-acceptance' and hashes
+                and set(scope.get('pending_requirements',[]))==set(pending)
+                and all((root/name).is_file() and hashlib.sha256((root/name).read_bytes()).hexdigest()==digest for name,digest in hashes.items())
+                and all(not (root/name).exists() for name in scope.get('removed_sources',[])))
+
 def build(args):
     verify_text_inputs()
     output=getattr(args,'output',None) or ROOT/'dist';output.mkdir(parents=True,exist_ok=True)
@@ -202,8 +208,10 @@ def build(args):
         delivery={'APP-01','APP-03','DELIVERY-01','PUB-02','USR-01','USR-04','USR-05','USR-09'}
         review=ROOT/'docs/release-acceptance.json'
         if not review.exists():review=ROOT/'reports/source-acceptance-2026-12-02.json'
-        accepted=review.is_file() and json.loads(review.read_text()).get('source_acceptance_complete') is True
-        if pending and (not accepted or not set(pending)<=delivery):raise SystemExit('Full release blocked: open source requirements '+', '.join(pending))
+        review_data=json.loads(review.read_text()) if review.is_file() else {}
+        accepted=review_data.get('source_acceptance_complete') is True
+        scoped=checked_update_accepted(review_data,args.version,pending)
+        if pending and not ((accepted and set(pending)<=delivery) or scoped):raise SystemExit('Release blocked: unaccepted open source requirements '+', '.join(pending))
     staging=ROOT/'.build/package';shutil.rmtree(staging,ignore_errors=True);staging.mkdir(parents=True)
     manifests=[];count=0
     try:
@@ -256,7 +264,7 @@ def build(args):
             target=output/'repository'/line/'repository.teny.svet'/repo_zip.name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(repo_zip,target)
             target.with_suffix('.zip.sha256').write_text(hashlib.sha256(target.read_bytes()).hexdigest())
         record={'schema':'teny-kodi-release-1','functional_version':args.version,'minimum_kodi':'17.0',
-                'development':not args.release,'source_status':'accepted-by-specification' if args.release else 'in-development','artifact_acceptance':'pending','artifacts':manifests,
+                'development':not args.release,'source_status':('accepted-by-specification' if accepted else 'changed-path-accepted; whole-product-acceptance-open') if args.release else 'in-development','artifact_acceptance':'pending','artifacts':manifests,
                 'bundled_archives':count,'own_executable_payloads':[],'third_party_native_provider':{'id':PROVIDER_ID,'version':provider_version(),'payloads':pins['native_files'],'lock':'docs/openmpt-provider-lock.json'},'media_contract_status':'source-contract-accepted; reports/source-acceptance-2026-12-02.json' if args.release else 'in-development; see reports/kodi-standard-audit.md',
                 'portable_fonts_allowed':True,'signing':{'developer_id':'not-required-for-data-addon','authenticode':'not-required-for-data-addon'},
                 'publication_performed':False,'catalog_snapshot':str(args.catalog_snapshot.resolve()) if args.catalog_snapshot else None}

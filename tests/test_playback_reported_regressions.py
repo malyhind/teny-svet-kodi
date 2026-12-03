@@ -87,6 +87,7 @@ class PlaybackMenusRegression(unittest.TestCase):
     stage=ui.UserInterfaceContract.stage
     def test_progress_has_known_and_unknown_volume_and_never_takes_focus(self):
         self.stage();overlay=self.app.overlay;before=overlay.focus
+        self.app.loading_key=(None,2);self.app.loading_since=-100000
         self.app.draw_preparation({'phase':'preparing','generation':2,'preparation':{'generation':2,'stage':'audio','done':25,'total':100}})
         self.assertEqual(overlay.getProperty('teny.loading_determinate'),'true');self.assertEqual(overlay.getControl(321).percent,25)
         self.assertIn('25%',overlay.getControl(322).label);self.assertEqual(overlay.focus,before)

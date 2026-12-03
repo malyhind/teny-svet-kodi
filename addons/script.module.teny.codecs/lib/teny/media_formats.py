@@ -8,6 +8,36 @@ from .errors import TenyError,require
 
 class MediaFormats(object):
     """Python data preparation. Kodi owns media playback and installed decoders."""
+    def duration_ms(self,path,cancel=None):
+        """Inspect ordinary speech without decoding it or creating a PCM cache.
+
+        The existing MPEG framer handles VBR and discards ID3/Xing metadata.
+        Unknown layouts retain the full audio-plan path; cancellation does not.
+        """
+        extension=os.path.splitext(path)[1].lower()
+        if extension not in ('.mp3','.wav'):return None
+        from .compat import open_vfs
+        source=open_vfs(path)
+        try:
+            if cancel and cancel():raise TenyError('job.cancelled')
+            if extension=='.wav':
+                reader=wave.open(source,'rb')
+                try:return reader.getnframes()*1000./reader.getframerate()
+                finally:reader.close()
+            from .compressed_audio import frames
+            iterator=frames(iter(lambda:source.read(32768),b''),cancel);length=0.
+            try:
+                for frame in iterator:
+                    if frame['codec']!='mp3':return None
+                    length+=frame['samples']*1000./frame['rate']
+            finally:iterator.close()
+            return length if length>0 else None
+        except TenyError as error:
+            if error.code=='job.cancelled':raise
+            return None
+        except (wave.Error,EOFError,ValueError):return None
+        finally:source.close()
+
     @staticmethod
     def plain_wave(path,cancel=None):
         # wave.py's accepted formats vary by Python version. Its PCM reader
