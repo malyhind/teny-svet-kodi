@@ -1,0 +1,159 @@
+{
+  "schema": "teny-openmpt-provider-lock-1",
+  "version": "1.1.0",
+  "addon_id": "script.module.teny.openmpt",
+  "files": {
+    "PROVENANCE.json": "dd64e7906445092c66df6bfb68acc846e7875388b74cb5a76885b833125ba9de",
+    "providers.json": "cdf3528eb524ce3948b3d6944983793fe4948262605a46d99654fad32c072fed",
+    "licenses/libxmp-4.7.4-ProWizard-MIT.txt": "325fab6e50e97cbad6d8fbf475592da5732c5b38b01d71905002029a44bb51ad",
+    "licenses/Kodi-GPL-2.0.md": "310782e1abd43c4de6217c513e328bddf999d39302d67c6e05b10a59959827af",
+    "licenses/libxmp-4.7.4-MIT.txt": "caa07d94f957b93108e599508d39dbe763cf32e29b75970ff08de66b1a8d1996",
+    "licenses/libxmp-4.7.4-MacPorts-Portfile.txt": "fd5e006ce8d3eaefd2100fa45ca78cb0ebb13f3fa79981e595623950b55fc9fb",
+    "licenses/OpenMPT-BSD.txt": "2c999e99533c10a347916a72e075bacf10fcedeff793bd90d41d812b46161da2",
+    "licenses/libxmp-4.7.4-MacPorts-CONTENTS.txt": "33e9a9020cdb385fb67dca01bc88a59d9fe67a4ba2f7998c484dea69941cd1d8",
+    "lib/README.txt": "6731611097e12d6ae4f97ef4542c43677e09fceea8e017a0100cdedeba88ef01",
+    "lib/windows-arm64/openmpt-mpg123.dll": "798bd3450ec9b1a0a1c367a29134cbee7b187add2e3d7d60390a7f85681e6c0c",
+    "lib/windows-arm64/openmpt-zlib.dll": "7e93d440397fcc270ce1c9138e806b33183af09fb9b79a13260e8e7288d3ab70",
+    "lib/windows-arm64/openmpt-ogg.dll": "b5e23c64fafc8efd2e826e21d112d7e8dfb46ee4fab5c268abc52878acff2af5",
+    "lib/windows-arm64/libopenmpt.dll": "cfce9dd4de792edb64bcbba4a965f6609f1b98a895c3f3240ae5294ee2647026",
+    "lib/windows-arm64/openmpt-vorbis.dll": "fd3418ad8a1b560225226fa77819dedfe93e8ee6fa4c7a5d1f2641878d811d2d",
+    "lib/macos-x86_64-legacy/libxmp.4.dylib": "f242a000a3586df5c348293700214fe59071b747b85349581b6ec58c926db906",
+    "lib/macos-x86_64/audiodecoder.openmpt.2.0.4.dylib": "3cf87f64bc81217e19588c7b736b0755592efd2dbad8eee78d3cd1b661c660a1",
+    "lib/macos-arm64/audiodecoder.openmpt.21.0.2.dylib": "a83135e0f5a0958a4956b99f44d6bce36a36668ef773dd39dd2fc7cb72334cc5",
+    "lib/windows-x86/openmpt-mpg123.dll": "d94f2060b09800d8c106be116390ddda5cf7a27a11d0b57125879f40c5ef7bf9",
+    "lib/windows-x86/openmpt-zlib.dll": "ecd2a28e81d759ead9eb6a78c45c8fe2fa19915d7e1faf345ed0aeb63e2591d5",
+    "lib/windows-x86/openmpt-ogg.dll": "b80ff0f318714e568bdaf591874746dab2cbe22f62c76e3aadb518e057c5115a",
+    "lib/windows-x86/libopenmpt.dll": "1a106d534805fbb0e9919b2c3adf55ab7bdc497a5862a9716387fe3e628899b7",
+    "lib/windows-x86/openmpt-vorbis.dll": "1a5e5f556d4c36cfd6ef05b36462e0963370cda027a3269b29f7d36d4bf34e94",
+    "lib/windows-amd64/openmpt-mpg123.dll": "ca825f1e25713e187c8dcea34cfc678d66afd56fea175a619d0d38a121c849d6",
+    "lib/windows-amd64/openmpt-zlib.dll": "e061dfeb0ecade5f810c2429b00322b1398fff7eef59d016e8fc2d33e5c93c2e",
+    "lib/windows-amd64/openmpt-ogg.dll": "afcf840f7d6de34c893ede6d34f5d6a5116e1cc857aa8233d314de661adf4410",
+    "lib/windows-amd64/libopenmpt.dll": "c6550f920ae33250ec53dd2ffa91aad916a740811dd7a181efae4800a0dff537",
+    "lib/windows-amd64/openmpt-vorbis.dll": "6732b0c7f10c97d59c1d9d314219c9cc33a1f9dc2e839ffa95493f43d91a8f5c",
+    "licenses/windows-retro/LICENSE.txt": "2c999e99533c10a347916a72e075bacf10fcedeff793bd90d41d812b46161da2",
+    "licenses/windows-modern/LICENSE.txt": "2c999e99533c10a347916a72e075bacf10fcedeff793bd90d41d812b46161da2",
+    "licenses/windows-modern/Licenses/License.mpg123.Authors.txt": "3cb8483d26e12e0b4fc529c41b52b43aea8e9e508233bcf8f87aac437d53d8a7",
+    "licenses/windows-modern/Licenses/License.mpg123.txt": "87ee627638ad10e7f5de51b603b4b3270d9f0981f444ff19a1054e4284474b34",
+    "licenses/windows-modern/Licenses/License.mpt.BSL-1.0.txt": "beb8e42e9d6b4284e03304d05a81a0755200a965fc8d0a5e0aea1e84cf805d6e",
+    "licenses/windows-modern/Licenses/License.Vorbis.txt": "1300208dc709bce1f7b1bf5295acb4df8eca42a67a301ce4317c9b901560092a",
+    "licenses/windows-modern/Licenses/License.zlib.txt": "37797df3d16eae42cd9c0d1d315b758e1b5deb573f60b471fc5da2c006c4ecd8",
+    "licenses/windows-modern/Licenses/License.mpt.BSD-3-Clause.txt": "2c999e99533c10a347916a72e075bacf10fcedeff793bd90d41d812b46161da2",
+    "licenses/windows-modern/Licenses/License.ogg.txt": "29460b3b44148114c28cc2480737368428747e68374d16cb8d910949ded03d19",
+    "licenses/windows-retro/Licenses/License.mpg123.Authors.txt": "3cb8483d26e12e0b4fc529c41b52b43aea8e9e508233bcf8f87aac437d53d8a7",
+    "licenses/windows-retro/Licenses/License.mpg123.txt": "87ee627638ad10e7f5de51b603b4b3270d9f0981f444ff19a1054e4284474b34",
+    "licenses/windows-retro/Licenses/License.mpt.BSL-1.0.txt": "beb8e42e9d6b4284e03304d05a81a0755200a965fc8d0a5e0aea1e84cf805d6e",
+    "licenses/windows-retro/Licenses/License.Vorbis.txt": "1300208dc709bce1f7b1bf5295acb4df8eca42a67a301ce4317c9b901560092a",
+    "licenses/windows-retro/Licenses/License.zlib.txt": "37797df3d16eae42cd9c0d1d315b758e1b5deb573f60b471fc5da2c006c4ecd8",
+    "licenses/windows-retro/Licenses/License.mpt.BSD-3-Clause.txt": "2c999e99533c10a347916a72e075bacf10fcedeff793bd90d41d812b46161da2",
+    "licenses/windows-retro/Licenses/License.ogg.txt": "29460b3b44148114c28cc2480737368428747e68374d16cb8d910949ded03d19"
+  },
+  "native_files": [
+    "lib/windows-x86/openmpt-ogg.dll",
+    "lib/windows-x86/openmpt-zlib.dll",
+    "lib/windows-x86/openmpt-mpg123.dll",
+    "lib/windows-x86/openmpt-vorbis.dll",
+    "lib/windows-x86/libopenmpt.dll",
+    "lib/windows-amd64/openmpt-ogg.dll",
+    "lib/windows-amd64/openmpt-zlib.dll",
+    "lib/windows-amd64/openmpt-mpg123.dll",
+    "lib/windows-amd64/openmpt-vorbis.dll",
+    "lib/windows-amd64/libopenmpt.dll",
+    "lib/windows-arm64/openmpt-ogg.dll",
+    "lib/windows-arm64/openmpt-zlib.dll",
+    "lib/windows-arm64/openmpt-mpg123.dll",
+    "lib/windows-arm64/openmpt-vorbis.dll",
+    "lib/windows-arm64/libopenmpt.dll",
+    "lib/macos-arm64/audiodecoder.openmpt.21.0.2.dylib",
+    "lib/macos-x86_64/audiodecoder.openmpt.2.0.4.dylib",
+    "lib/macos-x86_64-legacy/libxmp.4.dylib"
+  ],
+  "targets": {
+    "windows-x86": {
+      "library": "lib/windows-x86/libopenmpt.dll",
+      "preload": [
+        "lib/windows-x86/openmpt-ogg.dll",
+        "lib/windows-x86/openmpt-zlib.dll",
+        "lib/windows-x86/openmpt-mpg123.dll",
+        "lib/windows-x86/openmpt-vorbis.dll"
+      ],
+      "minimum_os": "5.1",
+      "libopenmpt_version": "0.8.10",
+      "calling_convention": "cdecl"
+    },
+    "windows-amd64": {
+      "library": "lib/windows-amd64/libopenmpt.dll",
+      "preload": [
+        "lib/windows-amd64/openmpt-ogg.dll",
+        "lib/windows-amd64/openmpt-zlib.dll",
+        "lib/windows-amd64/openmpt-mpg123.dll",
+        "lib/windows-amd64/openmpt-vorbis.dll"
+      ],
+      "minimum_os": "5.1",
+      "libopenmpt_version": "0.8.10",
+      "calling_convention": "cdecl"
+    },
+    "windows-arm64": {
+      "library": "lib/windows-arm64/libopenmpt.dll",
+      "preload": [
+        "lib/windows-arm64/openmpt-ogg.dll",
+        "lib/windows-arm64/openmpt-zlib.dll",
+        "lib/windows-arm64/openmpt-mpg123.dll",
+        "lib/windows-arm64/openmpt-vorbis.dll"
+      ],
+      "minimum_os": "10.0.19041",
+      "libopenmpt_version": "0.8.10",
+      "calling_convention": "cdecl"
+    },
+    "macos-arm64": {
+      "library": "lib/macos-arm64/audiodecoder.openmpt.21.0.2.dylib",
+      "preload": [],
+      "minimum_os": "11.0",
+      "libopenmpt_version": "0.4.23",
+      "calling_convention": "cdecl"
+    },
+    "macos-x86_64": {
+      "library": "lib/macos-x86_64/audiodecoder.openmpt.2.0.4.dylib",
+      "preload": [],
+      "minimum_os": "10.9",
+      "libopenmpt_version": "0.3.1",
+      "calling_convention": "cdecl",
+      "before_os": "10.9",
+      "fallback_target": "macos-x86_64-legacy"
+    },
+    "macos-x86_64-legacy": {
+      "library": "lib/macos-x86_64-legacy/libxmp.4.dylib",
+      "preload": [],
+      "minimum_os": "10.8",
+      "libxmp_version": "4.7.4",
+      "api": "libxmp4",
+      "calling_convention": "cdecl"
+    }
+  },
+  "source_archives": {
+    "windows-retro.zip": {
+      "url": "https://lib.openmpt.org/files/libopenmpt/dev/libopenmpt-0.8.10%2Brelease.dev.windows.retro.winxp.zip",
+      "sha256": "0121b031ddabbf017ea9a8b8fa3785420f6cc0403cb941d9785b2c910677bfbe",
+      "unchanged": true
+    },
+    "windows-modern.zip": {
+      "url": "https://lib.openmpt.org/files/libopenmpt/dev/libopenmpt-0.8.10%2Brelease.dev.windows.vs2022.zip",
+      "sha256": "52481ca47d5386616adabd8048d0e7161f8abef9063afc9b241daca1e00251db",
+      "unchanged": true
+    },
+    "macos-arm64.zip": {
+      "url": "https://mirrors.kodi.tv/addons/omega/audiodecoder.openmpt%2Bosx-arm64/audiodecoder.openmpt-21.0.2.zip",
+      "sha256": "9865c1c4a74cf863eee5cfaebd037034e9bd9aa757b7a44a48e62ed4caad6a98",
+      "unchanged": true
+    },
+    "macos-x86_64.zip": {
+      "url": "https://mirrors.kodi.tv/addons/leia/audiodecoder.openmpt%2Bosx-x86_64/audiodecoder.openmpt-2.0.4.zip",
+      "sha256": "8b9a1064f44594eca14b71bcb1f2cea9208d4c1468590f648867ad4d154194d1",
+      "unchanged": true
+    },
+    "libxmp-4.7.4_0.darwin_12.x86_64.tbz2": {
+      "url": "https://packages.macports.org/libxmp/libxmp-4.7.4_0.darwin_12.x86_64.tbz2",
+      "sha256": "badd64046ed43336e78a6d57ea6cebc05a92e2c93ce3a0d33c68df67d4f4e9d4",
+      "unchanged": true
+    }
+  }
+}

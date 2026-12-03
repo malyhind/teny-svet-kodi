@@ -1,0 +1,345 @@
+{
+  "schema": "teny-openmpt-provenance-1",
+  "date": "2026-12-01",
+  "unchanged_prebuilt_libraries": true,
+  "compiled_by_project": false,
+  "archives": {
+    "windows-retro.zip": {
+      "url": "https://lib.openmpt.org/files/libopenmpt/dev/libopenmpt-0.8.10%2Brelease.dev.windows.retro.winxp.zip",
+      "sha256": "0121b031ddabbf017ea9a8b8fa3785420f6cc0403cb941d9785b2c910677bfbe",
+      "unchanged": true
+    },
+    "windows-modern.zip": {
+      "url": "https://lib.openmpt.org/files/libopenmpt/dev/libopenmpt-0.8.10%2Brelease.dev.windows.vs2022.zip",
+      "sha256": "52481ca47d5386616adabd8048d0e7161f8abef9063afc9b241daca1e00251db",
+      "unchanged": true
+    },
+    "macos-arm64.zip": {
+      "url": "https://mirrors.kodi.tv/addons/omega/audiodecoder.openmpt%2Bosx-arm64/audiodecoder.openmpt-21.0.2.zip",
+      "sha256": "9865c1c4a74cf863eee5cfaebd037034e9bd9aa757b7a44a48e62ed4caad6a98",
+      "unchanged": true
+    },
+    "macos-x86_64.zip": {
+      "url": "https://mirrors.kodi.tv/addons/leia/audiodecoder.openmpt%2Bosx-x86_64/audiodecoder.openmpt-2.0.4.zip",
+      "sha256": "8b9a1064f44594eca14b71bcb1f2cea9208d4c1468590f648867ad4d154194d1",
+      "unchanged": true
+    },
+    "libxmp-4.7.4_0.darwin_12.x86_64.tbz2": {
+      "url": "https://packages.macports.org/libxmp/libxmp-4.7.4_0.darwin_12.x86_64.tbz2",
+      "sha256": "badd64046ed43336e78a6d57ea6cebc05a92e2c93ce3a0d33c68df67d4f4e9d4",
+      "unchanged": true
+    }
+  },
+  "libraries": [
+    {
+      "path": "lib/windows-x86/openmpt-ogg.dll",
+      "source_archive": "windows-retro.zip",
+      "member": "bin/x86-retro-winxp/openmpt-ogg.dll",
+      "size": 27136,
+      "sha256": "b80ff0f318714e568bdaf591874746dab2cbe22f62c76e3aadb518e057c5115a",
+      "imports": [
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-x86/openmpt-zlib.dll",
+      "source_archive": "windows-retro.zip",
+      "member": "bin/x86-retro-winxp/openmpt-zlib.dll",
+      "size": 77824,
+      "sha256": "ecd2a28e81d759ead9eb6a78c45c8fe2fa19915d7e1faf345ed0aeb63e2591d5",
+      "imports": [
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-x86/openmpt-mpg123.dll",
+      "source_archive": "windows-retro.zip",
+      "member": "bin/x86-retro-winxp/openmpt-mpg123.dll",
+      "size": 226816,
+      "sha256": "d94f2060b09800d8c106be116390ddda5cf7a27a11d0b57125879f40c5ef7bf9",
+      "imports": [
+        "SHLWAPI.dll",
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-x86/openmpt-vorbis.dll",
+      "source_archive": "windows-retro.zip",
+      "member": "bin/x86-retro-winxp/openmpt-vorbis.dll",
+      "size": 669696,
+      "sha256": "1a5e5f556d4c36cfd6ef05b36462e0963370cda027a3269b29f7d36d4bf34e94",
+      "imports": [
+        "openmpt-ogg.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "KERNEL32.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-x86/libopenmpt.dll",
+      "source_archive": "windows-retro.zip",
+      "member": "bin/x86-retro-winxp/libopenmpt.dll",
+      "size": 1336832,
+      "sha256": "1a106d534805fbb0e9919b2c3adf55ab7bdc497a5862a9716387fe3e628899b7",
+      "imports": [
+        "KERNEL32.dll",
+        "openmpt-mpg123.dll",
+        "openmpt-vorbis.dll",
+        "openmpt-zlib.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-amd64/openmpt-ogg.dll",
+      "source_archive": "windows-retro.zip",
+      "member": "bin/amd64-retro-winxp/openmpt-ogg.dll",
+      "size": 30208,
+      "sha256": "afcf840f7d6de34c893ede6d34f5d6a5116e1cc857aa8233d314de661adf4410",
+      "imports": [
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-amd64/openmpt-zlib.dll",
+      "source_archive": "windows-retro.zip",
+      "member": "bin/amd64-retro-winxp/openmpt-zlib.dll",
+      "size": 90112,
+      "sha256": "e061dfeb0ecade5f810c2429b00322b1398fff7eef59d016e8fc2d33e5c93c2e",
+      "imports": [
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-amd64/openmpt-mpg123.dll",
+      "source_archive": "windows-retro.zip",
+      "member": "bin/amd64-retro-winxp/openmpt-mpg123.dll",
+      "size": 273920,
+      "sha256": "ca825f1e25713e187c8dcea34cfc678d66afd56fea175a619d0d38a121c849d6",
+      "imports": [
+        "SHLWAPI.dll",
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-amd64/openmpt-vorbis.dll",
+      "source_archive": "windows-retro.zip",
+      "member": "bin/amd64-retro-winxp/openmpt-vorbis.dll",
+      "size": 770560,
+      "sha256": "6732b0c7f10c97d59c1d9d314219c9cc33a1f9dc2e839ffa95493f43d91a8f5c",
+      "imports": [
+        "openmpt-ogg.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "KERNEL32.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-amd64/libopenmpt.dll",
+      "source_archive": "windows-retro.zip",
+      "member": "bin/amd64-retro-winxp/libopenmpt.dll",
+      "size": 1610752,
+      "sha256": "c6550f920ae33250ec53dd2ffa91aad916a740811dd7a181efae4800a0dff537",
+      "imports": [
+        "KERNEL32.dll",
+        "openmpt-mpg123.dll",
+        "openmpt-vorbis.dll",
+        "openmpt-zlib.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-arm64/openmpt-ogg.dll",
+      "source_archive": "windows-modern.zip",
+      "member": "bin/arm64/openmpt-ogg.dll",
+      "size": 30720,
+      "sha256": "b5e23c64fafc8efd2e826e21d112d7e8dfb46ee4fab5c268abc52878acff2af5",
+      "imports": [
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-arm64/openmpt-zlib.dll",
+      "source_archive": "windows-modern.zip",
+      "member": "bin/arm64/openmpt-zlib.dll",
+      "size": 87040,
+      "sha256": "7e93d440397fcc270ce1c9138e806b33183af09fb9b79a13260e8e7288d3ab70",
+      "imports": [
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-arm64/openmpt-mpg123.dll",
+      "source_archive": "windows-modern.zip",
+      "member": "bin/arm64/openmpt-mpg123.dll",
+      "size": 257536,
+      "sha256": "798bd3450ec9b1a0a1c367a29134cbee7b187add2e3d7d60390a7f85681e6c0c",
+      "imports": [
+        "SHLWAPI.dll",
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-arm64/openmpt-vorbis.dll",
+      "source_archive": "windows-modern.zip",
+      "member": "bin/arm64/openmpt-vorbis.dll",
+      "size": 729088,
+      "sha256": "fd3418ad8a1b560225226fa77819dedfe93e8ee6fa4c7a5d1f2641878d811d2d",
+      "imports": [
+        "openmpt-ogg.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "KERNEL32.dll"
+      ]
+    },
+    {
+      "path": "lib/windows-arm64/libopenmpt.dll",
+      "source_archive": "windows-modern.zip",
+      "member": "bin/arm64/libopenmpt.dll",
+      "size": 1642496,
+      "sha256": "cfce9dd4de792edb64bcbba4a965f6609f1b98a895c3f3240ae5294ee2647026",
+      "imports": [
+        "KERNEL32.dll",
+        "openmpt-mpg123.dll",
+        "openmpt-vorbis.dll",
+        "openmpt-zlib.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll"
+      ]
+    },
+    {
+      "path": "lib/macos-arm64/audiodecoder.openmpt.21.0.2.dylib",
+      "source_archive": "macos-arm64.zip",
+      "member": "audiodecoder.openmpt/audiodecoder.openmpt.21.0.2.dylib",
+      "size": 1326704,
+      "sha256": "a83135e0f5a0958a4956b99f44d6bce36a36668ef773dd39dd2fc7cb72334cc5",
+      "imports": [
+        "/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)",
+        "/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1300.36.0)",
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1319.0.0)"
+      ]
+    },
+    {
+      "path": "lib/macos-x86_64/audiodecoder.openmpt.2.0.4.dylib",
+      "source_archive": "macos-x86_64.zip",
+      "member": "audiodecoder.openmpt/audiodecoder.openmpt.2.0.4.dylib",
+      "size": 4473032,
+      "sha256": "3cf87f64bc81217e19588c7b736b0755592efd2dbad8eee78d3cd1b661c660a1",
+      "imports": [
+        "/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)",
+        "/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 400.9.0)",
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1252.0.0)"
+      ]
+    },
+    {
+      "path": "lib/macos-x86_64-legacy/libxmp.4.dylib",
+      "source_archive": "libxmp-4.7.4_0.darwin_12.x86_64.tbz2",
+      "member": "./opt/local/lib/libxmp.4.dylib",
+      "size": 622872,
+      "sha256": "f242a000a3586df5c348293700214fe59071b747b85349581b6ec58c926db906",
+      "imports": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 169.3.0)"
+      ],
+      "minimum_os": "10.8",
+      "sdk": "10.8",
+      "architecture": "x86_64",
+      "public_symbols": [
+        "xmp_create_context",
+        "xmp_free_context",
+        "xmp_load_module_from_memory",
+        "xmp_release_module",
+        "xmp_start_player",
+        "xmp_end_player",
+        "xmp_play_frame",
+        "xmp_get_frame_info",
+        "xmp_vercode"
+      ],
+      "api_header_sha256": "6a10c9e85b6aea3f1dbe3a8632a6841e087565078a50334cf145b909a4d96b95",
+      "license": "MIT",
+      "system_only_dependencies": true,
+      "compiled_by_project": false
+    }
+  ],
+  "sources": [
+    "https://github.com/xbmc/audiodecoder.openmpt/tree/2.0.4-Leia",
+    "https://github.com/xbmc/audiodecoder.openmpt/tree/21.0.2-Omega",
+    "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.10%2Brelease.autotools.tar.gz",
+    "https://github.com/libxmp/libxmp/tree/libxmp-4.7.4",
+    "https://github.com/macports/macports-ports/blob/2f5f9b688588a29f359bfaecb06fd909eabe115e/audio/xmp/Portfile"
+  ],
+  "open_coverage": [],
+  "legacy_macos": "Unchanged MacPorts libxmp4.7.4 Darwin12 selected below10.9; one system dependency, no runtime relocation or user MacPorts installation. Intel old-OS execution not claimed; public ABI/source and native ARM64 adapter evidence are separate.",
+  "redistribution": "Preserve license texts and provide corresponding source/build scripts alongside releases; no publication is performed by this tool."
+}

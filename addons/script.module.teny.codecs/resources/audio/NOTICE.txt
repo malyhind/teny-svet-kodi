@@ -1,0 +1,4 @@
+Projector ventilation: Garuda1982, slide projector with ventilation field recording, CC0 1.0. https://freesound.org/people/Garuda1982/sounds/463693/
+Frame change: YleArkisto, Manual slide projector, changing slides, clicks and fan humming, CC BY 4.0. https://freesound.org/people/YleArkisto/sounds/335467/
+License: https://creativecommons.org/licenses/by/4.0/
+The Android TV excerpts and edits are recorded in sources.json. Kodi copies are converted to PCM WAV; no executable converter is included.

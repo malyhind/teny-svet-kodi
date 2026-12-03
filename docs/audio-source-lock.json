@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "kind": "source-only-audio-data-preparation",
+  "entries": [
+    {
+      "file": "addons/script.module.teny.codecs/lib/teny/vendor/pyaes.py",
+      "install_path": "lib/teny/vendor/pyaes.py",
+      "sha256": "5dc0ff7ad948704ae9814fc2720f9b479599092a7a46e1fd9d55b78953a1a43f",
+      "git_blob_sha1": "c6e8bc02a89c8895802a1f4607e02d1a9fc6d05c",
+      "source": "https://github.com/ricmoo/pyaes/blob/master/pyaes/aes.py",
+      "license": "MIT",
+      "native": false,
+      "modified": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/lib/teny/vendor/pyaes-LICENSE.txt",
+      "install_path": "lib/teny/vendor/pyaes-LICENSE.txt",
+      "sha256": "1efe6c78b28b4203d397ea9b68bdc9c658d21cd9afaf8ae8223def83f2a7ebbd",
+      "git_blob_sha1": "0417a6c2aecaa94a36d50d02111e21ce36229891",
+      "source": "https://github.com/ricmoo/pyaes/blob/master/LICENSE.txt",
+      "license": "MIT",
+      "native": false,
+      "modified": false
+    }
+  ],
+  "own_native_payloads": false
+}

@@ -1,0 +1,725 @@
+{
+  "schema": 1,
+  "requirements": [
+    {
+      "id": "APP-01",
+      "implementation_status": "in-progress"
+    },
+    {
+      "id": "APP-02",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "APP-03",
+      "implementation_status": "in-progress"
+    },
+    {
+      "id": "APP-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "APP-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "APP-06",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "APP-07",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "PKG-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "PKG-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "PKG-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "PKG-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "PKG-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "DATA-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "CAT-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "CAT-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "CAT-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "CAT-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "CAT-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "CAT-06",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "CAT-07",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "CAT-08",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "CAT-09",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UI-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UI-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UI-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UI-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UI-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UI-06",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UI-07",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UI-08",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UI-09",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UI-10",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "PLAY-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "PLAY-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "PLAY-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "PLAY-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "PLAY-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LANG-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LANG-02",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "LANG-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LANG-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LANG-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LANG-06",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LANG-07",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LANG-08",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LANG-09",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LANG-10",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "LANG-11",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TEXT-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TEXT-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TEXT-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TEXT-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TEXT-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TEXT-06",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "SUB-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "SUB-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "SUB-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "AUDIO-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "AUDIO-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "AUDIO-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "AUDIO-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "AUDIO-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TTS-01",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "TTS-02",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "TTS-03",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "TTS-04",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "TTS-05",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "TTS-06",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "TTS-07",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "TTS-08",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "TTS-09",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "TTS-10",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "TTS-11",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "TTS-12",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "TTS-13",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "TTS-14",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "STORE-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "STORE-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "STORE-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "STORE-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "STORE-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "STORE-06",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "SET-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "SET-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UPDATE-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UPDATE-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UPDATE-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UPDATE-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "UPDATE-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "STATE-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "STATE-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FMT-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FMT-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FMT-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "PRES-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "DELIVERY-01",
+      "implementation_status": "in-progress"
+    },
+    {
+      "id": "PUB-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "PUB-02",
+      "implementation_status": "in-progress"
+    },
+    {
+      "id": "PUB-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "ARCH-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "ARCH-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "ARCH-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "ARCH-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LAY-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "IMPACT-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "MBT-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "VIS-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TV-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TV-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TV-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TV-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TV-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TV-06",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "CBZ-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "CBZ-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "CBZ-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TLS-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-06",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-07",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-08",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-09",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-10",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-11",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-12",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-13",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-14",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-15",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "FV-16",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "NEWS-N-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "NEWS-N-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "NEWS-N-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "NEWS-N-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "NEWS-U-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "NEWS-U-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "NEWS-U-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "NEWS-A-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "NEWS-L-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "USR-12",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "USR-13",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "USR-01",
+      "implementation_status": "in-progress"
+    },
+    {
+      "id": "USR-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "USR-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "USR-04",
+      "implementation_status": "in-progress"
+    },
+    {
+      "id": "USR-05",
+      "implementation_status": "in-progress"
+    },
+    {
+      "id": "USR-06",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "USR-07",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "USR-08",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "USR-09",
+      "implementation_status": "in-progress"
+    },
+    {
+      "id": "USR-10",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "USR-11",
+      "implementation_status": "not-applicable"
+    },
+    {
+      "id": "BASE-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "BASE-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "BASE-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "BASE-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "BASE-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "BASE-06",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "BASE-07",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "BASE-08",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "HANDS-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "HANDS-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "HANDS-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "HANDS-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "HANDS-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "HOME-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LIGHT-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "TV-ENTRY-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LATEST-01",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LATEST-02",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LATEST-03",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LATEST-04",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LATEST-05",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LATEST-06",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LATEST-07",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "LATEST-08",
+      "implementation_status": "verified"
+    },
+    {
+      "id": "USR-14",
+      "implementation_status": "verified"
+    }
+  ]
+}

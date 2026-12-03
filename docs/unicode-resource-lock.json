@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "unicode_version": "16.0.0",
+  "url": "https://www.unicode.org/Public/zipped/16.0.0/UCD.zip",
+  "source_sha256": "c86dd81f2b14a43b0cc064aa5f89aa7241386801e35c59c7984e579832634eb2",
+  "resource": "addons/script.module.teny.codecs/resources/text/unicode16.json.gz",
+  "sha256": "fd77c10a81a791d38e0ac14963f82cb56f5a7b99c6a654b7cf8f3dd5d137ba7c",
+  "bytes": 766440,
+  "runtime_network_requests": false,
+  "native_executable": false,
+  "use_category_source": {
+    "url": "https://github.com/simoncozens/youseedee/blob/main/lib/youseedee/__init__.py",
+    "git_blob_sha1": "5e73ef81e131a99b303475e2f1def35734f2bd42",
+    "sha256": "e111fb6739bd21510268d556e28f08ccf8beaa8bcf5f2068498e27942be9d794",
+    "licence": "Apache-2.0"
+  },
+  "notices": [
+    {
+      "resource": "addons/script.module.teny.codecs/resources/text/Unicode-LICENSE.txt",
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+    },
+    {
+      "resource": "addons/script.module.teny.codecs/resources/text/bidi-js-LICENSE.txt",
+      "sha256": "49d4d143fed599deb502a0fe6e02f49832f87e9a3a4cd0502e469596d50faa6d"
+    },
+    {
+      "resource": "addons/script.module.teny.codecs/resources/text/NOTICE.txt",
+      "sha256": "e4b293685be50f9a8d2ac05ad1d6e6362d2639f4b4b978f40746d42d3743b5c0"
+    },
+    {
+      "resource": "addons/script.module.teny.codecs/resources/text/USE-Apache-2.0.txt",
+      "sha256": "c07ac2a6613725bc36ce994a51a63415c28b1dd3bf3dded69c6d6e7d18c3debf"
+    }
+  ]
+}

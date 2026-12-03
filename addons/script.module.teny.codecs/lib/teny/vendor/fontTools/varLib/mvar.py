@@ -1,0 +1,6 @@
+# -*- coding: utf-8 -*-
+from __future__ import print_function, division, absolute_import
+from __future__ import unicode_literals
+from teny.vendor._text_compat import _frombytes, _tobytes
+from teny.vendor.fontTools.misc.py23 import *
+MVAR_ENTRIES = {'hasc': ('OS/2', 'sTypoAscender'), 'hdsc': ('OS/2', 'sTypoDescender'), 'hlgp': ('OS/2', 'sTypoLineGap'), 'hcla': ('OS/2', 'usWinAscent'), 'hcld': ('OS/2', 'usWinDescent'), 'vasc': ('vhea', 'ascent'), 'vdsc': ('vhea', 'descent'), 'vlgp': ('vhea', 'lineGap'), 'hcrs': ('hhea', 'caretSlopeRise'), 'hcrn': ('hhea', 'caretSlopeRun'), 'hcof': ('hhea', 'caretOffset'), 'vcrs': ('vhea', 'caretSlopeRise'), 'vcrn': ('vhea', 'caretSlopeRun'), 'vcof': ('vhea', 'caretOffset'), 'xhgt': ('OS/2', 'sxHeight'), 'cpht': ('OS/2', 'sCapHeight'), 'sbxs': ('OS/2', 'ySubscriptXSize'), 'sbys': ('OS/2', 'ySubscriptYSize'), 'sbxo': ('OS/2', 'ySubscriptXOffset'), 'sbyo': ('OS/2', 'ySubscriptYOffset'), 'spxs': ('OS/2', 'ySuperscriptXSize'), 'spys': ('OS/2', 'ySuperscriptYSize'), 'spxo': ('OS/2', 'ySuperscriptXOffset'), 'spyo': ('OS/2', 'ySuperscriptYOffset'), 'strs': ('OS/2', 'yStrikeoutSize'), 'stro': ('OS/2', 'yStrikeoutPosition'), 'unds': ('post', 'underlineThickness'), 'undo': ('post', 'underlinePosition')}

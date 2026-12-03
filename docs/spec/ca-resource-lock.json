@@ -1,0 +1,63 @@
+{
+  "schema": "teny-kodi-ca-resources-1",
+  "date": "2026-11-29",
+  "scope": "Exact approved public trust assets; not private signing keys. Russian sub is chain completion, not a trust anchor.",
+  "provenance": {
+    "schema": "teny-ca-bundle-1",
+    "retrieved_on": "2026-11-29",
+    "roots": [
+      {
+        "file": "mozilla-cacert.pem",
+        "source": "https://curl.se/ca/cacert.pem",
+        "description": "Mozilla trust roots, curl conversion",
+        "license": "MPL-2.0",
+        "count": 118
+      },
+      {
+        "file": "russian-trusted-root.pem",
+        "source": "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt",
+        "description": "Russian Trusted Root CA",
+        "count": 1
+      }
+    ],
+    "intermediates": [
+      {
+        "file": "russian-trusted-sub.pem",
+        "source": "https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt",
+        "description": "Russian Trusted Sub CA; chain completion, not a trust anchor"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "source": "source-data/ca/resources/network/mozilla-cacert.pem",
+      "install_path": "resources/network/mozilla-cacert.pem",
+      "size_bytes": 200116,
+      "sha256": "427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285"
+    },
+    {
+      "source": "source-data/ca/resources/network/russian-trusted-root.pem",
+      "install_path": "resources/network/russian-trusted-root.pem",
+      "size_bytes": 2088,
+      "sha256": "936a43fea6e8e525bcc0f81acd9c3d21b4fc4b9b68acea7906d698005afc6504"
+    },
+    {
+      "source": "source-data/ca/resources/network/russian-trusted-sub.pem",
+      "install_path": "resources/network/russian-trusted-sub.pem",
+      "size_bytes": 2616,
+      "sha256": "f0ae589f36774f29ef3648f7984b08d42fcce6f1ffeeb6236d773daeb2744ea6"
+    },
+    {
+      "source": "source-data/ca/resources/network/sources.json",
+      "install_path": "resources/network/sources.json",
+      "size_bytes": 740,
+      "sha256": "9d36c3b7f85d2f7ba22f885f9b02ecdd385bace711813675f37e53d6d70eeb82"
+    },
+    {
+      "source": "source-data/ca/resources/licenses/mozilla-ca-MPL-2.0.txt",
+      "install_path": "resources/licenses/mozilla-ca-MPL-2.0.txt",
+      "size_bytes": 16726,
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+    }
+  ]
+}

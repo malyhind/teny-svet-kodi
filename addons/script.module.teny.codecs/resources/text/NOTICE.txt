@@ -1,0 +1,6 @@
+Fixed Unicode16 data: Unicode, Inc. Unicode-3.0 licence (Unicode-LICENSE.txt).
+USE category ranges: youseedee, Simon Cozens and contributors, Apache-2.0 (USE-Apache-2.0.txt). Only literal data is used; runtime download code is not included.
+UAX9 Python implementation informed by bidi-js, Copyright (c)2021 Jason Johnston, MIT (bidi-js-LICENSE.txt).
+OpenType mark-order numeric facts: SBL Hebrew manual/Unicode normalization FAQ; hb-unicode.hh blob4509b52025c3b01af75a85e01015e7b013709100. HarfBuzz code or binaries are not loaded by the text runtime.
+fontTools3.44.0 (MIT), fontFeatures1.9.0 (BSD-3-Clause), uniseg0.10.1 (MIT): licences adjacent to their private source modules; modifications and source hashes in lib/teny/vendor/text-source-lock.json.
+Noto Sans fallback data is OFL-1.1 (resources/fonts/OFL.txt).

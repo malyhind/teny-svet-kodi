@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog"><defaultcontrol always="true">399</defaultcontrol><coordinates><system>1</system><left>0</left><top>0</top></coordinates><controls>
+  <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="FF101820">white.png</texture></control>
+  <control type="button" id="399"><left>0</left><top>0</top><width>1</width><height>1</height><label></label><texturefocus colordiffuse="00000000">white.png</texturefocus><texturenofocus colordiffuse="00000000">white.png</texturenofocus><onleft>399</onleft><onright>399</onright><onup>399</onup><ondown>399</ondown></control>
+  <control type="label" id="1"><left>140</left><top>40</top><width>1400</width><height>50</height><font>font13</font><textcolor>FFF4F3EE</textcolor></control>
+  <control type="label" id="2"><left>1580</left><top>40</top><width>200</width><height>50</height><font>font13</font><textcolor>FFF4F3EE</textcolor><align>right</align></control>
+  <control type="label" id="3"><left>140</left><top>980</top><width>1640</width><height>60</height><font>font13</font><textcolor>FFCCD4DC</textcolor></control>
+</controls></window>

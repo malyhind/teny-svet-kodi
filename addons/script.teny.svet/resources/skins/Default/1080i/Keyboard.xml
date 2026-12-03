@@ -1,0 +1,795 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window type="dialog">
+  <defaultcontrol always="true">205</defaultcontrol>
+  <coordinates>
+    <system>1</system>
+  </coordinates>
+  <controls>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="F5131C28">white.png</texture>
+    </control>
+    <control type="label" id="700">
+      <left>160</left>
+      <top>80</top>
+      <width>1600</width>
+      <height>70</height>
+      <font>font37</font>
+      <textcolor>FFF4F3EE</textcolor>
+      <label />
+    </control>
+    <control type="button" id="100">
+      <left>160</left>
+      <top>310</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="101">
+      <left>294</left>
+      <top>310</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="102">
+      <left>428</left>
+      <top>310</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="103">
+      <left>562</left>
+      <top>310</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="104">
+      <left>696</left>
+      <top>310</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="105">
+      <left>830</left>
+      <top>310</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="106">
+      <left>964</left>
+      <top>310</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="107">
+      <left>1098</left>
+      <top>310</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="108">
+      <left>1232</left>
+      <top>310</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="109">
+      <left>1366</left>
+      <top>310</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="110">
+      <left>1500</left>
+      <top>310</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="111">
+      <left>1634</left>
+      <top>310</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="112">
+      <left>160</left>
+      <top>426</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="113">
+      <left>294</left>
+      <top>426</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="114">
+      <left>428</left>
+      <top>426</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="115">
+      <left>562</left>
+      <top>426</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="116">
+      <left>696</left>
+      <top>426</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="117">
+      <left>830</left>
+      <top>426</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="118">
+      <left>964</left>
+      <top>426</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="119">
+      <left>1098</left>
+      <top>426</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="120">
+      <left>1232</left>
+      <top>426</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="121">
+      <left>1366</left>
+      <top>426</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="122">
+      <left>1500</left>
+      <top>426</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="123">
+      <left>1634</left>
+      <top>426</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="124">
+      <left>160</left>
+      <top>542</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="125">
+      <left>294</left>
+      <top>542</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="126">
+      <left>428</left>
+      <top>542</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="127">
+      <left>562</left>
+      <top>542</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="128">
+      <left>696</left>
+      <top>542</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="129">
+      <left>830</left>
+      <top>542</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="130">
+      <left>964</left>
+      <top>542</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="131">
+      <left>1098</left>
+      <top>542</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="132">
+      <left>1232</left>
+      <top>542</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="133">
+      <left>1366</left>
+      <top>542</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="134">
+      <left>1500</left>
+      <top>542</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="135">
+      <left>1634</left>
+      <top>542</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="136">
+      <left>160</left>
+      <top>658</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="137">
+      <left>294</left>
+      <top>658</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="138">
+      <left>428</left>
+      <top>658</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="139">
+      <left>562</left>
+      <top>658</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="140">
+      <left>696</left>
+      <top>658</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="141">
+      <left>830</left>
+      <top>658</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="142">
+      <left>964</left>
+      <top>658</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="143">
+      <left>1098</left>
+      <top>658</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="144">
+      <left>1232</left>
+      <top>658</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="145">
+      <left>1366</left>
+      <top>658</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="146">
+      <left>1500</left>
+      <top>658</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="147">
+      <left>1634</left>
+      <top>658</top>
+      <width>120</width>
+      <height>100</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="200">
+      <left>160</left>
+      <top>840</top>
+      <width>216</width>
+      <height>92</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="201">
+      <left>390</left>
+      <top>840</top>
+      <width>216</width>
+      <height>92</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="202">
+      <left>620</left>
+      <top>840</top>
+      <width>216</width>
+      <height>92</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="203">
+      <left>850</left>
+      <top>840</top>
+      <width>216</width>
+      <height>92</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="204">
+      <left>1080</left>
+      <top>840</top>
+      <width>216</width>
+      <height>92</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="205">
+      <left>1310</left>
+      <top>840</top>
+      <width>216</width>
+      <height>92</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="206">
+      <left>1540</left>
+      <top>840</top>
+      <width>216</width>
+      <height>92</height>
+      <font>font13</font>
+      <label />
+      <textcolor>FFF4F3EE</textcolor>
+      <focusedcolor>FF131C28</focusedcolor>
+      <texturefocus colordiffuse="FFD9AD65">white.png</texturefocus>
+      <texturenofocus colordiffuse="FF263548">white.png</texturenofocus>
+      <align>center</align>
+      <aligny>center</aligny>
+    </control>
+  </controls>
+</window>

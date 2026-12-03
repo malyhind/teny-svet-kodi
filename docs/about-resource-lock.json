@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "kind": "fixed-about-credits-QR-licence-data",
+  "source": "source-data snapshot: AboutActivity.java",
+  "source_sha256": "200016091a3a3df077fa4588b660b722b04238d63bcf42fb4785a2d3ae4e730c",
+  "encoder": "tools/vendor/segno153-source-lock.json; build-only, not shipped",
+  "entries": [
+    {
+      "file": "addons/script.module.teny.codecs/resources/about/qr/project.png",
+      "install_path": "resources/about/qr/project.png",
+      "sha256": "0425b9b8753c0ed90ec2e712dd5e0a6995a99d185d5b9350f4baf82f7f8e4fc7",
+      "url": "https://oopssre.ru/",
+      "source": "source-data snapshot: qr_project.png",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/about/qr/app.png",
+      "install_path": "resources/about/qr/app.png",
+      "sha256": "278b038f6cc0881cb43a7f3716d774aa9f301cf67a154392c324162883e8d54b",
+      "url": "https://tenireel.ru/",
+      "source": "Fixed URL; build-only Segno1.5.3",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/about/qr/channel.png",
+      "install_path": "resources/about/qr/channel.png",
+      "sha256": "cc7f4848f86ad61c15ed4d0af99cbfabfa3375be6fe41159ce6804be8ba60735",
+      "url": "https://t.me/oopsSRE",
+      "source": "source-data snapshot: qr_channel.png",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/about/qr/gff.png",
+      "install_path": "resources/about/qr/gff.png",
+      "sha256": "6ca9e96107c34134dec1bf96b4dce205f4762ff47d9a09b2f32d8a2ca8d07902",
+      "url": "https://gosfilmofond.ru/diafilmy/",
+      "source": "source-data snapshot: qr_gff.png",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/about/qr/rgdb.png",
+      "install_path": "resources/about/qr/rgdb.png",
+      "sha256": "5cc78c7f2ddb100bd5bab46ee60200563e8320c0b7647f12c954e6a4f5938735",
+      "url": "https://nebdeti.ru/diafilms",
+      "source": "source-data snapshot: qr_rgdb.png",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/about/qr/su.png",
+      "install_path": "resources/about/qr/su.png",
+      "sha256": "8689064e7835ed4ba704711d22fb06b0d3dd3f01d87a5d8aa5d76e2a5a5423e7",
+      "url": "https://diafilmy.su/",
+      "source": "source-data snapshot: qr_su.png",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/about/qr/rain.png",
+      "install_path": "resources/about/qr/rain.png",
+      "sha256": "028cb9b125abe5a0790d00697e7ce11ce2e5e35b960dc47fcf305205063c5ee3",
+      "url": "https://freesound.org/people/myLoop/sounds/849800/",
+      "source": "source-data snapshot: qr_rain.png",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/about/qr/hum.png",
+      "install_path": "resources/about/qr/hum.png",
+      "sha256": "cba9e27f8b43975cadd50448cee7c6aa08c8b991f7cc8e63a5f679ec4f25479b",
+      "url": "https://freesound.org/people/Garuda1982/sounds/463693/",
+      "source": "source-data snapshot: qr_hum.png",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/about/qr/click.png",
+      "install_path": "resources/about/qr/click.png",
+      "sha256": "21244bfe28e6f655e1c674676e4c2da356e06e6b33f3ef486531fc837fb92bd4",
+      "url": "https://freesound.org/people/YleArkisto/sounds/335467/",
+      "source": "source-data snapshot: qr_click.png",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/about/qr/deti.png",
+      "install_path": "resources/about/qr/deti.png",
+      "sha256": "97a53d06ad396c4e2c4fa21c64a72017494ca6b67ac290d438e288b27afc0648",
+      "url": "https://detifm.ru/",
+      "source": "source-data snapshot: qr_deti.png",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/about/qr/orfey.png",
+      "install_path": "resources/about/qr/orfey.png",
+      "sha256": "64e47c315d6ab224171ae137cdada66e1993140a702870ee6fca546d994e3484",
+      "url": "https://radio.orpheus.ru/",
+      "source": "source-data snapshot: qr_orfey.png",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/about/qr/mozilla-ca.png",
+      "install_path": "resources/about/qr/mozilla-ca.png",
+      "sha256": "0ac214173c3d8bea6e290d69a47636802d55bc4ab18b984014a1f1e7fa34be27",
+      "url": "https://curl.se/docs/caextract.html",
+      "source": "Fixed URL; build-only Segno1.5.3",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/about/qr/russian-ca.png",
+      "install_path": "resources/about/qr/russian-ca.png",
+      "sha256": "a10c3b5a1ddcc92d7d69efa5b6a5e7cf28e288ae1ba76d20d55bb36f9a6e501c",
+      "url": "https://www.gosuslugi.ru/crt",
+      "source": "Fixed URL; build-only Segno1.5.3",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/about.json",
+      "install_path": "resources/about.json",
+      "sha256": "6c8fb41f1ae7f6c630b72a7d82fe97bc4b5c5b8bbaafc3948661696102796929",
+      "source": "Current TV AboutActivity attribution; Kodi actual components",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/lib/teny/vendor/meltysynth-LICENSE.txt",
+      "install_path": "lib/teny/vendor/meltysynth-LICENSE.txt",
+      "sha256": "05d60d10c2696db91ee5a4befa586e91de1fe73b07b54cf45d8a77ef1dcbe043",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/lib/teny/vendor/pyaes-LICENSE.txt",
+      "install_path": "lib/teny/vendor/pyaes-LICENSE.txt",
+      "sha256": "1efe6c78b28b4203d397ea9b68bdc9c658d21cd9afaf8ae8223def83f2a7ebbd",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/lib/teny/vendor/fontTools/LICENSE.txt",
+      "install_path": "lib/teny/vendor/fontTools/LICENSE.txt",
+      "sha256": "6787208f83f659ccbc2223b2fde952ffa6f7e8aca62f1a8a2bf5bc51bb1b2383",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/lib/teny/vendor/fontFeatures/LICENSE.txt",
+      "install_path": "lib/teny/vendor/fontFeatures/LICENSE.txt",
+      "sha256": "d5994322910cffa232bc79d86aba7f1cd768cf58928b9486d95edd0d08bc5c6a",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/lib/teny/vendor/uniseg/LICENSE.txt",
+      "install_path": "lib/teny/vendor/uniseg/LICENSE.txt",
+      "sha256": "0c0ddab80a905b027143e7befa117c7bab53f7f3f606e8d20cf1a78a79472062",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/lib/teny/vendor/enum34-LICENSE.txt",
+      "install_path": "lib/teny/vendor/enum34-LICENSE.txt",
+      "sha256": "f7ded27ac5822da746a26a4559c23f661089ccfbc6a9f3edbb7e6ce3c5d26372",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/fonts/OFL.txt",
+      "install_path": "resources/fonts/OFL.txt",
+      "sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/text/Unicode-LICENSE.txt",
+      "install_path": "resources/text/Unicode-LICENSE.txt",
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/text/USE-Apache-2.0.txt",
+      "install_path": "resources/text/USE-Apache-2.0.txt",
+      "sha256": "c07ac2a6613725bc36ce994a51a63415c28b1dd3bf3dded69c6d6e7d18c3debf",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/text/bidi-js-LICENSE.txt",
+      "install_path": "resources/text/bidi-js-LICENSE.txt",
+      "sha256": "49d4d143fed599deb502a0fe6e02f49832f87e9a3a4cd0502e469596d50faa6d",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/text/NOTICE.txt",
+      "install_path": "resources/text/NOTICE.txt",
+      "sha256": "e4b293685be50f9a8d2ac05ad1d6e6362d2639f4b4b978f40746d42d3743b5c0",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/audio/NOTICE.txt",
+      "install_path": "resources/audio/NOTICE.txt",
+      "sha256": "7f13d428ddd4de41af903e712bba0471ad38785de1ef3bf17363c6c31493e93a",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/audio/rain-NOTICE.txt",
+      "install_path": "resources/audio/rain-NOTICE.txt",
+      "sha256": "ba159492fde999cd7fc624abb34f28fc13ae34f5589330a19c2543aa5e4c1bd1",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/licenses/CC-BY-4.0.txt",
+      "install_path": "resources/licenses/CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "source": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/licenses/CC0-1.0.txt",
+      "install_path": "resources/licenses/CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "source": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/licenses/MPL-2.0.txt",
+      "install_path": "resources/licenses/MPL-2.0.txt",
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+      "source": "source-data snapshot: mozilla-ca-MPL-2.0.txt",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/network/sources.json",
+      "install_path": "resources/network/sources.json",
+      "sha256": "9d36c3b7f85d2f7ba22f885f9b02ecdd385bace711813675f37e53d6d70eeb82",
+      "source": "Existing pinned runtime component licence/notice",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/lib/teny/vendor/pyalac/LICENSE.txt",
+      "install_path": "lib/teny/vendor/pyalac/LICENSE.txt",
+      "native_executable": false,
+      "sha256": "212846e0145aa50fb3a5aef254a370311a93acf6c1e792e47e0068d64c8c3885"
+    },
+    {
+      "file": "addons/script.module.teny.codecs/lib/teny/vendor/pyalac/NOTICE.txt",
+      "install_path": "lib/teny/vendor/pyalac/NOTICE.txt",
+      "native_executable": false,
+      "sha256": "a035de4b4a5b2f3643652fb55e492104702231df98764432c538a5f4b8f8b7a0"
+    },
+    {
+      "file": "addons/script.module.teny.codecs/lib/teny/vendor/pyflac/LICENSE.txt",
+      "install_path": "lib/teny/vendor/pyflac/LICENSE.txt",
+      "native_executable": false,
+      "sha256": "c743e7bbb75e626ca32b41c1cab0929c75b0c347c1bc67b38e4beae1d6c29a82"
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/licenses/MIT.txt",
+      "install_path": "resources/licenses/MIT.txt",
+      "sha256": "4ab2c7b5b20a06df07d00229b7738b589c3eaa16500a8fd1ef6315327d930617",
+      "source": "Owner-approved MIT licence for original project code",
+      "native_executable": false
+    }
+  ],
+  "news_QR": false,
+  "publication_performed": false
+}

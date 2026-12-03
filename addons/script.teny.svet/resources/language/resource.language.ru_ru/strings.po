@@ -1,0 +1,19 @@
+# Kodi Media Center language file
+# Addon Name: Shadows and Light
+# Addon id: script.teny.svet
+msgid ""
+msgstr ""
+"Language: ru_ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. teny-key: title
+msgctxt "#32000"
+msgid "Shadows and Light"
+msgstr "Тени и свет"
+
+#. teny-key: open_settings
+msgctxt "#32001"
+msgid "Open settings"
+msgstr "Открыть настройки"

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <category label="32000">
+    <setting type="action" label="32001" action="RunScript(script.teny.svet,settings)" option="close"/>
+  </category>
+</settings>

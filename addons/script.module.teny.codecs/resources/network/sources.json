@@ -1,0 +1,26 @@
+{
+  "schema": "teny-ca-bundle-1",
+  "retrieved_on": "2026-11-29",
+  "roots": [
+    {
+      "file": "mozilla-cacert.pem",
+      "source": "https://curl.se/ca/cacert.pem",
+      "description": "Mozilla trust roots, curl conversion",
+      "license": "MPL-2.0",
+      "count": 118
+    },
+    {
+      "file": "russian-trusted-root.pem",
+      "source": "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt",
+      "description": "Russian Trusted Root CA",
+      "count": 1
+    }
+  ],
+  "intermediates": [
+    {
+      "file": "russian-trusted-sub.pem",
+      "source": "https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt",
+      "description": "Russian Trusted Sub CA; chain completion, not a trust anchor"
+    }
+  ]
+}

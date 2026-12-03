@@ -1,0 +1,34 @@
+[
+  {
+    "file": "projector.wav",
+    "title": "slide projector with ventilation field recording",
+    "author": "Garuda1982",
+    "url": "https://freesound.org/people/Garuda1982/sounds/463693/",
+    "license": "CC0 1.0",
+    "changes": "Ventilation excerpt at 67 seconds, 250 ms loop crossfade, AAC",
+    "original_file": "projector.m4a",
+    "original_sha256": "6fb7f5c61b9291749d86b2e94bea1c1f9cdafb354739935bfab707e5ab7c7b76",
+    "sha256": "2fe0e2c6e548cc64adad7f9db682b394d8c95891880b880bc0f68e1abffff3a1",
+    "kodi_preparation": "Offline macOS afconvert to PCM S16LE stereo 48000 Hz, followed by standard-library repack to RIFF/WAVE format tag 1; audio samples unchanged by repack; converter is not shipped",
+    "frames": 276000,
+    "sample_rate": 48000,
+    "channels": 2,
+    "pcm_sha256": "dee47c4b369cac0f9e11cef8d7a7e2216a5ca0b4d5fd651d927ed14b735c684e"
+  },
+  {
+    "file": "frame-click.wav",
+    "title": "Manual slide projector, changing slides, clicks and fan humming",
+    "author": "YleArkisto",
+    "url": "https://freesound.org/people/YleArkisto/sounds/335467/",
+    "license": "CC BY 4.0",
+    "changes": "Single mechanism impulse at 1.026–1.230 s from HQ preview; 36 ms quiet lead-in removed for frame-change synchronization, peak normalized, 2/12 ms fades; PCM WAV",
+    "original_file": "frame-click.wav",
+    "original_sha256": "989e81054f29e09411f68485a46cf79f5180a3a1eb773cbec12debb21d19482f",
+    "sha256": "eb7faee852d56521a42d2e09bbfcb933c34023a4478cd874a5f0ce1599896ff6",
+    "kodi_preparation": "Offline macOS afconvert to PCM S16LE stereo 48000 Hz, followed by standard-library repack to RIFF/WAVE format tag 1; audio samples unchanged by repack; converter is not shipped",
+    "frames": 9792,
+    "sample_rate": 48000,
+    "channels": 2,
+    "pcm_sha256": "aa85032eb1e97a8595097e8d8bfda07b9765e8b105a34fa3074483191ad5dd19"
+  }
+]

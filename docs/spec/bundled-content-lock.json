@@ -1,0 +1,1709 @@
+{
+  "schema": "teny-kodi-bundled-content-1",
+  "date": "2026-11-29",
+  "selection_rule": "Frozen snapshot; nine latest canonical catalog modules, both course parts and the two approved shows; exact bank dependencies. Android source priority BANK then SHOWS. Updating this lock requires an explicit content revision.",
+  "catalog_figure_ids": [
+    "advocate",
+    "bear",
+    "bird",
+    "boatman",
+    "boy",
+    "bull",
+    "butterfly",
+    "camel",
+    "cat",
+    "chamois",
+    "chicken",
+    "church",
+    "cockatoo",
+    "countryman",
+    "cow",
+    "crab",
+    "crocodile",
+    "dancer",
+    "deer",
+    "dinosaur",
+    "dog",
+    "donkey",
+    "duck",
+    "eagle",
+    "elephant",
+    "fisherman",
+    "fox",
+    "fright",
+    "giraffe",
+    "gladstone",
+    "goat",
+    "goose",
+    "grandpa",
+    "greyhound",
+    "grimacer",
+    "hare",
+    "historical-profile-bursill",
+    "horse",
+    "hound",
+    "jockey",
+    "lincoln",
+    "lion",
+    "man-with-pipe",
+    "mckinley",
+    "mike",
+    "monkey",
+    "moose",
+    "mr-punch",
+    "mrs-gamp",
+    "napoleon",
+    "nose-profile",
+    "old-growler",
+    "old-man",
+    "owl",
+    "ox",
+    "palm",
+    "panther",
+    "peacock",
+    "pig",
+    "portrait",
+    "preacher",
+    "rabbit",
+    "reindeer",
+    "relic-of-waterloo",
+    "rhinoceros",
+    "robinson-crusoe",
+    "rope-dancer",
+    "sage",
+    "shakespeare",
+    "sheep",
+    "snail",
+    "snuff-taker",
+    "spider",
+    "squirrel",
+    "swallow",
+    "swan",
+    "tiger",
+    "tortoise",
+    "unicorn",
+    "volunteer",
+    "wellington",
+    "wolf",
+    "woman-with-spoon"
+  ],
+  "counts": {
+    "catalog_figures": 83,
+    "catalog_modules": 9,
+    "course_parts": 2,
+    "shows": 2,
+    "figure_releases": 86
+  },
+  "entries": [
+    {
+      "kind": "catalog-module",
+      "id": "catalog-bursill-profili",
+      "version": "1.3.3",
+      "source": "source-data/bundled/hands/lessons/catalog-bursill-profili-1.3.3.teny-hands",
+      "install_path": "hands/lessons/catalog-bursill-profili-1.3.3.teny-hands",
+      "size_bytes": 27789,
+      "sha256": "c4ab27eaa7523b3c38281641770dc59ff1157d9cf4e1ac864ed027b6a3c5e2d6",
+      "bank": [
+        {
+          "figure_id": "grandpa",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "portrait",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "old-growler",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "fright",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "boy",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "shakespeare",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "wellington",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "relic-of-waterloo",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "mike",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "sage",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "mrs-gamp",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "historical-profile-bursill",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "mr-punch",
+          "version": "1.1.1"
+        }
+      ]
+    },
+    {
+      "kind": "catalog-module",
+      "id": "catalog-hilliar-personazhi",
+      "version": "1.2.3",
+      "source": "source-data/bundled/hands/lessons/catalog-hilliar-personazhi-1.2.3.teny-hands",
+      "install_path": "hands/lessons/catalog-hilliar-personazhi-1.2.3.teny-hands",
+      "size_bytes": 23205,
+      "sha256": "0a8d83a2b56b89bf0bc1baf825935c1aa31e95a4528cc2ae557392c27e862ab9",
+      "bank": [
+        {
+          "figure_id": "mckinley",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "gladstone",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "napoleon",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "woman-with-spoon",
+          "version": "1.2.3"
+        },
+        {
+          "figure_id": "man-with-pipe",
+          "version": "1.2.1"
+        },
+        {
+          "figure_id": "snuff-taker",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "dancer",
+          "version": "1.2.2"
+        },
+        {
+          "figure_id": "advocate",
+          "version": "1.1.1"
+        }
+      ]
+    },
+    {
+      "kind": "catalog-module",
+      "id": "catalog-kopitnye",
+      "version": "1.3.4",
+      "source": "source-data/bundled/hands/lessons/catalog-kopitnye-1.3.4.teny-hands",
+      "install_path": "hands/lessons/catalog-kopitnye-1.3.4.teny-hands",
+      "size_bytes": 31779,
+      "sha256": "afbb66a445d37918e14822dc870fd4d4407f22f746eac3cd65898e6cae593eff",
+      "bank": [
+        {
+          "figure_id": "deer",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "reindeer",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "moose",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "goat",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "chamois",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "sheep",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "cow",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "bull",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "ox",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "pig",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "donkey",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "horse",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "elephant",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "rhinoceros",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "camel",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "giraffe",
+          "version": "1.2.3"
+        }
+      ]
+    },
+    {
+      "kind": "catalog-module",
+      "id": "catalog-malye-figury",
+      "version": "1.3.3",
+      "source": "source-data/bundled/hands/lessons/catalog-malye-figury-1.3.3.teny-hands",
+      "install_path": "hands/lessons/catalog-malye-figury-1.3.3.teny-hands",
+      "size_bytes": 23503,
+      "sha256": "ca19030436a4a20865d25f29957eaeebdc80a239a803d341915bb9bb160cc72b",
+      "bank": [
+        {
+          "figure_id": "squirrel",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "monkey",
+          "version": "1.3.5"
+        },
+        {
+          "figure_id": "butterfly",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "spider",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "crab",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "tortoise",
+          "version": "1.1.5"
+        },
+        {
+          "figure_id": "snail",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "crocodile",
+          "version": "1.1.1"
+        }
+      ]
+    },
+    {
+      "kind": "catalog-module",
+      "id": "catalog-portrety-i-zdaniya",
+      "version": "1.2.3",
+      "source": "source-data/bundled/hands/lessons/catalog-portrety-i-zdaniya-1.2.3.teny-hands",
+      "install_path": "hands/lessons/catalog-portrety-i-zdaniya-1.2.3.teny-hands",
+      "size_bytes": 16582,
+      "sha256": "000a0f895feb46e405feb0ccd015c00f7a9aa479020d8eb88fae77182966f577",
+      "bank": [
+        {
+          "figure_id": "lincoln",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "church",
+          "version": "1.1.1"
+        }
+      ]
+    },
+    {
+      "kind": "catalog-module",
+      "id": "catalog-ptitsy",
+      "version": "1.3.3",
+      "source": "source-data/bundled/hands/lessons/catalog-ptitsy-1.3.3.teny-hands",
+      "install_path": "hands/lessons/catalog-ptitsy-1.3.3.teny-hands",
+      "size_bytes": 30952,
+      "sha256": "f9c1c7bb2474ad89d4da5fc33b779b0632a517ccd0682943b336bef3d3527628",
+      "bank": [
+        {
+          "figure_id": "bird",
+          "version": "1.2.2"
+        },
+        {
+          "figure_id": "goose",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "duck",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "swan",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "eagle",
+          "version": "1.2.2"
+        },
+        {
+          "figure_id": "cockatoo",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "chicken",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "swallow",
+          "version": "1.1.1"
+        }
+      ]
+    },
+    {
+      "kind": "catalog-module",
+      "id": "catalog-skazochnye-i-redkie",
+      "version": "1.2.3",
+      "source": "source-data/bundled/hands/lessons/catalog-skazochnye-i-redkie-1.2.3.teny-hands",
+      "install_path": "hands/lessons/catalog-skazochnye-i-redkie-1.2.3.teny-hands",
+      "size_bytes": 27988,
+      "sha256": "9e0f90ea3ba8370204b9d31e5e069e8f405eba99ebebf8cdabb24377b05560d0",
+      "bank": [
+        {
+          "figure_id": "dinosaur",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "unicorn",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "owl",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "peacock",
+          "version": "1.1.2"
+        }
+      ]
+    },
+    {
+      "kind": "catalog-module",
+      "id": "catalog-trewey-personazhi",
+      "version": "1.3.5",
+      "source": "source-data/bundled/hands/lessons/catalog-trewey-personazhi-1.3.5.teny-hands",
+      "install_path": "hands/lessons/catalog-trewey-personazhi-1.3.5.teny-hands",
+      "size_bytes": 32703,
+      "sha256": "f47b6e849f1034ed7ccbfc7646d34ce584e1299c411c0c5a01dda6f10344ad75",
+      "bank": [
+        {
+          "figure_id": "old-man",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "nose-profile",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "countryman",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "grimacer",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "volunteer",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "robinson-crusoe",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "jockey",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "rope-dancer",
+          "version": "1.1.3"
+        },
+        {
+          "figure_id": "boatman",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "fisherman",
+          "version": "1.2.5"
+        },
+        {
+          "figure_id": "preacher",
+          "version": "1.1.2"
+        }
+      ]
+    },
+    {
+      "kind": "catalog-module",
+      "id": "catalog-zveri",
+      "version": "1.4.4",
+      "source": "source-data/bundled/hands/lessons/catalog-zveri-1.4.4.teny-hands",
+      "install_path": "hands/lessons/catalog-zveri-1.4.4.teny-hands",
+      "size_bytes": 16865,
+      "sha256": "96c2e2a0ebaa348257b0dee46ff37d5496d8ac3062773ebd2880d8e86fcd0f01",
+      "bank": [
+        {
+          "figure_id": "rabbit",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "hare",
+          "version": "1.2.4"
+        },
+        {
+          "figure_id": "dog",
+          "version": "1.2.2"
+        },
+        {
+          "figure_id": "greyhound",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "hound",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "cat",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "wolf",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "fox",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "lion",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "tiger",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "panther",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "bear",
+          "version": "1.1.1"
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "id": "dve-obezyany-holden",
+      "version": "1.1.3",
+      "source": "source-data/bundled/hands/shows/dve-obezyany-holden-1.1.3.teny-hands",
+      "install_path": "hands/shows/dve-obezyany-holden-1.1.3.teny-hands",
+      "size_bytes": 44816,
+      "sha256": "78eb6eacef8b69bfba1e37b26a58904533c9add7f4e232c4729ab72f04a49b2e",
+      "bank": [
+        {
+          "figure_id": "monkey",
+          "version": "1.3.4"
+        }
+      ]
+    },
+    {
+      "kind": "course-part",
+      "id": "etyud-vdvoem-diez",
+      "version": "1.3.3",
+      "source": "source-data/bundled/hands/lessons/etyud-vdvoem-diez-1.3.3.teny-hands",
+      "install_path": "hands/lessons/etyud-vdvoem-diez-1.3.3.teny-hands",
+      "size_bytes": 166775,
+      "sha256": "bc7e826997ea188aaa51708903b8274679c6acda0d52cb2351c13fca5bfa5abb",
+      "bank": [
+        {
+          "figure_id": "dog",
+          "version": "1.2.2"
+        },
+        {
+          "figure_id": "hare",
+          "version": "1.2.4"
+        }
+      ]
+    },
+    {
+      "kind": "course-part",
+      "id": "svet-i-perehody-kolbi",
+      "version": "1.3.2",
+      "source": "source-data/bundled/hands/lessons/svet-i-perehody-kolbi-1.3.2.teny-hands",
+      "install_path": "hands/lessons/svet-i-perehody-kolbi-1.3.2.teny-hands",
+      "size_bytes": 165472,
+      "sha256": "54fbb18a8d2e1b2a2c0f8e87115424d156ab2631a8319252404d1ff863eaec59",
+      "bank": [
+        {
+          "figure_id": "bird",
+          "version": "1.2.2"
+        },
+        {
+          "figure_id": "crab",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "palm",
+          "version": "1.1.1"
+        },
+        {
+          "figure_id": "rabbit",
+          "version": "1.1.2"
+        },
+        {
+          "figure_id": "spider",
+          "version": "1.1.2"
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "id": "zayats-i-cherepaha-esop",
+      "version": "1.1.3",
+      "source": "source-data/bundled/hands/shows/zayats-i-cherepaha-esop-1.1.3.teny-hands",
+      "install_path": "hands/shows/zayats-i-cherepaha-esop-1.1.3.teny-hands",
+      "size_bytes": 42987,
+      "sha256": "54c038429da3b3de1f86d4dbf8f010d02a3c3838a24596830aa012ac83776d9c",
+      "bank": [
+        {
+          "figure_id": "hare",
+          "version": "1.2.3"
+        },
+        {
+          "figure_id": "tortoise",
+          "version": "1.1.4"
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "advocate",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/advocate-1.1.1.teny-figure",
+      "install_path": "hands/figures/advocate-1.1.1.teny-figure",
+      "size_bytes": 170008,
+      "sha256": "42da64e33b41f945e488dc950ed7f99aff400c9bf245d8f7c3312f511be1f7af",
+      "poses": [
+        "advocate-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "bear",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/bear-1.1.1.teny-figure",
+      "install_path": "hands/figures/bear-1.1.1.teny-figure",
+      "size_bytes": 154191,
+      "sha256": "c97cb07397150952eaa17a06b675a51dec597b0ef05674d79538f28a5bfca47c",
+      "poses": [
+        "bear-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "bird",
+      "version": "1.2.2",
+      "source": "source-data/bundled/hands/figures/bird-1.2.2.teny-figure",
+      "install_path": "hands/figures/bird-1.2.2.teny-figure",
+      "size_bytes": 3903065,
+      "sha256": "6f36cf6d9a96ac9d0f587f10e4c74f9b65f66177f6f9829056ff0cef88549425",
+      "poses": [
+        "bird-00",
+        "bird-01",
+        "bird-02",
+        "bird-03",
+        "bird-04",
+        "bird-05",
+        "bird-06",
+        "bird-07",
+        "bird-08",
+        "bird-09",
+        "bird-10",
+        "bird-11",
+        "bird-12",
+        "bird-13",
+        "bird-14",
+        "bird-15",
+        "bird-16",
+        "bird-00-kolbi",
+        "bird-01-kolbi",
+        "bird-02-kolbi",
+        "bird-03-kolbi",
+        "bird-04-kolbi",
+        "bird-05-kolbi",
+        "bird-06-kolbi",
+        "bird-07-kolbi",
+        "bird-08-kolbi",
+        "bird-09-kolbi"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "boatman",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/boatman-1.1.2.teny-figure",
+      "install_path": "hands/figures/boatman-1.1.2.teny-figure",
+      "size_bytes": 149039,
+      "sha256": "ead2f1b133648be19f35649c24e006779c7d66018d26c54663e3851e44463301",
+      "poses": [
+        "boatman-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "boy",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/boy-1.1.2.teny-figure",
+      "install_path": "hands/figures/boy-1.1.2.teny-figure",
+      "size_bytes": 158009,
+      "sha256": "5ca468eb956277a6ca184cf9476dff190009d80151bc90b481b260f608fd586d",
+      "poses": [
+        "boy-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "bull",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/bull-1.1.1.teny-figure",
+      "install_path": "hands/figures/bull-1.1.1.teny-figure",
+      "size_bytes": 162180,
+      "sha256": "5c77631b502da9fbf89a56627fbbc7120df6bccaf0fe7848505bad08035f99e6",
+      "poses": [
+        "bull-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "butterfly",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/butterfly-1.1.1.teny-figure",
+      "install_path": "hands/figures/butterfly-1.1.1.teny-figure",
+      "size_bytes": 168526,
+      "sha256": "7a686b4514acc0ae50f3dc5130f2d6d8d7a91db61bb809abd8ba80aadb5ca518",
+      "poses": [
+        "butterfly-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "camel",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/camel-1.1.1.teny-figure",
+      "install_path": "hands/figures/camel-1.1.1.teny-figure",
+      "size_bytes": 156936,
+      "sha256": "80e4cc42939f2d9835cf72848b827928447f5dc0228c91abd360e3220378baf4",
+      "poses": [
+        "camel-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "cat",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/cat-1.1.2.teny-figure",
+      "install_path": "hands/figures/cat-1.1.2.teny-figure",
+      "size_bytes": 147270,
+      "sha256": "4c08315ee6f508014e913c81438007bec63da483af1ac1abab1d85d5b7d22b67",
+      "poses": [
+        "cat-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "chamois",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/chamois-1.1.1.teny-figure",
+      "install_path": "hands/figures/chamois-1.1.1.teny-figure",
+      "size_bytes": 161203,
+      "sha256": "82e546a1fb91d45ce1b9483a0a95a604bb90603dab1afc02d85c389b33c2bdae",
+      "poses": [
+        "chamois-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "chicken",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/chicken-1.1.1.teny-figure",
+      "install_path": "hands/figures/chicken-1.1.1.teny-figure",
+      "size_bytes": 167821,
+      "sha256": "6285c24303f15a0006c2fddc5eb182c6621ed9abe0dafc7c718863e96f4d2dd0",
+      "poses": [
+        "chicken-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "church",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/church-1.1.1.teny-figure",
+      "install_path": "hands/figures/church-1.1.1.teny-figure",
+      "size_bytes": 156219,
+      "sha256": "dee31991c9af81c3b8865b5df7b908da159220d0ea6089c90fe23b8028d8dd6d",
+      "poses": [
+        "church-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "cockatoo",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/cockatoo-1.1.1.teny-figure",
+      "install_path": "hands/figures/cockatoo-1.1.1.teny-figure",
+      "size_bytes": 152277,
+      "sha256": "28f874bdd678bd14408a2c57d510c8991b8cd9a3502b2a6aecc0c15697e8dda6",
+      "poses": [
+        "cockatoo-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "countryman",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/countryman-1.1.1.teny-figure",
+      "install_path": "hands/figures/countryman-1.1.1.teny-figure",
+      "size_bytes": 168789,
+      "sha256": "fd354a92a9d68c8f6183792c47252a085ac58010019c7b98a5b1b053125eaad6",
+      "poses": [
+        "countryman-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "cow",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/cow-1.1.1.teny-figure",
+      "install_path": "hands/figures/cow-1.1.1.teny-figure",
+      "size_bytes": 151903,
+      "sha256": "3d552b4c91fba83dfe05e89687aab7e826d3e9bd79cda71e25594c8c443ce92d",
+      "poses": [
+        "cow-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "crab",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/crab-1.1.2.teny-figure",
+      "install_path": "hands/figures/crab-1.1.2.teny-figure",
+      "size_bytes": 786842,
+      "sha256": "7d38741bea55a8948a92abd593e39b2db6988c09cbb116413c780ec34a0cd9d3",
+      "poses": [
+        "crab-00",
+        "crab-01",
+        "crab-02",
+        "crab-03",
+        "crab-04",
+        "crab-05",
+        "crab-06",
+        "crab-07",
+        "crab-08"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "crocodile",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/crocodile-1.1.1.teny-figure",
+      "install_path": "hands/figures/crocodile-1.1.1.teny-figure",
+      "size_bytes": 167652,
+      "sha256": "63b544e4daf270934400bb9469343790b72a288147a488719275554d45322789",
+      "poses": [
+        "crocodile-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "dancer",
+      "version": "1.2.2",
+      "source": "source-data/bundled/hands/figures/dancer-1.2.2.teny-figure",
+      "install_path": "hands/figures/dancer-1.2.2.teny-figure",
+      "size_bytes": 153423,
+      "sha256": "7cd21a573e820a84ab5aab30ef2d73047690f9c7ca5bc852c4db350da8a9d5e6",
+      "poses": [
+        "dancer-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "deer",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/deer-1.1.1.teny-figure",
+      "install_path": "hands/figures/deer-1.1.1.teny-figure",
+      "size_bytes": 152682,
+      "sha256": "1b665a92e3f1532aab91db2b5f0a3462efd26e1006f5e61b7507677d1548e8e7",
+      "poses": [
+        "deer-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "dinosaur",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/dinosaur-1.1.2.teny-figure",
+      "install_path": "hands/figures/dinosaur-1.1.2.teny-figure",
+      "size_bytes": 157521,
+      "sha256": "5b947f89285df2a291b1bdac9eb24112b02c7e6b983a828de361d86ce6560ed9",
+      "poses": [
+        "dinosaur-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "dog",
+      "version": "1.2.2",
+      "source": "source-data/bundled/hands/figures/dog-1.2.2.teny-figure",
+      "install_path": "hands/figures/dog-1.2.2.teny-figure",
+      "size_bytes": 839486,
+      "sha256": "82dd17ccd30a8239959076f410a2032a68f179a0f5c665113b229a0e3f944089",
+      "poses": [
+        "dog-00",
+        "dog-01",
+        "dog-02",
+        "dog-03",
+        "dog-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "donkey",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/donkey-1.1.1.teny-figure",
+      "install_path": "hands/figures/donkey-1.1.1.teny-figure",
+      "size_bytes": 157711,
+      "sha256": "a37908d9eb64089913f06354f84c8005f0a7ac780c3212f1c340323dafa7bf71",
+      "poses": [
+        "donkey-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "duck",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/duck-1.1.1.teny-figure",
+      "install_path": "hands/figures/duck-1.1.1.teny-figure",
+      "size_bytes": 164069,
+      "sha256": "6e6764026ee160ebab3604972888178553e5e42650dca377b39cfe09c69acf37",
+      "poses": [
+        "duck-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "eagle",
+      "version": "1.2.2",
+      "source": "source-data/bundled/hands/figures/eagle-1.2.2.teny-figure",
+      "install_path": "hands/figures/eagle-1.2.2.teny-figure",
+      "size_bytes": 152783,
+      "sha256": "d6336f3009616c4135f7760da8fe6683bef43b5d4681556ed754e97762a18f9c",
+      "poses": [
+        "eagle-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "elephant",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/elephant-1.1.2.teny-figure",
+      "install_path": "hands/figures/elephant-1.1.2.teny-figure",
+      "size_bytes": 153589,
+      "sha256": "254c108878c115ad31f5c0430e1bad7c2ffa94f27410b0e1d764a454651e3639",
+      "poses": [
+        "elephant-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "fisherman",
+      "version": "1.2.5",
+      "source": "source-data/bundled/hands/figures/fisherman-1.2.5.teny-figure",
+      "install_path": "hands/figures/fisherman-1.2.5.teny-figure",
+      "size_bytes": 170147,
+      "sha256": "70974d2d6ebc48771e8db76c986726d31b8c4cf386e4b9213359dcf2ff69d345",
+      "poses": [
+        "fisherman-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "fox",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/fox-1.1.2.teny-figure",
+      "install_path": "hands/figures/fox-1.1.2.teny-figure",
+      "size_bytes": 156264,
+      "sha256": "467f6f4a65f12fe817c99c7dab672ed741ae9aca96c09bc3fe2049bb5184ca17",
+      "poses": [
+        "fox-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "fright",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/fright-1.1.2.teny-figure",
+      "install_path": "hands/figures/fright-1.1.2.teny-figure",
+      "size_bytes": 156264,
+      "sha256": "795153291ab6ac923b43500904ca2f432bd75b2c8d99382b3b15b06f4a162377",
+      "poses": [
+        "fright-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "giraffe",
+      "version": "1.2.3",
+      "source": "source-data/bundled/hands/figures/giraffe-1.2.3.teny-figure",
+      "install_path": "hands/figures/giraffe-1.2.3.teny-figure",
+      "size_bytes": 552624,
+      "sha256": "154730410d8b3626356a7a5e4ec229dba970bbf0c5259f58d85a9bf0f2f2aefe",
+      "poses": [
+        "giraffe-source",
+        "holden-27-ready",
+        "holden-27-peck",
+        "holden-27-turn",
+        "holden-27-bite",
+        "holden-27-opened"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "gladstone",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/gladstone-1.1.1.teny-figure",
+      "install_path": "hands/figures/gladstone-1.1.1.teny-figure",
+      "size_bytes": 150014,
+      "sha256": "5bd7a0ea9804fc95d523d7ff6c6333435cf8e1daa08c60946cc78449ca91ac26",
+      "poses": [
+        "gladstone-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "goat",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/goat-1.1.2.teny-figure",
+      "install_path": "hands/figures/goat-1.1.2.teny-figure",
+      "size_bytes": 166196,
+      "sha256": "6d0ea21ae8281300d5e009e5e6e1057706d42ad0580d593286dd262b6d7d65d0",
+      "poses": [
+        "goat-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "goose",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/goose-1.1.2.teny-figure",
+      "install_path": "hands/figures/goose-1.1.2.teny-figure",
+      "size_bytes": 155557,
+      "sha256": "a93144509083cf88f289acfd860c55397482bd8f32a9e7a553876f5def5eb7f3",
+      "poses": [
+        "goose-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "grandpa",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/grandpa-1.1.2.teny-figure",
+      "install_path": "hands/figures/grandpa-1.1.2.teny-figure",
+      "size_bytes": 157279,
+      "sha256": "a24b400ef129ad320aad2ba3866456c09c9efaaf65097c402b752e48bb6e4766",
+      "poses": [
+        "grandpa-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "greyhound",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/greyhound-1.1.2.teny-figure",
+      "install_path": "hands/figures/greyhound-1.1.2.teny-figure",
+      "size_bytes": 164175,
+      "sha256": "6eeb2ba25ff8b18698863b3182dde182f26a53198187d7e0cd59780f232fc6a2",
+      "poses": [
+        "greyhound-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "grimacer",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/grimacer-1.1.1.teny-figure",
+      "install_path": "hands/figures/grimacer-1.1.1.teny-figure",
+      "size_bytes": 171018,
+      "sha256": "75b35516dc678f246168d4301805a95d754f5f4310fe15855c825e8b9ba11e25",
+      "poses": [
+        "grimacer-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "hare",
+      "version": "1.2.3",
+      "source": "source-data/bundled/hands/figures/hare-1.2.3.teny-figure",
+      "install_path": "hands/figures/hare-1.2.3.teny-figure",
+      "size_bytes": 152232,
+      "sha256": "836c03b6f35b673e295b62fa5caf1e2989d5dc5cc104dbb10ccba61c5898a8c2",
+      "poses": [
+        "hare-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "hare",
+      "version": "1.2.4",
+      "source": "source-data/bundled/hands/figures/hare-1.2.4.teny-figure",
+      "install_path": "hands/figures/hare-1.2.4.teny-figure",
+      "size_bytes": 491991,
+      "sha256": "7a558e0d38fa4bd0ccdf7759daa9a9ff5d27bf28bfd5296b8097c806bbda6394",
+      "poses": [
+        "hare-source",
+        "hare-00",
+        "hare-01",
+        "hare-02"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "historical-profile-bursill",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/historical-profile-bursill-1.1.1.teny-figure",
+      "install_path": "hands/figures/historical-profile-bursill-1.1.1.teny-figure",
+      "size_bytes": 156483,
+      "sha256": "c504346ab30cb98ae4a93652986c7ef120764ced2da4f48ec7d1b730cc750194",
+      "poses": [
+        "historical-profile-bursill-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "horse",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/horse-1.1.2.teny-figure",
+      "install_path": "hands/figures/horse-1.1.2.teny-figure",
+      "size_bytes": 150271,
+      "sha256": "ac630b57e5f496fa7ad52d5d72b0ab975608bf02d0405ff23dc3e391344c8719",
+      "poses": [
+        "horse-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "hound",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/hound-1.1.1.teny-figure",
+      "install_path": "hands/figures/hound-1.1.1.teny-figure",
+      "size_bytes": 152942,
+      "sha256": "36af6ecd8d3d7461459068a8477b6056e40b05311992128d396083a4acf483d4",
+      "poses": [
+        "hound-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "jockey",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/jockey-1.1.2.teny-figure",
+      "install_path": "hands/figures/jockey-1.1.2.teny-figure",
+      "size_bytes": 163494,
+      "sha256": "d868c05c4200a1931470ede9ac9eb7a11a2f79ce8c200eacbcafbff2bdc87eb3",
+      "poses": [
+        "jockey-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "lincoln",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/lincoln-1.1.2.teny-figure",
+      "install_path": "hands/figures/lincoln-1.1.2.teny-figure",
+      "size_bytes": 149505,
+      "sha256": "d1f7c75d8481ac7d0fbceb0d760c118e66b24704004b72357f2fd9df9008bb58",
+      "poses": [
+        "lincoln-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "lion",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/lion-1.1.1.teny-figure",
+      "install_path": "hands/figures/lion-1.1.1.teny-figure",
+      "size_bytes": 168302,
+      "sha256": "0e3b0119623f49ecf3525553836a8cbf6c641b479cf3328c46e7f6ed72a19efd",
+      "poses": [
+        "lion-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "man-with-pipe",
+      "version": "1.2.1",
+      "source": "source-data/bundled/hands/figures/man-with-pipe-1.2.1.teny-figure",
+      "install_path": "hands/figures/man-with-pipe-1.2.1.teny-figure",
+      "size_bytes": 165477,
+      "sha256": "85af00acb053b153a8812055e952fd969e08d69346677739f428b5882fdd32ae",
+      "poses": [
+        "man-with-pipe-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "mckinley",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/mckinley-1.1.1.teny-figure",
+      "install_path": "hands/figures/mckinley-1.1.1.teny-figure",
+      "size_bytes": 154895,
+      "sha256": "66c5db033c7c707d56e404f559f713b3865dcce8eba28b9b58734c9fdde3ede8",
+      "poses": [
+        "mckinley-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "mike",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/mike-1.1.1.teny-figure",
+      "install_path": "hands/figures/mike-1.1.1.teny-figure",
+      "size_bytes": 167377,
+      "sha256": "a3430014924bda2e2587d2586ccd074633572b411ddec14c792dd703e78c2f5f",
+      "poses": [
+        "mike-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "monkey",
+      "version": "1.3.4",
+      "source": "source-data/bundled/hands/figures/monkey-1.3.4.teny-figure",
+      "install_path": "hands/figures/monkey-1.3.4.teny-figure",
+      "size_bytes": 913047,
+      "sha256": "b30522fdf3761a47e9e8b8dbfedc49faddb903d4d91450c1cb14426d8b092edc",
+      "poses": [
+        "monkey-source",
+        "holden-26-ready",
+        "holden-26-left",
+        "holden-26-right",
+        "holden-26-left-peck",
+        "holden-26-right-peck",
+        "holden-26-opened"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "monkey",
+      "version": "1.3.5",
+      "source": "source-data/bundled/hands/figures/monkey-1.3.5.teny-figure",
+      "install_path": "hands/figures/monkey-1.3.5.teny-figure",
+      "size_bytes": 150768,
+      "sha256": "5ddf853d113e7a9fd526612743043563c258a887c5b381769c8ff484c0586883",
+      "poses": [
+        "monkey-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "moose",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/moose-1.1.1.teny-figure",
+      "install_path": "hands/figures/moose-1.1.1.teny-figure",
+      "size_bytes": 157891,
+      "sha256": "c0c98338ef6375db011fb38fd4d14adeb281e403b809cfe270a5efae77137859",
+      "poses": [
+        "moose-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "mr-punch",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/mr-punch-1.1.1.teny-figure",
+      "install_path": "hands/figures/mr-punch-1.1.1.teny-figure",
+      "size_bytes": 164996,
+      "sha256": "4e31194384799c30b67b43e2c81c8c39dc84bc3170d948180980ff63043d63d0",
+      "poses": [
+        "mr-punch-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "mrs-gamp",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/mrs-gamp-1.1.2.teny-figure",
+      "install_path": "hands/figures/mrs-gamp-1.1.2.teny-figure",
+      "size_bytes": 161940,
+      "sha256": "e83aa3b2a7b486dd32ec6ec274c6448ffe3f24d34c68e615ed2651dbda72d764",
+      "poses": [
+        "mrs-gamp-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "napoleon",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/napoleon-1.1.1.teny-figure",
+      "install_path": "hands/figures/napoleon-1.1.1.teny-figure",
+      "size_bytes": 156440,
+      "sha256": "e1e0b2abb49ddb2113e8eb9182c044a0029560f88cba7271aee9da4cfa82868a",
+      "poses": [
+        "napoleon-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "nose-profile",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/nose-profile-1.1.1.teny-figure",
+      "install_path": "hands/figures/nose-profile-1.1.1.teny-figure",
+      "size_bytes": 159430,
+      "sha256": "bd8ff2082798527f9454102c788ca5b17de90bbef75dd1c8dedb064159a0b7c8",
+      "poses": [
+        "nose-profile-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "old-growler",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/old-growler-1.1.2.teny-figure",
+      "install_path": "hands/figures/old-growler-1.1.2.teny-figure",
+      "size_bytes": 168147,
+      "sha256": "80a45ca2d8998d5c0cdffa9fbff259e00ce562a69464f6b088bf3776c945078b",
+      "poses": [
+        "old-growler-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "old-man",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/old-man-1.1.1.teny-figure",
+      "install_path": "hands/figures/old-man-1.1.1.teny-figure",
+      "size_bytes": 175329,
+      "sha256": "711dca1239ee108a6a4447c607357fcef11d6b1605f0b28b0eb37c64797b43f3",
+      "poses": [
+        "old-man-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "owl",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/owl-1.1.2.teny-figure",
+      "install_path": "hands/figures/owl-1.1.2.teny-figure",
+      "size_bytes": 158027,
+      "sha256": "0838fd8dd39098877f6ac9ec71ae9aae2ee7825b8a00b629be9789283b716854",
+      "poses": [
+        "owl-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "ox",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/ox-1.1.1.teny-figure",
+      "install_path": "hands/figures/ox-1.1.1.teny-figure",
+      "size_bytes": 162919,
+      "sha256": "916bd36dae63c3e867cb2aff64e7e040236c3e59206382e53272d78213142b60",
+      "poses": [
+        "ox-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "palm",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/palm-1.1.1.teny-figure",
+      "install_path": "hands/figures/palm-1.1.1.teny-figure",
+      "size_bytes": 196448,
+      "sha256": "395919925df758769a413e979957b96fe2e7ee31c5a465f5e385d78a06d67227",
+      "poses": [
+        "palm-00"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "panther",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/panther-1.1.1.teny-figure",
+      "install_path": "hands/figures/panther-1.1.1.teny-figure",
+      "size_bytes": 160944,
+      "sha256": "9dbf6d8c3a7e985aa54c1af06104f92a8e82de849ce5004ab426edb433c29934",
+      "poses": [
+        "panther-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "peacock",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/peacock-1.1.2.teny-figure",
+      "install_path": "hands/figures/peacock-1.1.2.teny-figure",
+      "size_bytes": 152421,
+      "sha256": "27ce7485fc43aece556a127243994591214b2fcdc3ceb1f8f2d4484834df3b12",
+      "poses": [
+        "peacock-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "pig",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/pig-1.1.1.teny-figure",
+      "install_path": "hands/figures/pig-1.1.1.teny-figure",
+      "size_bytes": 156406,
+      "sha256": "6e8c83d1ae107cc8b6340d63fef0e288ab7944b0adda677915923078a1b2e971",
+      "poses": [
+        "pig-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "portrait",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/portrait-1.1.1.teny-figure",
+      "install_path": "hands/figures/portrait-1.1.1.teny-figure",
+      "size_bytes": 162091,
+      "sha256": "19e65bc032148a3164bfb3f532586750c85863c74f21e3f2a0b1f341939660ba",
+      "poses": [
+        "portrait-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "preacher",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/preacher-1.1.2.teny-figure",
+      "install_path": "hands/figures/preacher-1.1.2.teny-figure",
+      "size_bytes": 163557,
+      "sha256": "e8480abec8a5f4374503064298778ed5ef69a8751dfcd6487a2039a0ec39de37",
+      "poses": [
+        "preacher-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "rabbit",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/rabbit-1.1.2.teny-figure",
+      "install_path": "hands/figures/rabbit-1.1.2.teny-figure",
+      "size_bytes": 316491,
+      "sha256": "1f6a7f7ab74956b954d14ffa89f7eb7b66651f4d01d238f549376795c40bb7e1",
+      "poses": [
+        "rabbit-00",
+        "rabbit-01"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "reindeer",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/reindeer-1.1.1.teny-figure",
+      "install_path": "hands/figures/reindeer-1.1.1.teny-figure",
+      "size_bytes": 154808,
+      "sha256": "ae5b1916659b15a03433e78c6d812b7e0d75556cdabd98f7c8090365a1db5f92",
+      "poses": [
+        "reindeer-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "relic-of-waterloo",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/relic-of-waterloo-1.1.2.teny-figure",
+      "install_path": "hands/figures/relic-of-waterloo-1.1.2.teny-figure",
+      "size_bytes": 173095,
+      "sha256": "14814621dac374f64318e558a195939ed989a20b8341266c211240aa8e785669",
+      "poses": [
+        "relic-of-waterloo-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "rhinoceros",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/rhinoceros-1.1.2.teny-figure",
+      "install_path": "hands/figures/rhinoceros-1.1.2.teny-figure",
+      "size_bytes": 158719,
+      "sha256": "56372e2a46ad00c7f4f664a8f3db446926594328aebf939f8252af8a286bfdaf",
+      "poses": [
+        "rhinoceros-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "robinson-crusoe",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/robinson-crusoe-1.1.1.teny-figure",
+      "install_path": "hands/figures/robinson-crusoe-1.1.1.teny-figure",
+      "size_bytes": 157089,
+      "sha256": "9e50c5dea1cdf4ed669a95199b2a9480b6dba322942c96e6d70bb90d7b6f6815",
+      "poses": [
+        "robinson-crusoe-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "rope-dancer",
+      "version": "1.1.3",
+      "source": "source-data/bundled/hands/figures/rope-dancer-1.1.3.teny-figure",
+      "install_path": "hands/figures/rope-dancer-1.1.3.teny-figure",
+      "size_bytes": 160976,
+      "sha256": "984ded665662fb181c0b7cedf8ee5ffc7e34866667b0d781a1a865a0eef2b18e",
+      "poses": [
+        "rope-dancer-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "sage",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/sage-1.1.2.teny-figure",
+      "install_path": "hands/figures/sage-1.1.2.teny-figure",
+      "size_bytes": 158596,
+      "sha256": "9458452d014398ceca40a604d939687833bf0d19e83af0be5cc8fe79bad45d5e",
+      "poses": [
+        "sage-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "shakespeare",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/shakespeare-1.1.2.teny-figure",
+      "install_path": "hands/figures/shakespeare-1.1.2.teny-figure",
+      "size_bytes": 166623,
+      "sha256": "cc99e0335a89b08f57db53896986040b596a9f94fb7f42ee0e4487dfe4b42678",
+      "poses": [
+        "shakespeare-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "sheep",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/sheep-1.1.2.teny-figure",
+      "install_path": "hands/figures/sheep-1.1.2.teny-figure",
+      "size_bytes": 160978,
+      "sha256": "fe2f79cd9aa2e8d35ecc78305c980206f7bcb2e9e0958fd475c2d418920e9151",
+      "poses": [
+        "sheep-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "snail",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/snail-1.1.1.teny-figure",
+      "install_path": "hands/figures/snail-1.1.1.teny-figure",
+      "size_bytes": 157349,
+      "sha256": "3e0cc306a339cfcc2917cba29492fa863176cbe7ec4153165731a503e7d7e0b5",
+      "poses": [
+        "snail-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "snuff-taker",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/snuff-taker-1.1.1.teny-figure",
+      "install_path": "hands/figures/snuff-taker-1.1.1.teny-figure",
+      "size_bytes": 167169,
+      "sha256": "8987f3f148727e4ec080730f9d59db971420c0712477210e6a585a5292b290ef",
+      "poses": [
+        "snuff-taker-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "spider",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/spider-1.1.2.teny-figure",
+      "install_path": "hands/figures/spider-1.1.2.teny-figure",
+      "size_bytes": 558875,
+      "sha256": "7825fa0bbeb9158e45ac7b31ce3058aef273dcf4fe935cb7a459192a8b39dd57",
+      "poses": [
+        "spider-00",
+        "spider-01",
+        "spider-02",
+        "spider-03",
+        "spider-04",
+        "spider-05"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "squirrel",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/squirrel-1.1.2.teny-figure",
+      "install_path": "hands/figures/squirrel-1.1.2.teny-figure",
+      "size_bytes": 149828,
+      "sha256": "c9d7287046fcdd3865470c276c96d364cc880a6900f80b41f1651b22d50d29bb",
+      "poses": [
+        "squirrel-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "swallow",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/swallow-1.1.1.teny-figure",
+      "install_path": "hands/figures/swallow-1.1.1.teny-figure",
+      "size_bytes": 153667,
+      "sha256": "dab533a465a3cfc668b8ed1c8696a3c64ecfbb0a8c232a1bde20f7c4d2673092",
+      "poses": [
+        "swallow-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "swan",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/swan-1.1.1.teny-figure",
+      "install_path": "hands/figures/swan-1.1.1.teny-figure",
+      "size_bytes": 162217,
+      "sha256": "46bdce48fefdcc8f5c9e1247029d9ec70cb9c8450d0978d7b3bb198f045f591a",
+      "poses": [
+        "swan-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "tiger",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/tiger-1.1.2.teny-figure",
+      "install_path": "hands/figures/tiger-1.1.2.teny-figure",
+      "size_bytes": 161185,
+      "sha256": "869f4ba56cfb19b4e818e215d5753815acbe583acc922acf396920437946dc29",
+      "poses": [
+        "tiger-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "tortoise",
+      "version": "1.1.4",
+      "source": "source-data/bundled/hands/figures/tortoise-1.1.4.teny-figure",
+      "install_path": "hands/figures/tortoise-1.1.4.teny-figure",
+      "size_bytes": 160960,
+      "sha256": "5432c435d0b54da1c6c6df8d1738999164aba1b6bd7723770def768831d47d6f",
+      "poses": [
+        "tortoise-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "tortoise",
+      "version": "1.1.5",
+      "source": "source-data/bundled/hands/figures/tortoise-1.1.5.teny-figure",
+      "install_path": "hands/figures/tortoise-1.1.5.teny-figure",
+      "size_bytes": 155243,
+      "sha256": "a913d2097749b7e6fbade98eb97cb1e017684a66f0e12843945abf065e0d2324",
+      "poses": [
+        "tortoise-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "unicorn",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/unicorn-1.1.2.teny-figure",
+      "install_path": "hands/figures/unicorn-1.1.2.teny-figure",
+      "size_bytes": 154206,
+      "sha256": "dc2ada078d038cba3280f978a56ed3cba557b125ce9461a3098c193b74e76707",
+      "poses": [
+        "unicorn-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "volunteer",
+      "version": "1.1.1",
+      "source": "source-data/bundled/hands/figures/volunteer-1.1.1.teny-figure",
+      "install_path": "hands/figures/volunteer-1.1.1.teny-figure",
+      "size_bytes": 161965,
+      "sha256": "63c7a803aad7cb977a6a6c70d411c0cc687737c102b88fdb6bfab01ba081b282",
+      "poses": [
+        "volunteer-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "wellington",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/wellington-1.1.2.teny-figure",
+      "install_path": "hands/figures/wellington-1.1.2.teny-figure",
+      "size_bytes": 159066,
+      "sha256": "6303e6c4a12840101349baceed03c86b0f7779ad633b5d4b23530d0e34543e82",
+      "poses": [
+        "wellington-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "wolf",
+      "version": "1.1.2",
+      "source": "source-data/bundled/hands/figures/wolf-1.1.2.teny-figure",
+      "install_path": "hands/figures/wolf-1.1.2.teny-figure",
+      "size_bytes": 159596,
+      "sha256": "6febca9fad176e401bd1eb86c4f0870dd25c1191a3d6b53c7059ec07a9f2a3c7",
+      "poses": [
+        "wolf-source"
+      ]
+    },
+    {
+      "kind": "figure",
+      "id": "woman-with-spoon",
+      "version": "1.2.3",
+      "source": "source-data/bundled/hands/figures/woman-with-spoon-1.2.3.teny-figure",
+      "install_path": "hands/figures/woman-with-spoon-1.2.3.teny-figure",
+      "size_bytes": 153898,
+      "sha256": "04977d5eaafb05041bd6dd31ab189d588dc4ca6dcdf506d916b30045b91273e7",
+      "poses": [
+        "woman-with-spoon-source"
+      ]
+    },
+    {
+      "kind": "theatre",
+      "id": "repka",
+      "source": "source-data/bundled/theatre/repka.teny",
+      "install_path": "theatre/repka.teny",
+      "size_bytes": 17482778,
+      "sha256": "bc2e6aea562e2e281659c50ab8be50cee7d3d1b1a2a98da70e9078f3562105f9",
+      "selection": "Exact built-in Android TV asset at freeze time"
+    }
+  ]
+}

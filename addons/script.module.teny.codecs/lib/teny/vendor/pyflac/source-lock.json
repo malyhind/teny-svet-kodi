@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "source-FLAC-feasibility-provenance",
+  "status": "Adopted integer core with cooperative cancellation and bounded diagnostic counters; adapter acceptance in progress",
+  "reference": "tools/vendor/flac-reference/simple-decode-flac-to-wav.py",
+  "url": "https://github.com/nayuki/Nayuki-web-published-code/blob/master/simple-flac-implementation/simple-decode-flac-to-wav.py",
+  "upstream_git_blob_sha1": "0ffa84bd1fc2408baf768effca6f003796c442b8",
+  "sha256": "5ede995f9977df4c22d040aa7b76a65355f44fe1dd9ecdce2f62c1f7fabb643a",
+  "license": "MIT",
+  "normative_format": "https://www.rfc-editor.org/rfc/rfc9639.html",
+  "planned_changes": [
+    "Python2.7-compatible byte reader",
+    "bounded streaming metadata and native integer frames",
+    "CRC8 header and CRC16 frame integrity",
+    "intrinsic PCM MD5 and sample count",
+    "properties/cancellation/host adapter without external URL reader"
+  ],
+  "runtime_adopted": true,
+  "scope_evidence": "reports/audio-format-scope-clarification.json",
+  "ported_files": {
+    "decoder.py": "aa987d94827c4c48f7d36b0ec779dd3dde861364884571ec65d210aa6f1e88fa",
+    "__init__.py": "9a98db92ecdf58770ed4dbbafef9735dface51f1c9f04b579b61895feae580c1",
+    "LICENSE.txt": "c743e7bbb75e626ca32b41c1cab0929c75b0c347c1bc67b38e4beae1d6c29a82"
+  },
+  "profile_evidence": "reports/source-flac-profile-initial.json"
+}

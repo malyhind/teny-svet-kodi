@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Детское радио",
+    "url": "https://hls-01-gpm.hostingradio.ru/detifm7/playlist.m3u8"
+  },
+  {
+    "title": "Орфей",
+    "url": "https://orfeyfm.hostingradio.ru:8034/orfeyfm128.mp3"
+  },
+  {
+    "title": "Популярная классика",
+    "url": "https://radio.orpheus.ru:8000/Chan_72_128.mp3"
+  },
+  {
+    "title": "Клавир",
+    "url": "https://radio.orpheus.ru:8000/Chan_77_128.mp3"
+  },
+  {
+    "title": "Камерата",
+    "url": "https://radio.orpheus.ru:8000/Chan_76_128.mp3"
+  },
+  {
+    "title": "Симфоническая музыка",
+    "url": "https://radio.orpheus.ru:8000/Chan_74_128.mp3"
+  },
+  {
+    "title": "Классика киномузыки",
+    "url": "https://radio.orpheus.ru:8000/Chan_9_192.mp3"
+  },
+  {
+    "title": "Классика джаза",
+    "url": "https://radio.orpheus.ru:8000/Chan_12_192.mp3"
+  }
+]

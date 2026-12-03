@@ -1,0 +1,43 @@
+@name libxmp-4.7.4_0
+@portname libxmp
+@portepoch 0
+@portversion 4.7.4
+@portrevision 0
+@archs x86_64
+@macports_version 2.12.7
+@os.subplatform macosx
+@os.version 12.6.0
+@macos_version 10.8.5
+@xcodeversion 5.1.1
+@ports_commit 2f5f9b688588a29f359bfaecb06fd909eabe115e
+@source_date_epoch 1793366011
+opt/local/include/xmp.h
+@comment MD5:54a2f713a54ee990586cd7972dd09bef
+@comment binary:0
+opt/local/lib/cmake/libxmp/libxmp-config-version.cmake
+@comment MD5:a1547c1c12c0486cc44e231740ae1556
+@comment binary:0
+opt/local/lib/cmake/libxmp/libxmp-config.cmake
+@comment MD5:9f4568e2fefbdc3d8c5e32cdd0ea3553
+@comment binary:0
+opt/local/lib/libxmp.4.dylib
+@comment MD5:f8d367d6cf8fe3124a5c8a8a7b57bd24
+@comment binary:1
+opt/local/lib/libxmp.dylib
+@comment MD5:f8d367d6cf8fe3124a5c8a8a7b57bd24
+@comment binary:0
+opt/local/lib/pkgconfig/libxmp.pc
+@comment MD5:19a5d13ef74f61d39249f7bc1a47b16f
+@comment binary:0
+@ignore
++COMMENT
+@ignore
++CONTENTS
+@ignore
++DESC
+@ignore
++PORTFILE
+@ignore
++STATE
+@cxx_stdlib none
+@cxx_stdlib_overridden 0

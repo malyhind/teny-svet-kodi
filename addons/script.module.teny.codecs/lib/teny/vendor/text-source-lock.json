@@ -1,0 +1,1430 @@
+{
+  "schema": 1,
+  "kind": "source-only-text-dependency-port",
+  "input_sha256": {
+    "fonttools-3.44.0.zip": "86d1b22c9108afa1e740f856d0b5793e4ddd1a97a5c4cf314d0ac00158e7819b",
+    "fontfeatures-v1.9.0.zip": "b468659a6261134b31cfc3fc04345a5fe26b8478ccdd8bb4a62130e2a4866ac9",
+    "uniseg-0.10.1.tar.gz": "5224267916fc01132cb2f7bf60882402dde72ab52c6977184827e4d9d6676de6"
+  },
+  "files": [
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttx.py",
+      "upstream_sha256": "35dc4edd6254a56eb4136835aac268acc739cf0b77155f926a90b1ee831ffd06",
+      "ported_sha256": "3d5f5b22dac83c7e1d55c5e08a9c91d436ca116b99ff939c472d2fcc6b1c973e"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/fontBuilder.py",
+      "upstream_sha256": "9df71ae3fabd96b6c982b1ad4065af6c9a9c9e48e6877b0406ceb4dba80eb3ba",
+      "ported_sha256": "a4c07d6ac4018f552985dcec3a2efb93f70328b1a6f8ce8d09f4bbf63200f0d5"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/merge.py",
+      "upstream_sha256": "c0c1d4acfae9e569a0fea8ca3433c614b63bf475af19fb830d5789c257ad3006",
+      "ported_sha256": "5b84e1301dd843c1f9c506ecaca03aba7b3338515814cb59bc05905d8b8faf80"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/unicode.py",
+      "upstream_sha256": "6251508ff7ad7db501a0942c0d7ea8d05948efb90059953cc1515521f1b93bfb",
+      "ported_sha256": "4a83addc74d22f78e5aefee888f8cb97bfc18f7731f25b1ab61ab263e84ef3b9"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/__init__.py",
+      "upstream_sha256": "9523e7333670e9286bdcbae268c247c3262178f61798c9ae77c5f16a4621d585",
+      "ported_sha256": "52ba57b2c8ebd00cedb640f27cf0e1fc5c29238b4a796ef107570c05bcd1ad19"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/afmLib.py",
+      "upstream_sha256": "08b34cd2f49dd8277e6523d746c0ce09af61bbf6a00cb381fec09220eea017df",
+      "ported_sha256": "6458847a1c03e1ccb9108595121e5a86e947c61afcb621ba8253474023dfed9b"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/agl.py",
+      "upstream_sha256": "51c92f3b4acc0d578840c8fb0613bb4b495d423b893faff8f556aca61899161a",
+      "ported_sha256": "dfd32d7a710f8f189164704501cdada04db872a3daba3fe761d820df52c318bf"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/__main__.py",
+      "upstream_sha256": "fa49b5ae63c41f333e7a97f812c1fd9caae7cecd655a9a202a6047676f1c7ca2",
+      "ported_sha256": "af092e74ecb8c1c480930344534d157f3c29d8b7630456b04860314d3287eb42"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/encodings/codecs.py",
+      "upstream_sha256": "f1884601e6ab462e557cae6902b85de104584c995dbb1cbd25b577156a9f6e7d",
+      "ported_sha256": "816b176ccbadac641abcc0e149fd782c586f05fe7709f00f93cc73ed57dd32f2"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/encodings/__init__.py",
+      "upstream_sha256": "74fce7d8ddb0b314f91a5ae4e7e00e7c705d97ed7f6aa5b00941b603ca14864f",
+      "ported_sha256": "3391a6bffe0493d7d429d76cab28c03d80c569f6592b6fdc4ca837ef058230ca"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/encodings/MacRoman.py",
+      "upstream_sha256": "3968e6b5b096a48a2023aeb8b05ac20bf9ee77eef689186937d0b0424f037e58",
+      "ported_sha256": "cdf15206a50a6cb416be984e5d6a70f35e4884fc077c966530b3803fd667f943"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/encodings/StandardEncoding.py",
+      "upstream_sha256": "fc8a2474953ccd187a360725c91a2f01ef28c093fe5b5260328db7397868e385",
+      "ported_sha256": "6c0dd3bb3a6b14901952433cde45d5d501dc5a3b27f886a5da00c37b72e9ec1a"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/arrayTools.py",
+      "upstream_sha256": "16fbcb1c88160f3bcad2a27810a8629b8954ce980690a2f8116192b52c86e2ef",
+      "ported_sha256": "8f4b5d5146de591c27f95c3cc2504c468a2aa81e566756f99cdcaaaec09dbe81"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/cliTools.py",
+      "upstream_sha256": "0fec02e1f2f3e0ae943a37ca14a794e776cfacaeb275868cead1d2dd53638273",
+      "ported_sha256": "cce86e3e1a2d4b0554e5c76803c226a432defb92a8d18df67cb58cc02e2eed8e"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/psLib.py",
+      "upstream_sha256": "5dab6d91fc0d9968f716fd242e56f01068115c220a0ce4d54ae1206438091f21",
+      "ported_sha256": "be998e3e23908f318ecaa4e506be6fce641f9ec34010ea54ca104af715a5ffa3"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/timeTools.py",
+      "upstream_sha256": "7df0f336eeed928a5fa9a91765007cd4f9bf527c4178ead47137fbb2bc2139f2",
+      "ported_sha256": "8fc4c0fa2297976cdec733912552c637cca01c11b73a3fc7775126751a2352e5"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/sstruct.py",
+      "upstream_sha256": "41f823cd2248ec16e4062320c6fd2adeae7b531b184a5f90d8e2459aa867d350",
+      "ported_sha256": "e903f1b9232615cc80ef42ceeb93ed24d80741ec84246702145f19df74a0edf6"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/classifyTools.py",
+      "upstream_sha256": "732fbacdbca7c25ae759a6793aa77ddabfdbdaef57f11daae0b29234ecaccbcc",
+      "ported_sha256": "699163b3ef6b503b6b35863961fe776d506d76fd3a2697308c17d50782e5b65d"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/symfont.py",
+      "upstream_sha256": "5d29ed1df546ed139e7e1dff9cdcad9e6ea68fab98847b050e851fa346b5e4ed",
+      "ported_sha256": "3b65a5a26a13ff5a516da7da17e0afaad182c54515d8caf164833771c67bea8b"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/fixedTools.py",
+      "upstream_sha256": "f04ea430c4b90dc48223ab2d75b0eb43e808327333b070c1595cee3a820281d9",
+      "ported_sha256": "9d69769536b4599e1a9d33adfd37a8836a31bd3e4ddb10c5e3a60c9d18cea998"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/filenames.py",
+      "upstream_sha256": "c050b1163edef34736e504410820614602ddafc9c2db2b864a7be91feb415f2b",
+      "ported_sha256": "987ce350577458673e8da67bc521fd42fa3218316b45854ce49c683270adaccb"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/psOperators.py",
+      "upstream_sha256": "0d397875ac6eef0adee6f2c22ce57ba415cbd559160a84a5d676d344f46d306f",
+      "ported_sha256": "b99d0c02670044b2b443f764488c94858ba84e57d7de7a61159e52f3899a5168"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/py23.py",
+      "upstream_sha256": "c377355fb3627c4a2f2b636bb2594a2007e38336b34e0303df9aae90b010a5bc",
+      "ported_sha256": "c0570667985df3722b73d6a60f273b9c0ec9310474b5540ca578ad9ebd33e3d5"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/__init__.py",
+      "upstream_sha256": "74fce7d8ddb0b314f91a5ae4e7e00e7c705d97ed7f6aa5b00941b603ca14864f",
+      "ported_sha256": "3391a6bffe0493d7d429d76cab28c03d80c569f6592b6fdc4ca837ef058230ca"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/macRes.py",
+      "upstream_sha256": "ea02c056d27ac6cb722f4eb7fca287e613382ccd1b9d90184b6ec2b634f8888f",
+      "ported_sha256": "b4a108070a6bae25a201b00819671a04836f8567eddd1ebe01a1a603f2842123"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/encodingTools.py",
+      "upstream_sha256": "24654fece6dbaac019d6a3467bdf5fe2b13604be6097fa96a5668d2d6d423498",
+      "ported_sha256": "f5941ee51c0ab64bdbcf9b5e99608ea3ce296f80d4259e3b37c28c51666e21ad"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/testTools.py",
+      "upstream_sha256": "383e8922ce8147e3e4ee01f8df7814e1abc9af1f8132e60d02e7f23c1188e1bc",
+      "ported_sha256": "8b95444457dda13487ab648f66ed6ff6ff07726816128ebcb32ce185105a555d"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/loggingTools.py",
+      "upstream_sha256": "0a4d09a7d326c3ecf7c3cddae283c50669b961c2186757b42a3c1c3c6359a7f6",
+      "ported_sha256": "cd01102b1571b773cf8fbfabb159d1e8b752137960a8a4e16dbf2e467220d7d9"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/plistlib.py",
+      "upstream_sha256": "c936111d0f9790ed3ba84445eb795b352180f1d11c1c1b36dbf3b93a7264747b",
+      "ported_sha256": "7c423be38e2eb065497d12cd7c5ef011cdf1ffd603538e001121bfd8036507ec"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/textTools.py",
+      "upstream_sha256": "81056ba411f2a0ca2b14f5502a312e0f9dd4c6334d48f7bd91afef3f42897b4f",
+      "ported_sha256": "e40ddbfb0a6bd8e7d2dfb6d68c71f88cef9c0abf5597ee4395982fe74006f688"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/macCreatorType.py",
+      "upstream_sha256": "04d429de17cd6fa1cbeebfca6e4eec381427cc53029c9b6e6f71d68140ab8145",
+      "ported_sha256": "94ee6c99d9d04b1bfce22bea925ddf7110e683c1480c33f959dd6abbb683bdfe"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/psCharStrings.py",
+      "upstream_sha256": "120db800639f8ad24266514f9d29b39c070308b91dee870c85aa4c6d1161c0e4",
+      "ported_sha256": "fa6fd94edad7621962ff00539365e2f211d92c3f040020184c85566d31235edd"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/transform.py",
+      "upstream_sha256": "a851f97a6020381edb9dc90395a0bbcd020bc00d67c849bd619cce1333708527",
+      "ported_sha256": "71a6fcdddebdb3a1f23ad4cdd3fcb8c7accdbab0ac9e8852b65cec33d258a2e6"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/etree.py",
+      "upstream_sha256": "c8b187cfec3e545281e478a496b7d9828fa86ed1ae669e269d439b70d1ffc99f",
+      "ported_sha256": "b3c67ace8dfab027ac9707ceda98000a6e4f09cc69319f251ac6deb396be5474"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/xmlReader.py",
+      "upstream_sha256": "9a9f0b4e17994d9511b9ab5b31ba5801016c5a9dea2af575560db466ecaf3f2d",
+      "ported_sha256": "abc2de46d5afdefb5bcfb9dbd627f83aa3443d750826602f1f1bef31f9d80f85"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/dictTools.py",
+      "upstream_sha256": "c8d290e255ec11ae57c055dd603115c26045faa599562678f1304f34a6b91ede",
+      "ported_sha256": "dc6116da8364396b75dcf0255c3a606cb958fdd254cc90f1e84bb315697f0add"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/bezierTools.py",
+      "upstream_sha256": "bf3580d085bac89f781abf33cbb9a85aeb8bef593f30d8390a3a347afa8754be",
+      "ported_sha256": "497b28049944e544097e4dec80e6f14a7e6eb4e1d2130e01ef6e8e28bf7e7c30"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/eexec.py",
+      "upstream_sha256": "aaee85efdf2602e356454d8eda374bb717849bad6f6884a10a3a3f00f8402818",
+      "ported_sha256": "0e743e05aea4ac8d17641d8455836213c215759db3a8c7723b227e40f1a652e9"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/xmlWriter.py",
+      "upstream_sha256": "871daed99c8778b0f49f8e5125f0ab578eb2dd436b03ce36e2d423cf0ff8fd78",
+      "ported_sha256": "9fb21f3ed4e62cb59d3fde3fe7a81e6a133b9c3baa2e3104178771ad98c86724"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/misc/intTools.py",
+      "upstream_sha256": "506cf032126dc34b68cb4bfc13a99e0963b09f049cc092f5336e9bc2f6d54458",
+      "ported_sha256": "32f64219d9012349fd7d350d58d2ee27789010d64bb8b450efc6460a91f665eb"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/iup.py",
+      "upstream_sha256": "652f0a5f3ace2c4996ffa285c58a1e28bad32281ba532881b4ea5be53d2cbc33",
+      "ported_sha256": "7042790b8be499bad46ca5eca18a673080246a6a75a5b54558e05efca8bed4ae"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/plot.py",
+      "upstream_sha256": "78986613ecb2502e2bc49969210bb35f12eb606ed595d90ce736d6df5a0467a8",
+      "ported_sha256": "22f42195f617460b1f589da783bfdd2b2deab4976866514f6592abafb1cb8f17"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/cff.py",
+      "upstream_sha256": "1439cf5c6e415c1154218edbe14bf5299884366145e604f6892f9e3d8363c5c0",
+      "ported_sha256": "6f8c3d4511f3e98a0c06d6491556c50f7249d550794869fb421751908a6d890a"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/models.py",
+      "upstream_sha256": "b4a2f1441a41b5478a0f3a0e9fedcc15427e8535af2bb06cfcbb6d341bf684b3",
+      "ported_sha256": "b561c7f1d84f9471e26327f9fa8e2985691f7dd9bcf32e50faf605bfb6895400"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/__init__.py",
+      "upstream_sha256": "228279a685a37f72ec3a59a3b79ba032d18eb3a1205f292a7bfc453822486f8b",
+      "ported_sha256": "e8d50d9fd4c9fe82ec580852f9a6514e1044d728ab8de5c5c2cc6356a6dcafa0"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/mutator.py",
+      "upstream_sha256": "0f7e10c9335f861eaa3f89888a05e4a5053fd42038848c2339d98107b78e2f8c",
+      "ported_sha256": "f9d4d416a2b217160c455c5b2f6cb0d9b1b0c38a56f7ad8a585468f15fe466ff"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/instancer.py",
+      "upstream_sha256": "c8b63eceae010b1762a56caf0fe5f71996d372e8460cb1a9ed6d071b827bdc13",
+      "ported_sha256": "43bd86c2e7e83c096a015ace535ec0240a09790bc6520c5471ee44eb11859907"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/builder.py",
+      "upstream_sha256": "506c0ae302118676e493643464d4493c524c7889d4955b8c02b29e14baab6b18",
+      "ported_sha256": "eae89fe0de3707143f27341138bafbb7a3fe6b622612a65f3aa0777820d7a0fc"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/varStore.py",
+      "upstream_sha256": "d088bec365360900c7de310b4ebc7badf17ebc572be0365285df0575ff86567c",
+      "ported_sha256": "829b4aab7e320b6cde7d3dd043df20d66c74f060c37d1da3e4d5b02b9d3f9ef7"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/interpolatable.py",
+      "upstream_sha256": "aab917b7c84943a9495b80a735c4ea9885b54be8e78229a91cfeae9882613308",
+      "ported_sha256": "e04c6ba300432f8623ec905a3ab8e6914fddba2c50ee756bb04ef8736bf9e49f"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/mvar.py",
+      "upstream_sha256": "ef41b84d1cacea3c1985805af6a8673757527930c9194ebd003de4aa0f192a4f",
+      "ported_sha256": "8ef8aa9eb23f4eed52984e175f545ebfc6b299537021192afd83734bbe1af5c9"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/__main__.py",
+      "upstream_sha256": "7535ab92b3f266bb82704ccc95b89c876c48e4778a4b060bd60a644a537529fc",
+      "ported_sha256": "47c614c78a2afaf946aec9937dddb2525295afceb2ee4c349d0b79164e276c5b"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/featureVars.py",
+      "upstream_sha256": "744c37607fc735832ad85f85bf3117d9bd09731ac16ea3683d8becca28e892e2",
+      "ported_sha256": "c96f2274eef770ce929f301ac1a0595dc2438502d27a78311248ae0c65723809"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/interpolate_layout.py",
+      "upstream_sha256": "28cb1f5811d2c6a7d95d532189df5c8a10041970adea5289da5b8b09465af508",
+      "ported_sha256": "664309ce10d1ba4d61de7e535c85b9ffa943b373913e3d0239b4734ccb115c81"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/varLib/merger.py",
+      "upstream_sha256": "e537b5a938418f93754fe8b89bd5466981ff94d0d0d7b3624932f67a0b5769d8",
+      "ported_sha256": "f30bcb76f282e0d67d871928766ad449239220655a443c27cc2517e61792030f"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/qtPen.py",
+      "upstream_sha256": "4874138cd88f23dfca3a00a6134cc1ceaf9e12cb1355caa4822b2101220fa0e6",
+      "ported_sha256": "654c599a2cf15c4d199b5133a00dcbfb97c4eb6215808bba51ec5324d5c3da3e"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/cocoaPen.py",
+      "upstream_sha256": "4a70cd44eafa9205b29ea0284fdbb72070d553ebefdca3295b27720bcca199b0",
+      "ported_sha256": "dde06291bf80ee931b5232747baff993b7dda936763fe65a10b196dc51e4351a"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/t2CharStringPen.py",
+      "upstream_sha256": "af510eafcd93f9fdd68e8f445c822a3c966a4c58aec089cad0480ece3b65a7e7",
+      "ported_sha256": "4230009803b6a74f01e062a39ab0d1d714b08abddae20e12aeb77afdeff8c8dd"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/pointPen.py",
+      "upstream_sha256": "09fcc3f16577e415bdea9ce3daed48adba95a687dfb47241a2e4b8c7b1570dfd",
+      "ported_sha256": "f5e870a92bbbe0b1677cc75a14f65183fc3bd3b63c650002d32c76b7998264d1"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/transformPen.py",
+      "upstream_sha256": "b13ac01df5bb58461d0d3a42fa0392c38e4c60e9944218e60a87d29956fd447c",
+      "ported_sha256": "0720f07f4f63ab73eed04751a37ff0ec1a0b0800f31c8c742ac64cc09667f236"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/reportLabPen.py",
+      "upstream_sha256": "44d6c0b5f5abdd054ceb033d2a425a23b79906feeb88a90918f0a1a8228824de",
+      "ported_sha256": "733f4904a36552a735ecb9f995fc52d807d1b5f958fae2dfd5d7af72c4a70009"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/filterPen.py",
+      "upstream_sha256": "cfb5f531a6bb92ccd199171f89ee4467d3806d26ab3d544a2951ff28e3ee5f52",
+      "ported_sha256": "fc5de95ab5ed16ac24561c9fef527d1e1ca5d0a2ff774ba13c21e407b395196c"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/areaPen.py",
+      "upstream_sha256": "19bad36f4e80c3d10f3fa07a3a7af503d4db8c82a3838e81259d439854b7eff7",
+      "ported_sha256": "d2ea864b0be0193b62f6c7dea34fdabf86a4cf1c09726e60862921b509188468"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/teePen.py",
+      "upstream_sha256": "fc7da055f757f2af275e3304f13ecf3c2a2a495a9144f403243b55d7c74631aa",
+      "ported_sha256": "6d12d14583973d49d6c0b3d5c9f264c42847c67f44e64ba0970a117499d3cef1"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/basePen.py",
+      "upstream_sha256": "7c64e11b5e10ca21838fc835b75c20b245d856cb4a98f64cba093c866ab1d4db",
+      "ported_sha256": "59b25de8b83cd11dc55ffd57bc112064e18be5d517d7fbca37887be67c2cb09b"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/pointInsidePen.py",
+      "upstream_sha256": "a7387ceb921ae4b271dd9977d34673193b4a8da2575bea88bbc6d4bb20b17566",
+      "ported_sha256": "54da3030d0a56746d5d31ea52fc6ce631b161add31b1a3b9d2d6f40942e101d6"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/perimeterPen.py",
+      "upstream_sha256": "0b28fc7294fa00398d9e435e12998bccb2c49cdfb6baa3c52986db0b96a7223a",
+      "ported_sha256": "562e5e3bac3756d639d35df7b608fc94b5ea59b543f0a149fe1b95d0a6b93100"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/__init__.py",
+      "upstream_sha256": "74fce7d8ddb0b314f91a5ae4e7e00e7c705d97ed7f6aa5b00941b603ca14864f",
+      "ported_sha256": "3391a6bffe0493d7d429d76cab28c03d80c569f6592b6fdc4ca837ef058230ca"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/ttGlyphPen.py",
+      "upstream_sha256": "5e2ba78c3023cc620759932cb276c80aa60a41afffa47756bd69a36ec148f136",
+      "ported_sha256": "d039dc9d2aad9aab0ccc517895c0a767b999352f9aeb66ee3290c3bba75084bc"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/statisticsPen.py",
+      "upstream_sha256": "7258d0184a0c00614ea372695376c33e96f8b29a25d670b3a1a7467f66c9c5d6",
+      "ported_sha256": "3973dc4c9f37ccfd467148c15d17d332cd010323e30d163841830296fb532326"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/wxPen.py",
+      "upstream_sha256": "b202b19fcdaf8cc7e81eb68e51358adbe6559568ae92c091131960402cbc8a8b",
+      "ported_sha256": "1c950ba6d39e61335863fba75f44f9eaf5492e4cb37b0e2129c28dd7fdca8673"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/boundsPen.py",
+      "upstream_sha256": "8926879310d105f47b148de1e72ff59f41b2591c29118a3f209a4e40fa747cb8",
+      "ported_sha256": "e3a2fadd5567839e75870bf984e561b6a692344b743cdbec1db76d70fa34bf05"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/recordingPen.py",
+      "upstream_sha256": "988cb8b8082f82d8e79dc6113553aba44f5de7abc2ec0858e79478330d92cc67",
+      "ported_sha256": "ed5dc992e570f8383ca87f90ab8f73ca9cccd7a67511e9448a291b6fb9fff0dd"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/momentsPen.py",
+      "upstream_sha256": "a7bf5f7581788b010ee0e2ab655075d1259eed773cd3678302f94b1a5d8daa8a",
+      "ported_sha256": "fd8d68603a077765995b473ca0e890b8933a4e55bbc4517b4f98009634512127"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/reverseContourPen.py",
+      "upstream_sha256": "5b1ba77568bdb5c8a9b91a6263a2792fac2a242ae91e4da02bd5d401022e0a6c",
+      "ported_sha256": "259df0b9010f2b563eea6a1a404fdcfdf544aca080dc11496ed1ce2843bde932"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/pens/svgPathPen.py",
+      "upstream_sha256": "5166704902f0b780bf5c93abe6f074c5757a9078475701b737f93d8e7c285a66",
+      "ported_sha256": "fecca8d84a8d716a4a890f6150d30f93c2622bbfcf2b2c382e59403e6acff185"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/otlLib/__init__.py",
+      "upstream_sha256": "0f695e516fb782c5133857096060b5f1e741623209f34e2eb78aa2b49616b1a4",
+      "ported_sha256": "db2d6cb0f9fbdb8414985040009aad4ba5c2989e2c5b9767fb7c936820ed34cf"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/otlLib/builder.py",
+      "upstream_sha256": "663323abc30fabad9a2004e9227b4ec9293a85d5cd1114fde7879cfe347fc7b2",
+      "ported_sha256": "8020ed79a48d17c6bb35e17c39141440f10cb7cf5696212778ed2f23e6ea85b8"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/otlLib/maxContextCalc.py",
+      "upstream_sha256": "e3f2042d7df72973fcb3184a7aa81203505a93a2b90a9e140c798f07a028522d",
+      "ported_sha256": "ebcf8ff800219a0ca4b150c065d48ab33f4acfe58d69579a95e69a25426977e0"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/unicodedata/OTTags.py",
+      "upstream_sha256": "829fd364a9218f0a74dec0c9bb625fcedbdd2c2f404f3a7a4638129a80b77296",
+      "ported_sha256": "6dc69729794ebde2800d33934fa6ed37b3fe2b922331072c33686838e853ae7b"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/unicodedata/__init__.py",
+      "upstream_sha256": "802d0176bf659158864e9d254a0b33852e09e2add72b06ec450760999d824a77",
+      "ported_sha256": "663b5a76f80d8b077458cec43b6b17410a95606ec8cf3daf0f796052e8cc9969"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/unicodedata/ScriptExtensions.py",
+      "upstream_sha256": "56bdf4857bd08bde8d9a50c50c38e2885fffc16e5659c2edd2b85023fe628611",
+      "ported_sha256": "0d67cd5901761f97511d165647df787ace2e252133b4a32e6fdb4e8bb9a0d296"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/unicodedata/Scripts.py",
+      "upstream_sha256": "abe72c0d33ea2256fc834732a436abf3dcf097d69695fc78d6edac6d8f6267f2",
+      "ported_sha256": "ed27dc1ad141bc946d7fd39f9b441541c1db788cd8dbee62c30f267d9d071c14"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/unicodedata/Blocks.py",
+      "upstream_sha256": "b09cfc38e69e3af8497919af4a621236dac2eecabc8d9d0cb405f7ac00de8453",
+      "ported_sha256": "465d82fdab045f18717e517ebeb9f11ad94c8ac4c1047f59b051491b51aa62a6"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/feaLib/error.py",
+      "upstream_sha256": "550c400b68a880f03722139e1b1b5c8284cd2af4bec21a3add1e6d1c5d1033c3",
+      "ported_sha256": "2e8d01d29c908d3a2fdf908090e3ae5a393ce2d3efcd48059c9279c4db24c071"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/feaLib/__init__.py",
+      "upstream_sha256": "8e522bbb6821c6f6f51e10b925ed810978c52661509582a9aeea2b3e8cf706f4",
+      "ported_sha256": "a1939b615d58f56dd5f78366da78763048c6929439564f44ca6350e4b5ee826d"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/feaLib/builder.py",
+      "upstream_sha256": "2834e4aaca1181992111cafb895dfbaf8ab03c382cfc14623de72153350f3f94",
+      "ported_sha256": "2d4d0b15ac22b9de55cf25289eb3c413348841fec1faa839d461b388d1d1b067"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/feaLib/parser.py",
+      "upstream_sha256": "ecd7f103165419013eeabdf6c654be557cdf0a23d9e6450dfb9a026accbb7bc2",
+      "ported_sha256": "0e0274c35fd50f292e162a03f898c370e88af44d424e27f8c58d60f84c31b06c"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/feaLib/lexer.py",
+      "upstream_sha256": "321a62d52bc451244811a6c987332c5bec825970cee0601d55fa2166ddde7dda",
+      "ported_sha256": "2117302e39ac4ca95a866073ffcf5186e0bf3a4d01fd264e27c08541ea9fcc49"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/feaLib/ast.py",
+      "upstream_sha256": "18368f91283af359d9194afb365cde26d4e9a465d042697d0bb74796c2f996ce",
+      "ported_sha256": "d1b14ef35a7408ba9b1439633e0b1b2c3e193875807fc1a292b9e441ec1cf365"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/feaLib/__main__.py",
+      "upstream_sha256": "650ad0a5d70e2e81de93caad0b226256ecf03af4c3b208081a5b0802c54c81c0",
+      "ported_sha256": "8287c53b219cb35cb44cb76287dd4a8b323b5f33363994429e712e0a0e116a70"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/sfnt.py",
+      "upstream_sha256": "031b3453f48ddcc7fe38eda8b0e05b7b0127bf15ddfab20609211ef28bfe44c8",
+      "ported_sha256": "c831c7aa54bcad531d5e5286cc446bc0973f5c98b7e686a35fa56dffb12792ed"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/macUtils.py",
+      "upstream_sha256": "71d5455bbd165400b240b37acb809d6bddc0ad8dda8c6112747126afd928383a",
+      "ported_sha256": "b5fded128cf553e5c9c314b045d821f04cfc8ee4528db22454819b53363b888c"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/standardGlyphOrder.py",
+      "upstream_sha256": "18d162a7d43c8b422b2885d27c9c508b90b9c51d4a6312a3ab03f8bfc2a2bb2d",
+      "ported_sha256": "10bf72d9682f5b7b1a9b66733c436d87e33bb1f6f8c141f0b454d6cc02be29d3"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/ttCollection.py",
+      "upstream_sha256": "912f432b0cc3d5804c5e8148eec572d72df35d058047ad4ca2269ce307fc22ba",
+      "ported_sha256": "3cc10d1f79160505a8c06a236ca8ab3309f627235ef5cb58057ae2c128fbefaa"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/__init__.py",
+      "upstream_sha256": "572c1a88a5b03d9a7aeffbb134821eb0a3fd67421b90d0972166fa713ea7eda5",
+      "ported_sha256": "5a12ce84109d9c7313d57664e2e89798c7b966ddcc0a963f5d8656c94318208b"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/ttFont.py",
+      "upstream_sha256": "33965551958def4571e70a8e3c6f562a52ff60691b32ad4b53c15a8f32c66d97",
+      "ported_sha256": "50b25081a8f7c8da451833ea14ca170e157a127ed44d8b0897500fa85f11cca5"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/woff2.py",
+      "upstream_sha256": "5acf7974f5a970225561fe4d3b267f9c20f150318494ef77345d701342dbca6b",
+      "ported_sha256": "c3f9fdf61e2a86d1f46bf89f962eda45331f1e354701911c65e21711c6776e5d"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/cffLib/__init__.py",
+      "upstream_sha256": "5f5fa9269adfd38862911200740708e02bf2df093e34d12d02920381b6f12fdb",
+      "ported_sha256": "a7d13bfdbad79c28d28e970fb2509be658407ec427078ee58747ba53f72a6018"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/cffLib/width.py",
+      "upstream_sha256": "9cf0994036b98725da8f831ad6cf51ef4642b607faa9da9b5449710eaf30e987",
+      "ported_sha256": "5c42b5c5676e570cf8b1d2a8c060650064ed1db34daa8bce4c9b82486ebf51c5"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/cffLib/specializer.py",
+      "upstream_sha256": "0291b300e672c5edd9f325b226a9e68728bfd8f33068a62e3816bd681140025d",
+      "ported_sha256": "cb0be5916c123cde0bc1525701304b9a46c9d7347428be5659366e90423a0d56"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_s_b_i_x.py",
+      "upstream_sha256": "8bd66ed411c6d91502a32dc7fc9a8a67a1bd63e9f9c9500797a852915e11ba58",
+      "ported_sha256": "ef6a99f4cd4265129ab7d5869adb5a933297b09a197b2c47c22340c14c08767b"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/G_M_A_P_.py",
+      "upstream_sha256": "87e6efcd9d6933778f497df0f4593a208a636ac9d5c2ab98d3b3bbd676242313",
+      "ported_sha256": "1450f90bcf5f43d16b2db953db45036ffd6f2db805610735674433efee712cdf"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/F_F_T_M_.py",
+      "upstream_sha256": "68e203aa2e22e9bc16a3b9ae59217b49d05c8e981917f1f8b9b3cbb45401f556",
+      "ported_sha256": "d9828786d0b915b1c6deb673aaa75ce23dceed9dc58ba5bc03ff128d04e31ffd"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/DefaultTable.py",
+      "upstream_sha256": "1ca3e02f653655d3ff3d1fb66d1cb00302a6cf44a9e667d49746442efb565d16",
+      "ported_sha256": "a91429849316f6901a1c20739a9087ee0e11a54ae6c5948fe15d99c58268607b"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/H_V_A_R_.py",
+      "upstream_sha256": "abc05c9093efa0eef1dbea63be98597948acb2795b2aca258cd5e9c7b669b641",
+      "ported_sha256": "9d0e627c35e0520d78bfe59dfbff55206e884ea8cc35436901b9c2022da75aba"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/V_O_R_G_.py",
+      "upstream_sha256": "0cf7c0fe4e6976b3757b70e9089e848cb75a81cf2a6f3fad9de23f3ef15c6755",
+      "ported_sha256": "b030b770d571d4255092f84cd315d415a9ac59e1a28d1610f3fe97318566c9f8"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_k_e_r_n.py",
+      "upstream_sha256": "71d63cea4e52d0c449bfcbc8cad9ec6f79872d2d843b8f86f8365aef17576d88",
+      "ported_sha256": "97b080e8f5fcc040c2372d89c5c08612a059bf54167e8b804ec4688a575e0c53"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/TupleVariation.py",
+      "upstream_sha256": "4e0e7e30300b6382d161bb298d3757ad932a0552866f8e7a20dfc0b04244df10",
+      "ported_sha256": "936cd15bf8b2972ad2d18819b32766fbf5d1dd4c845872752944537eb90cbdee"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_p_r_o_p.py",
+      "upstream_sha256": "667a3aa14b448d8921a7295f308eb1c428d33ceabe1049fd0c4b43172a5572c1",
+      "ported_sha256": "4335492ae93e1a093fba7e043319d3281937e8753955a4435993f8968ce9bc0c"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_f_p_g_m.py",
+      "upstream_sha256": "3f9e9fcb67907fded0bf23ae1ee58c34d7077d889aeeb3ecf4d7c78f06b26d92",
+      "ported_sha256": "f32ce5a52a49fd427b3dfb55788186ef436dc7113bae7304ce2dccee01078e21"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/T_S_I__0.py",
+      "upstream_sha256": "cb6cf7e4ee9891774fbfd47fb9f366a336c4d531173470e0dcb8ca68c2e9ac3a",
+      "ported_sha256": "555733f7e7cc0e68c85d575f1ed08bec175137ae79f69fa53975062fab393ede"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/S__i_l_f.py",
+      "upstream_sha256": "8bae4a3376a93821b7b1c38e01d24f1e0a784fd8f558507fbf9d79050d8e810c",
+      "ported_sha256": "55e729e196248308f31c6e2194e7b40162b28565da689cefd425688195e283a9"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/G_D_E_F_.py",
+      "upstream_sha256": "c50ca4fa51909f2ab3ce528075753878acde829f19090b1c34ab31ea2b5cf9ba",
+      "ported_sha256": "9483ddc69393fb0eca10fcdc2101d158e418a0067e869e46d90dc9db1f23aa23"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/T_S_I__1.py",
+      "upstream_sha256": "9aa1792d928c5f1d80c63c0c3f4af6e2e627dab961abf6497111477c580141eb",
+      "ported_sha256": "425691c3e4e421100ae20fa95eb1a8489cdeace74663d98c6ea0447f1005914b"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_h_d_m_x.py",
+      "upstream_sha256": "b06e663a6def228974edba44c3550ce965e157d1935c288416b70610aef02b38",
+      "ported_sha256": "e941a763591d2da566108444b40657ef1ac96303a46a9c2a2470a2b9c726f96f"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/S_I_N_G_.py",
+      "upstream_sha256": "afbe4e344ba02dd924580d2fff36b8cce5e2f8a778a000c8351f8bf9a48060aa",
+      "ported_sha256": "64c5cd330e09980b2a282e1d2238065959ca5a596ad1df26cbd4c23cc13b0a30"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/V_V_A_R_.py",
+      "upstream_sha256": "57954aa196c0efc93f83d5a419722525a21dd427269a09ddf01a72955ddcd282",
+      "ported_sha256": "79c4889b7554ea8494d01f2cdc5081363be82a9698e5f95b22ab3119d347cdcd"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/T_S_I__5.py",
+      "upstream_sha256": "a040291952bad71e9d3444c3aafc333e09ff16b75d82b4205fcac24fa5f01ef5",
+      "ported_sha256": "9ad4312c25fa3fcb9526274f0192d47fac6083c702ee5754220499f4f75027ca"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/grUtils.py",
+      "upstream_sha256": "48f6bc71d9db992a10e3b9d543d3a187683727ef723abc6db82da7e6c5c88075",
+      "ported_sha256": "dd4278fb46cf52fbdfdaa6d4ce3c1c186e4e5624a9030d3f90760b0c7283adde"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/otTables.py",
+      "upstream_sha256": "17d72b911505c9e00eb6ac52ebacc8dee727e75b875a1360ee69f50adfbc2abe",
+      "ported_sha256": "c4c5eed39164d60adcd3351b2a44945c30d8cc9a9c00ee8cc833abd36d0a682a"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_c_v_a_r.py",
+      "upstream_sha256": "9b8a5c6dc9e06dfa4033b050ec489f7adb30b6efc87df6faa13ffb3b4b512dfb",
+      "ported_sha256": "987bafcb9d8387d51278fa72033584ab73aec4930d7e896c7415c2b645811140"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/otConverters.py",
+      "upstream_sha256": "6692816da6f838acf9d902568a22a3dd15be41c9d259da549a47ade998d56e0e",
+      "ported_sha256": "2cb5715de880288ca8a7806a2909661978b604675a303f54218bf9679dd42ad3"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_p_o_s_t.py",
+      "upstream_sha256": "ac51fd370ab2299f7ae37e81d6f15b28ecdf72045ecb6eb2a4247ca6d58bb629",
+      "ported_sha256": "830a062097a97ac291d1e876fd7a8347a9ca4dfca19a5b6ccb14edb2cb98b4ae"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_m_e_t_a.py",
+      "upstream_sha256": "23e2f7984162e41fba3d45521fa07207a66dd8b216e258f25d298418d6e5a3d8",
+      "ported_sha256": "dd89847ee93b8ab0728eb9fe10b1c383340776e0fbf2dd29c7fb76aff99d920d"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/C_B_D_T_.py",
+      "upstream_sha256": "7c5fbf7e6f7d3bf4f2348be5f739089b1a69374886c4b9cbe2b898509e6acaf0",
+      "ported_sha256": "4414745259faca3a96c2489587782e2c51258f43a338841f01edc454e2fcfc09"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_c_m_a_p.py",
+      "upstream_sha256": "7a15f1f339d597da93105ab3dbb646550d7a0ef1de399bf89775e90c878ff32e",
+      "ported_sha256": "eda6c2701594b6f52b554f0633a85b65a6a114f4b30a0ceecb0318ab4509898a"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_p_r_e_p.py",
+      "upstream_sha256": "5862247312d66799a8bd04281634a056435eaa7a093b92165254506c34acad4a",
+      "ported_sha256": "f90354859cd90fe8975e08e39cad3330aaf71facb924f950cf6492c736507a2b"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/C_P_A_L_.py",
+      "upstream_sha256": "23ea6a6b2a20961bab13bce6f90a8c7d3d404e53db630a66dae7c8298d4ace19",
+      "ported_sha256": "cd02888ecbc664e7c41f9d82db057c0fdbe431b8882fb0e09ad4fc897f1e8c0b"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/S__i_l_l.py",
+      "upstream_sha256": "66c9c66b827656b88616c9ca50380b95b1dd6458995eded1bbb5835fbf68820d",
+      "ported_sha256": "5a4eb6691cd2ad6e46a46475ab148409178d78145ce235c428375061300bd212"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/E_B_D_T_.py",
+      "upstream_sha256": "91152c432828da5b5f9790c2be64e545e1d31fe7327f3d46961080d27e917402",
+      "ported_sha256": "69297f2f1ae0b1116f87fe958f0f4f24184c4ecc81c7d98e93251db43ba5e782"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/__init__.py",
+      "upstream_sha256": "2e1f8d4e28a6ee45eb76c0af3916c5fa662c31ffcacb1ade549a1c6f00ae1ec3",
+      "ported_sha256": "45f418735556160bf16329e36eaa1d2fa9369e93f5dc02090678a6ff372b10b8"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_l_c_a_r.py",
+      "upstream_sha256": "bfe77330ba4efe9b7e77b54c7977a61e41fec882b941d7746bed3ab006ef41d7",
+      "ported_sha256": "2e8c6c10a4d11c8a5a72ccc181df77551d87650e4794133cea0561c1a611da0c"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/T_S_I_J_.py",
+      "upstream_sha256": "5ccdf114f467bfc5213ab4007fd8894f5b2530d8782237e04acf31a8562e6150",
+      "ported_sha256": "ce24882495874aeb5d6f586b273f032a982db99c80bb66a22f4a81b22c33c688"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/F__e_a_t.py",
+      "upstream_sha256": "31c545a229c5429b923600474a6df41a0bf87343ff0684bd33c51d508cb2e1e3",
+      "ported_sha256": "447071b998fb923aefe01adacef8fd8ec92fb4bec94c70464c01c001424c637d"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/C_O_L_R_.py",
+      "upstream_sha256": "845e3f03ac82fc93cfd2e2ea9997fb54a8e53926c981a539220882eb38fbd6f4",
+      "ported_sha256": "e1e9e979dad5783749aad6273a642d33ec7bcdecab14fdc392ecf6006be0da0f"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/G__l_o_c.py",
+      "upstream_sha256": "7514a986061bb75d3e60925f743a5a6b06ae212218a93d9544f5b645201bc609",
+      "ported_sha256": "1dde82156333dabb31233f80ec243048020fdb8c6351a05b9b2d7f888ecef423"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_m_o_r_x.py",
+      "upstream_sha256": "08bbd7113946c7103303917cea5f3c7c04b3d56106b8c6c09196e214f39036ab",
+      "ported_sha256": "8f0168d5a26e229ca341c607a525e46e1417f1dd17dcbe2f310441f1f00832a9"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_l_t_a_g.py",
+      "upstream_sha256": "b6770d2833e550f3445e3f75b9feb74f0570db8d296379572b99f70812cf4b22",
+      "ported_sha256": "2c6aa59b00bf983bd1a5ee9bcbe8eb4eacf767bfca02053b10ea414109b27aa6"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/D_S_I_G_.py",
+      "upstream_sha256": "eb41aca84cfa88bbe4e3571c7c523cad91207a1596ff785972b8f3d6461d6f8d",
+      "ported_sha256": "31395ac9085ddc8e843a615537e90ae46945bdafec60a3d0822fefe643bcd2f1"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_g_l_y_f.py",
+      "upstream_sha256": "012037316e24d9ea845970b427e0f9132305f3ea37129722e0dba74a72188d09",
+      "ported_sha256": "342a84e91da9871e55c7e1b3938cd3aeaf181a699397d24875618266b8f192bc"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/T_S_I_S_.py",
+      "upstream_sha256": "8846d59cd24242dbf83e676ff55885d8a1124da5183f425b7b82c890723cb5b2",
+      "ported_sha256": "6cf9818b3c773a7d2468bdd6c4d467970686950f94dc0af0a50988eed6dd59d3"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/T_S_I_D_.py",
+      "upstream_sha256": "537552054177b83d39debc9b6617848da3c19467932457103f0f005e90f3c10e",
+      "ported_sha256": "35ed0b94314a02baa63d780a0736ab6d5df7f5721c9caf2d765b1a0686ab0b69"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/B_A_S_E_.py",
+      "upstream_sha256": "bd8d62e8e3e2d08c48df00c87e2f9a286c2d8105d0aa860ed85f204fcedbecce",
+      "ported_sha256": "be6d907d702929b50cb451f8442f72f02dcaa9f40bac6e70abc003c8463c0704"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_c_v_t.py",
+      "upstream_sha256": "15ae843ee24ffd9d77808c0af1a6359f5ba9e85da7cff8ff15f1cf338245afb0",
+      "ported_sha256": "969e925e9b2452d95f106227814cc7492d8b62ea8ddae96ca11863c6424cf3e1"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/J_S_T_F_.py",
+      "upstream_sha256": "c60ac67c58bc4737b59bc876337393c734f0ee435924c7cf3f3f0b1dd0b6a8f9",
+      "ported_sha256": "36d13652fc34aadb0a5cacb5ba6907f637cd26b19e53ec6038a95412a5fa2825"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/V_D_M_X_.py",
+      "upstream_sha256": "c8ecdfb12ffcc979e29b87a94d216727fa53b4bbe0c5602189cfdede1cca0ac9",
+      "ported_sha256": "2ab2b0b3d9a2d9ee57252bbe80bb237c1fe60a81323eec7d50dfd94bdf784e88"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_a_v_a_r.py",
+      "upstream_sha256": "f2a85349a20895ba2959734227bfe94a6d01837b4cef9a854ee193e39456de88",
+      "ported_sha256": "8d83363b95081e34ed6b896e93008bde41eab04bc2fb12ef671a29b3249736ed"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/C_B_L_C_.py",
+      "upstream_sha256": "f64b59a6b7f967e7c2d3e469d175b51a427a59ce25e9a27dd95244788c6f1e39",
+      "ported_sha256": "bf0fa715d89e84a742138d4f38cf41eba4cf1ffc9dd66a59120c072a1f7c4ffe"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/T_S_I_P_.py",
+      "upstream_sha256": "fb7ddacd79247f6e9459bef708386d0329fe396bb12012e6848fe098cb83540f",
+      "ported_sha256": "981113743e0006f1b0ece92e3772dea7ee1100bcf28cc37f19a608b8da62394d"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_m_a_x_p.py",
+      "upstream_sha256": "dadad7e7f7e916d86dc93e2190936b153edf4e1719b8d76ee5f06c1a1e9ef6fd",
+      "ported_sha256": "836ba19a7cadb2a8bb531fd5cf8cadad5a1d3428e03d551965be110ea83e05d4"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/M_A_T_H_.py",
+      "upstream_sha256": "60d35da0b346645f13cda73980bd27596d0dc901efae37e22dcbfc19bffe4fa1",
+      "ported_sha256": "477b046882fee3c71b8b8ae6dd5177a75908d8c177807f01a97f00aca944f5ef"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_n_a_m_e.py",
+      "upstream_sha256": "7625b57835c5c283613bc36529b95b9510fb666f04a245c9b073239e00894ba8",
+      "ported_sha256": "e1a6929e66da6942a6693c125cdb8a070e1088a722eb3c1576f89de7f8864b61"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/M_E_T_A_.py",
+      "upstream_sha256": "6f8aadcf6f914e03f585b26c37dd5be4c723c159f316720db1a1ea6153652937",
+      "ported_sha256": "273ba944529792190cbfd0fb34631b4126bbb6d52da34343cf65f932278be539"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_h_h_e_a.py",
+      "upstream_sha256": "904d9588d6a4fe9f03e0144b87f81703b415c60a2766763cb2e9934c702fb928",
+      "ported_sha256": "ddf32b6cfd8b6afab82d6561d844fa435d9ece0f682b4d7e6188f55391a589ac"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/S_T_A_T_.py",
+      "upstream_sha256": "8cdf1ce2b844d92065bff85bd68e7207b045615200ebe444befc5f39bca34e7b",
+      "ported_sha256": "6831932c475483f315641500f8efa40b309690c32af72add19a71803109d1365"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/T_T_F_A_.py",
+      "upstream_sha256": "adbcfe41e27ff6a96d911e1e8ecba6fb0846384932cfca8ac05e376bf8713f91",
+      "ported_sha256": "4d655c432dd7d99a3a031e7cbc884c6350b9327135853fa745323282573941a2"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/T_S_I_B_.py",
+      "upstream_sha256": "9f2816dd78f8e9f0e8682cba250a5fe156d4189ace1e9fd03b5eebcba5645a4a",
+      "ported_sha256": "5ebac1f35a55b51b0935b88172ca5b0680eca68792d3213ca98abc5521ff7846"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_v_h_e_a.py",
+      "upstream_sha256": "dda3cffe7a13c12481ea07e8fc2a32dba93fdd69110c54cb53f7d8463b1cff2a",
+      "ported_sha256": "3bb273494f889c2fd5273b3f4aa19009b0dddb2f9bd3e8e1c1a87a1cd3472fe5"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/S_V_G_.py",
+      "upstream_sha256": "c42040ee101dfea5b030d6ccc7b1893c7f4628f2421ce960152de76e54c5ffe8",
+      "ported_sha256": "a5994cd92e430076cc519430bd08c4342955cfd274a452f84acf6bd24772b119"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/L_T_S_H_.py",
+      "upstream_sha256": "92a44f852e025b9afd69d6a17d6fec125b08d88e0851b4419c85b233d3711bad",
+      "ported_sha256": "a73abf654fbc17596be689fca6228313edc7dca040486096ab985125d06d8cb1"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/sbixStrike.py",
+      "upstream_sha256": "680b38406bed3d196d832486ca690010bebf8808c14041e10ef35475a26be8d7",
+      "ported_sha256": "dbe7a0ee8189f1e70fb85b9c5a73a89d2eb027d3276922a7c75491f9901d76f0"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/E_B_L_C_.py",
+      "upstream_sha256": "61e62cea20cda9b5cb6060a00fd8420c0b48b8810967712e160621906a497c63",
+      "ported_sha256": "4d8de3dc431e82e3572ecfa07d07784b5bc27dc66aa80bc36139f984e65201ec"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_g_c_i_d.py",
+      "upstream_sha256": "5f296568bbfa7c76c6bd7caaaebe00ed4ba7ecad9e61db85ae27c98c4653e828",
+      "ported_sha256": "0fa4a35ec97ce795782c78aa195bcd44a9edcd1f38a55f4a9aa2f405790a13f3"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/T_S_I_C_.py",
+      "upstream_sha256": "e7687c6d32aee480a4a15afc3b70495f177b3e397f087db742a24561aebcc4af",
+      "ported_sha256": "c274333d7d5944ec9a06763bcaea47955f741963d258875f0140f62b4253f2c9"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/T_S_I_V_.py",
+      "upstream_sha256": "cfa4e682de0eb50364e5dadecb5d922fdf762e59aa7a2ffeadd3e153833ae10e",
+      "ported_sha256": "5f9b989dffcba85ff0d8836558d283e3484f564fb20e7fe108386f2937727d28"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_h_e_a_d.py",
+      "upstream_sha256": "d12c47dd3856a4efd1ba09ff5cb128d35c7fc7c494c4390407711ca7c01f9dbd",
+      "ported_sha256": "1cca49f7873ff2e3e09e288bbd06fb8d0e56c4afa5235614e9c2d2d16d296c79"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_o_p_b_d.py",
+      "upstream_sha256": "2563bdd799da903f31bda4be4911b88bb98afa26cc9fe4af7837dfffa9d93d9f",
+      "ported_sha256": "9187cb41aaefd3e3b7f94b0d0cd77844ec89a9373296283c44baa34a47775e8b"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_h_m_t_x.py",
+      "upstream_sha256": "3269564dff026ae950a09774796be965d2f198c48b12e06bed9e8626f4f60967",
+      "ported_sha256": "434e37a910680aa84f226f8337e48499de5e316d67d0298d86d0b286623b9b6a"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_a_n_k_r.py",
+      "upstream_sha256": "cfe3c11920b5a68ef2365e96283a9b9e64c5d41fc0f2fc2cd1847065484e189e",
+      "ported_sha256": "bc8952712e73f934692f638a8ab5167bc2cbff86ef99c144342d043fcef07110"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/otData.py",
+      "upstream_sha256": "f37355aa0223d469aa7ba023779da0104f6c2a72ebd551c80cf4cc73044283ef",
+      "ported_sha256": "cdb8c06f45526f6a7d3b7160db1c0d5064a1228db59b5e1cd44de8a38ac0f5d7"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/G__l_a_t.py",
+      "upstream_sha256": "220ea3ce6a6277ceaa6d156625efb8aaf216cdae7ea79d3e16370e11f720b8b7",
+      "ported_sha256": "e5b157e341062a4b56e4c1517d9c97d9b5d63a2aacb5c3676c3c505fa73f6f20"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/T_S_I__2.py",
+      "upstream_sha256": "e50b4db61d14c560038726959a6a72ef1086c0e759131393b658b14741a400f8",
+      "ported_sha256": "ed4b07daa25aa540682b76b2220ffef7f04a46e0d5ee58d5b672e52958bfcf02"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/asciiTable.py",
+      "upstream_sha256": "e0ec612d99cfab4638dee219f9e60005c8c4fe10e19313a56d873ab4947d297f",
+      "ported_sha256": "d4681fb4f71208490f65b7e1ad3a005d04d03fbfb105938b6e8d2fd893b68082"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/G_P_O_S_.py",
+      "upstream_sha256": "6559829458b409a1bd2ccf94908e011bfd0342b8a9151fa6c3b6c1cf99a4c996",
+      "ported_sha256": "cbc916aea7136555e8f57bcd01300eba401106a2e959ad416d4b4d2a3c6c07eb"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/O_S_2f_2.py",
+      "upstream_sha256": "1dc0ee849bffc178795b95735c0665376e62ed95fbc43a0fea33bdc80c4b6231",
+      "ported_sha256": "c45da87eebc8bf27f92c3977b6ef2024ca670546fafbcf7d0a8eaa974c027649"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/BitmapGlyphMetrics.py",
+      "upstream_sha256": "16cecfaedaf43dbe3d87b6ddca0bed0ca43ab5f46ddc79391e0c95a98bcf6080",
+      "ported_sha256": "56f50b1b0a077f87e0718beefbfb13625f7eadb52e8b0fa8be6c0f8446a3aaba"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/otBase.py",
+      "upstream_sha256": "afd93069a6529cf30b174a312b4eeca17eebcdf171159287cb1941fd15fb9ac0",
+      "ported_sha256": "6dd4d740288e85ca0479f364adebf614f3464e0478df5ed10990d8aa42ef1ca0"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_l_o_c_a.py",
+      "upstream_sha256": "0770a5adc3fcba3aa91e5a5620c039f214c440b702bdb89811f9c2d595d1f0bb",
+      "ported_sha256": "41639bef503e6300dca9792d0e2d871178cbc1cf4fa98424f17066d384dd1869"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/C_F_F_.py",
+      "upstream_sha256": "71daa236d7f3d0f3e69698cbdac31c7ff124bca0eba9c2f97411b726a653576f",
+      "ported_sha256": "b41374dc9544d902c7184ab16fbcb0ba292d37721fe0c116e31ab907ebc33c0a"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/sbixGlyph.py",
+      "upstream_sha256": "f2ea6f9996443130e9d1bc8866848bacd3dbe4efb95f3ef87bbf75389da9d603",
+      "ported_sha256": "aceeb879ec046dcfcdc8e1f9caa6c1546e063bea60d7888071ea233dcb619a22"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_f_e_a_t.py",
+      "upstream_sha256": "90e112161ec4f9e8e947e622326d2247f9023fb9f727264d048e040131f7fa7f",
+      "ported_sha256": "045e9789a892cb7f60e2a10a2e70af7f66711321347aaefdcfc17b66fe5ab749"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/ttProgram.py",
+      "upstream_sha256": "33120f9efe81571624153689dfb8dc49bdd70f768a94d1287361cacb99dcfc1d",
+      "ported_sha256": "52cb56e965fe02c59ee5a223616c0ade5292ec704e5bb128591a785268ce8f22"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_c_i_d_g.py",
+      "upstream_sha256": "0bcf7b41da5ba39be626b465f1b613b56643bb34a00590423b4d3037655e8d04",
+      "ported_sha256": "eae5a90eb26d870a6bd7d8120f0bffefb27005d2a9974861427f109da7f31da3"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_f_v_a_r.py",
+      "upstream_sha256": "9e2c42f4f3389df7da7be7d3450e958289933597a039250ad07f47d329e24008",
+      "ported_sha256": "9c18dca9b8aa856fac7dd36773e0f3e2e748da1329d6bf2e7e50258d633e7805"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_g_v_a_r.py",
+      "upstream_sha256": "a22d0282e128d429c9feaa18d902c71b303d8dbf4d9d1b052280ce144c3b6162",
+      "ported_sha256": "2eb9a4532b9e6d562a55f7cd186e3558a70a1f3a3e093261ae597988d370382f"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/M_V_A_R_.py",
+      "upstream_sha256": "c4f572ccb03de2f6cc6523e961df8194addff1c9395fb03e178ca46ad9eb0bb0",
+      "ported_sha256": "946cf774e96da5ffa90c1db1d62eedb5f0135048f1763f203df093b4e7891795"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_t_r_a_k.py",
+      "upstream_sha256": "7127005f8ca6aed6a75a4921715acd4c173ffe39977738768c8f62a9a8a141f8",
+      "ported_sha256": "5a54aa0bbcf04519ae6f2c08a4d4c32e8d78b943c7a5936bdb5606e232f35ff5"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_m_o_r_t.py",
+      "upstream_sha256": "289c10563355dad288acc24f2f6005dccec2eab19b5a776c775f1e9d68dfc93f",
+      "ported_sha256": "09bd693194aa84e9ff136909266f2f1596ad0c681d2ad648fb1f90e62890a0d8"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/G_S_U_B_.py",
+      "upstream_sha256": "bab7788fba3263009d39462a9a316984c140188c86e88d19e8d26ef2b0efd004",
+      "ported_sha256": "cbece09d500107ebf80c2959df477dfb40a5a3cd2e9b07613ce5ee9c943048a7"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_g_a_s_p.py",
+      "upstream_sha256": "d81bc24780879206650ed796c08410d2df4690664860d456ccab5657de96085e",
+      "ported_sha256": "118a65f5cd7f8a6b73c91443fbdf0d65c01172ab4c83a7a95510759b5195ff1a"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_v_m_t_x.py",
+      "upstream_sha256": "6aa0bed89278230cb025354013a7ba2047358ffc9d7898143a3213d8fd7c4820",
+      "ported_sha256": "9c1758d8900a867b45985a1c8b6decc38df893aca5da2b2bd12dc15e5352bcc3"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/_b_s_l_n.py",
+      "upstream_sha256": "f730073261def6b5fe4f30f1effbd6ba9058847dd629d0d9875e8dab1a899d43",
+      "ported_sha256": "2b8b5e9ea1286937b1e11b96de458e0f9782432c365f299bea032f905f15b09e"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/G_P_K_G_.py",
+      "upstream_sha256": "da5071c943cae455eba792467155fb902884624e0bedfc1abb6278381e51773a",
+      "ported_sha256": "b552de89b02fd350eba1b968e421f99af97ce58e8d2199e9ebc237996e124bb2"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/T_S_I__3.py",
+      "upstream_sha256": "297d1087dd3e546a6f5a56edf25c7c27ef03d29529604905a1cbdd7176384d08",
+      "ported_sha256": "29837cf3fd7a1b7b69766046f5efbbdbee6b28a844f2df5d941e72dd875a9831"
+    },
+    {
+      "component": "fontTools3.44.0",
+      "path": "fontTools/ttLib/tables/C_F_F__2.py",
+      "upstream_sha256": "076c9d9645279909a517a3d1eee3b01944760f7e9c93ac2ac84392fafd036741",
+      "ported_sha256": "211d1cb94983e2e61c161c50f99d17d68bd2134759d1285b9de2a18044b3a714"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/__init__.py",
+      "upstream_sha256": "b2cc7b7c0ab358f794fccb8508c897ba0e10cedabffddcd5c3364ae63efc8698",
+      "ported_sha256": "e44abbd74ebce48da3a7f7911612810b0130ea845780897da2866ab10b471dbb"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/utils.py",
+      "upstream_sha256": "a28bc5bc8d61753f00eeaeb6850ba0ec4c3f9b271c779a1ca67c807987000754",
+      "ported_sha256": "bd3075ae3319aab141492263e7cd7576765b772bcae7ec661363fd3bd1b9c59d"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/ttLib/GDEFUnparser.py",
+      "upstream_sha256": "84be66f9cb64b04d813e66a237e22aa1496ccb6a71324b88fc48647e4dc78287",
+      "ported_sha256": "ce87a6cde07686e915aaa50484b8dee53a1783bbab3993263e0ca3dbc98868ee"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/ttLib/Positioning.py",
+      "upstream_sha256": "5bb041ff307b84b4bdc0b52253d97125e983ad31359106afd835cab990cac966",
+      "ported_sha256": "dee671b08220da16a4fc63274c31b002b28918952235fc3c7242a7e8fbef166b"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/ttLib/GSUBUnparser.py",
+      "upstream_sha256": "4f07372a525887e27c6f9b7d7381fad65f4e7be34e71ba72404072fcf07c17db",
+      "ported_sha256": "7bafd64ba1245a2f576943de40ad9562e8078cec87c9bae67f99f3fc650bf907"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/ttLib/__init__.py",
+      "upstream_sha256": "8f07706cba63926641c4baba832f73911c5bb9c16cd3993a426a82303e27c20f",
+      "ported_sha256": "282e95221e4554bf4669e56e81dd52dddfa99aa715b288c671172facc4a2fe39"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/ttLib/Chaining.py",
+      "upstream_sha256": "ff58372e31502fac2dbf48656ab6edbcb561760bc888a2630a354fe3da010620",
+      "ported_sha256": "dfa781428451ae158994066ba386cc72981969f68fde07f9de5e3579f646baef"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/ttLib/Substitution.py",
+      "upstream_sha256": "9249d8668ae9dcf4c8b6a33c897137e9a2841cd5cb442f7f91ea36cf4f3efed9",
+      "ported_sha256": "249df9727ecdf0afa6bda64cf9395d94f2caf25f7110424829634c60453359be"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/ttLib/Attachment.py",
+      "upstream_sha256": "d0e9660ed6317f4cabe868fb4b6f478b1a21dc3ef0fa0cfc08e9f4381e31744f",
+      "ported_sha256": "d8046cf306084ea3590895562424406ef3608c412282764526588bb5d8b00800"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/ttLib/GPOSUnparser.py",
+      "upstream_sha256": "983c09d1570564529481a26b3b6896dc8e645c651781514f317fcfacd70978be",
+      "ported_sha256": "af09cde58371ea06a846f3a927ff54fe9854350a37b547666061371aa78f0475"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/ttLib/GTableUnparser.py",
+      "upstream_sha256": "16e6d3e6a8e7f8e0c9269e621f89d1b96e32357980f633916e77923a74d5d9d7",
+      "ported_sha256": "35cc1f5543592b202daaaf231263b9b2865201f67c4d6efceacb16b739b2dc4a"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/IndicShaper.py",
+      "upstream_sha256": "ec38980330547e87d03ab5750835f8ac7f5be5763874188b95e4414f6e49d76d",
+      "ported_sha256": "6de45e320b3ecbf791638c0ed1091ac420912e19ba85f3600cfa054a8a8bc13e"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/Shaper.py",
+      "upstream_sha256": "66824ff722d08241d7e590e732dc2b6ddf28036b7ba3e7baff92e1375c62b99d",
+      "ported_sha256": "8d008fe99dfa38a8f031962291d803bd25995f9c4d1884f09291910de4256ae0"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/MyanmarShaper.py",
+      "upstream_sha256": "4902180af5b1fbd094e7fb5c300798af37473d58fcc58be383907c2867847430",
+      "ported_sha256": "5573f4e192ccca3eb3af7e0eb55681751d07e21edd0a5b01e25e475d43cc92ef"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/HangulShaper.py",
+      "upstream_sha256": "5d46721841cf3da584e418b2da869012f5ba277ddb913b0bab84d4dcac571673",
+      "ported_sha256": "313356cdfbce2b8995b5036aad0a22e333f88efbdc4c8e178c6caef0fdecf2c9"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/Positioning.py",
+      "upstream_sha256": "20bb15ce35aed3803217b84a7a597f671cea53e37cbb6bacb602caa18346856e",
+      "ported_sha256": "1551b3279a8b78b1afbbeab7ddbca64c43fbeaf93de15a582a8c89d7c4e37df5"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/ArabicShaper.py",
+      "upstream_sha256": "2d4c756751576eba9e1b096d2edb4d4b36ddd818fe069d461124391f31492c84",
+      "ported_sha256": "6b426b0ad94ce86a40ca23b4bce48ad5a3747f2aed256b2db2c4bc450679a00d"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/__init__.py",
+      "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ported_sha256": "e87ca87ffb7edc2e959945b11a8d6127ec09f3f4d6911733037e4592b20d3078"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/Routine.py",
+      "upstream_sha256": "8a220625a63908c0d71405544132c5a7e81a7b587b787663f4359089d2ac2b77",
+      "ported_sha256": "6297bbecc4505e6a8a8db4079f5262c3acae7bb07ebc61c3b7f95508f803a170"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/KhmerShaper.py",
+      "upstream_sha256": "d674cf121149ec208a3245ce2bcd3f5803c7f38010e1776747b092ce7c0754ef",
+      "ported_sha256": "3247dc21ca545e0ca7e3be0688cbfac560eaa55bc69f63709ae46ebf02736a11"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/BaseShaper.py",
+      "upstream_sha256": "89cd342d7cd34a5a7ba7c2d04d937e73a0186a63630f5a0d2e9648dc52467e54",
+      "ported_sha256": "6d380722b1b37a88764ab2cde481ed672b51e1d667175ee2d2adc57dede3a08c"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/Chaining.py",
+      "upstream_sha256": "3c2392c44b18f28ebdee38319a5431fd205772516fe5b9648b8b8a823fe73c74",
+      "ported_sha256": "0348323d39610a8573cf465afa17cdc9ca3d23265827239faf69ae1dc5c643df"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/Substitution.py",
+      "upstream_sha256": "e4eb9334d72ef7a090e7931a6e29a0e5aa4b8567b80ffba5f00eb7ec77edbb0d",
+      "ported_sha256": "1a9528bc6eb6c20ce605a0cea128dbfd6dd42aed5cdfdfe9606cf63fcc6abc6b"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/Attachment.py",
+      "upstream_sha256": "876a0358853f5e05ff12caaa8b4960c4d861c86fda3a262d427e336902ffaae6",
+      "ported_sha256": "6d981a0fadd7220f1f285cb83968c9e46323291f9762aaae61fd1207d7d791ad"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/Rule.py",
+      "upstream_sha256": "96aa1bf0c409a44452a1428ff6e7b85ae69bad25a87956ce57f92629d6760c9a",
+      "ported_sha256": "0c1b5a69183d2d1dabd3a3b350b0a9fe2d6bec54ebaf13863bfed584625f2c96"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/VowelConstraints.py",
+      "upstream_sha256": "d090786a751aaf6760a97a114150752dfcb3a8a41e487edc68b5e218b7993f48",
+      "ported_sha256": "d0455e5321ea9bb0f0b73c850359af1e4e5d7b02c6fd2782ef7055dd760832b3"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/Buffer.py",
+      "upstream_sha256": "7530835705cff67364c8b36d23c27de5bc7e54cb95322cc48c391d8983cf0a28",
+      "ported_sha256": "3a9c3239d32cbbfe5e1905420c44a6f28ad2188593fde728104b187a696501d6"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/SyllabicShaper.py",
+      "upstream_sha256": "82eeea20b43bb10e472efa7a8c13d3047cbdb99355e27619ccdfd79d141b1218",
+      "ported_sha256": "848f1a19ac8cde61076a3c5e3912c86d945b549ec9cb96134277870e023ac8ca"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/IndicShaperData.py",
+      "upstream_sha256": "d5c9ab9482c1917f391fb234ddc9245691b111d8e978078b152bde903f56ec29",
+      "ported_sha256": "6ed541a5161a43bba8c113a1d93088c77ad19b843d966feee4ee327514482f26"
+    },
+    {
+      "component": "fontFeatures1.9.0",
+      "path": "fontFeatures/shaperLib/USEShaper.py",
+      "upstream_sha256": "c3dd398a98ac1e2784f88795adb1aadd27626d2769780431b1841538f4087eb5",
+      "ported_sha256": "2e186d941f8ef07f1a8d9330bf0b579271a75d605a8fe691da058673bc4a46bd"
+    },
+    {
+      "component": "uniseg0.10.1",
+      "path": "uniseg/db.py",
+      "upstream_sha256": "b1d6743b2df981d64af421deee4a7b91b19f613b15c33c762909c7c53896e4f0",
+      "ported_sha256": "1bf0a9f008d5eaeb60239f1e4158cceaf2c822ed57d4028279f1b6cac0c83669"
+    },
+    {
+      "component": "uniseg0.10.1",
+      "path": "uniseg/emoji.py",
+      "upstream_sha256": "eeb5e8ae3046afe6873b00b5269fb873d4c8e16e073ec211265630dcbb23e870",
+      "ported_sha256": "aa5447612e7d35c3b4fb3133db582974fcba640fc0aebc8cb62c298dac0751fa"
+    },
+    {
+      "component": "uniseg0.10.1",
+      "path": "uniseg/unicodedatawrapper.py",
+      "upstream_sha256": "d8f09f2586c2e19bebc153c7f30442aa67657e300344e25a779c93990330ba62",
+      "ported_sha256": "f1509801c65691e5899fa3e2da8587d29e0c26b8117d8f34c79b85ef34494529"
+    },
+    {
+      "component": "uniseg0.10.1",
+      "path": "uniseg/__init__.py",
+      "upstream_sha256": "07aa000e7ee08270c531f2ee9f0ddd38bbd4dd930cb7db43da8b2b3415a98235",
+      "ported_sha256": "f5980d7d9c2f121065b8c2a3f021a5ce5fc4181f1ec4aef1a3bb268613381288"
+    },
+    {
+      "component": "uniseg0.10.1",
+      "path": "uniseg/db_lookups.py",
+      "upstream_sha256": "570ed7f9743607426527ed0233a84087359a0414485beae18656a1b7bc675225",
+      "ported_sha256": "bddae9d7f92eaf45c7433342d94d4edd5d2e4a0ec127351ce481ba5eea8d147c"
+    },
+    {
+      "component": "uniseg0.10.1",
+      "path": "uniseg/unicodeproperty.py",
+      "upstream_sha256": "cac922339bc32d05db898ba1fed48f48f04a00799be4df62221b4966cb34b5c4",
+      "ported_sha256": "87aeeb1d99ed2f4cd8b3ad613d2307766f5da3b871f5f7cdb7013dd49db8412f"
+    },
+    {
+      "component": "uniseg0.10.1",
+      "path": "uniseg/graphemecluster.py",
+      "upstream_sha256": "147e2c08a0e9528868333897256141451214fc28a638b2ff4ebd3f0c06597268",
+      "ported_sha256": "78eb2f039de490c8b578c13314ed4047018275c50abbd6a489e77aaa4e723899"
+    },
+    {
+      "component": "uniseg0.10.1",
+      "path": "uniseg/breaking.py",
+      "upstream_sha256": "3053b2e2567596fe0df02dbc67b24b66a9968fa6c6f4696edd317183756cd12a",
+      "ported_sha256": "b5f9e80f7b5f9dc00eb231d0cb5164b1c40b2e7d02003083b965ff3528a9f911"
+    },
+    {
+      "component": "uniseg0.10.1",
+      "path": "uniseg/linebreak.py",
+      "upstream_sha256": "2bd20d7e5b9df28439df9302d09ffa426db9fa0f1f37183f9ac23fcbc9f3a475",
+      "ported_sha256": "f1ff917392a7d49696f2e07977a70118181f3aa103c4abe17af44b902fa1c651"
+    },
+    {
+      "component": "uniseg0.10.1",
+      "path": "uniseg/derived.py",
+      "upstream_sha256": "776946a09fc5babe6cc2baf4552955f2e580d7dc081003079dd8db6b242464e0",
+      "ported_sha256": "80454db29bf6788c238846964d0965a633d139ce7f5c8f36e9dd5721d1a5a665"
+    }
+  ],
+  "native_payloads": [],
+  "package_build_hooks_executed": false,
+  "runtime_acceptance": "pending: generated source is not proof of shaping correctness"
+}

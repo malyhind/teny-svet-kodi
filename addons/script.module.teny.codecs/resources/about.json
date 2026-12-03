@@ -1,0 +1,187 @@
+{
+  "schema": "teny-kodi-about-1",
+  "author": "Дмитрий Малыхин aka Timon_Crazy",
+  "initiative": "Проект «Инженер школы Империи»",
+  "contact": "i@dmalyhin.ru",
+  "links": [
+    {
+      "id": "project",
+      "label_key": "project_site",
+      "url": "https://oopssre.ru/",
+      "qr": "resources/about/qr/project.png"
+    },
+    {
+      "id": "app",
+      "label_key": "application_site",
+      "url": "https://tenireel.ru/",
+      "qr": "resources/about/qr/app.png"
+    },
+    {
+      "id": "channel",
+      "label_key": "project_channel",
+      "url": "https://t.me/oopsSRE",
+      "qr": "resources/about/qr/channel.png"
+    }
+  ],
+  "sources": [
+    {
+      "id": "gff",
+      "name": "Госфильмофонд",
+      "url": "https://gosfilmofond.ru/diafilmy/",
+      "qr": "resources/about/qr/gff.png"
+    },
+    {
+      "id": "rgdb",
+      "name": "РГДБ / НЭБ.Дети",
+      "url": "https://nebdeti.ru/diafilms",
+      "qr": "resources/about/qr/rgdb.png"
+    },
+    {
+      "id": "su",
+      "name": "diafilmy.su",
+      "url": "https://diafilmy.su/",
+      "qr": "resources/about/qr/su.png"
+    },
+    {
+      "id": "rain",
+      "label_key": "rain",
+      "credit": "myLoop · Rain in Munich Westpark",
+      "license": "CC0-1.0",
+      "url": "https://freesound.org/people/myLoop/sounds/849800/",
+      "qr": "resources/about/qr/rain.png"
+    },
+    {
+      "id": "hum",
+      "label_key": "projector_hum",
+      "credit": "Garuda1982",
+      "license": "CC0-1.0",
+      "url": "https://freesound.org/people/Garuda1982/sounds/463693/",
+      "qr": "resources/about/qr/hum.png"
+    },
+    {
+      "id": "click",
+      "label_key": "frame_click",
+      "credit": "YleArkisto · Yle Studio, 2001",
+      "license": "CC-BY-4.0",
+      "url": "https://freesound.org/people/YleArkisto/sounds/335467/",
+      "qr": "resources/about/qr/click.png"
+    },
+    {
+      "id": "deti",
+      "name": "Детское радио",
+      "url": "https://detifm.ru/",
+      "qr": "resources/about/qr/deti.png"
+    },
+    {
+      "id": "orfey",
+      "name": "Орфей",
+      "url": "https://radio.orpheus.ru/",
+      "qr": "resources/about/qr/orfey.png"
+    },
+    {
+      "id": "mozilla-ca",
+      "name": "Mozilla/curl · CA",
+      "license": "MPL-2.0",
+      "url": "https://curl.se/docs/caextract.html",
+      "qr": "resources/about/qr/mozilla-ca.png"
+    },
+    {
+      "id": "russian-ca",
+      "name": "Russian Trusted Root CA / Russian Trusted Sub CA",
+      "url": "https://www.gosuslugi.ru/crt",
+      "qr": "resources/about/qr/russian-ca.png"
+    }
+  ],
+  "references": [
+    {
+      "name": "PavelDAS & Co",
+      "notice_key": "editions_reference_only"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "MIT",
+      "file": "resources/licenses/MIT.txt"
+    },
+    {
+      "name": "MeltySynth · MIT",
+      "file": "lib/teny/vendor/meltysynth-LICENSE.txt"
+    },
+    {
+      "name": "pyaes · MIT",
+      "file": "lib/teny/vendor/pyaes-LICENSE.txt"
+    },
+    {
+      "name": "fontTools · MIT",
+      "file": "lib/teny/vendor/fontTools/LICENSE.txt"
+    },
+    {
+      "name": "fontFeatures · BSD-3-Clause",
+      "file": "lib/teny/vendor/fontFeatures/LICENSE.txt"
+    },
+    {
+      "name": "uniseg · MIT",
+      "file": "lib/teny/vendor/uniseg/LICENSE.txt"
+    },
+    {
+      "name": "enum34 · BSD-3-Clause",
+      "file": "lib/teny/vendor/enum34-LICENSE.txt"
+    },
+    {
+      "name": "Noto Sans · OFL-1.1",
+      "file": "resources/fonts/OFL.txt"
+    },
+    {
+      "name": "Unicode · Unicode-3.0",
+      "file": "resources/text/Unicode-LICENSE.txt"
+    },
+    {
+      "name": "USE data · Apache-2.0",
+      "file": "resources/text/USE-Apache-2.0.txt"
+    },
+    {
+      "name": "bidi-js · MIT",
+      "file": "resources/text/bidi-js-LICENSE.txt"
+    },
+    {
+      "name": "Text resources · NOTICE",
+      "file": "resources/text/NOTICE.txt"
+    },
+    {
+      "name": "Projector / frame click · NOTICE",
+      "file": "resources/audio/NOTICE.txt"
+    },
+    {
+      "name": "Rain · NOTICE",
+      "file": "resources/audio/rain-NOTICE.txt"
+    },
+    {
+      "name": "CC-BY-4.0",
+      "file": "resources/licenses/CC-BY-4.0.txt"
+    },
+    {
+      "name": "CC0-1.0",
+      "file": "resources/licenses/CC0-1.0.txt"
+    },
+    {
+      "name": "Mozilla/curl · MPL-2.0",
+      "file": "resources/licenses/MPL-2.0.txt"
+    },
+    {
+      "name": "CA sources",
+      "file": "resources/network/sources.json"
+    },
+    {
+      "name": "Project Nayuki FLAC · MIT",
+      "file": "lib/teny/vendor/pyflac/LICENSE.txt"
+    },
+    {
+      "name": "Apple ALAC · Apache-2.0",
+      "file": "lib/teny/vendor/pyalac/LICENSE.txt"
+    },
+    {
+      "name": "Apple ALAC · NOTICE",
+      "file": "lib/teny/vendor/pyalac/NOTICE.txt"
+    }
+  ]
+}

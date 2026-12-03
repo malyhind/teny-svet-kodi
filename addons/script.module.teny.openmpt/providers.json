@@ -1,0 +1,66 @@
+{
+  "schema": "teny-openmpt-provider-1",
+  "version": "1.1.0",
+  "targets": {
+    "windows-x86": {
+      "library": "lib/windows-x86/libopenmpt.dll",
+      "preload": [
+        "lib/windows-x86/openmpt-ogg.dll",
+        "lib/windows-x86/openmpt-zlib.dll",
+        "lib/windows-x86/openmpt-mpg123.dll",
+        "lib/windows-x86/openmpt-vorbis.dll"
+      ],
+      "minimum_os": "5.1",
+      "libopenmpt_version": "0.8.10",
+      "calling_convention": "cdecl"
+    },
+    "windows-amd64": {
+      "library": "lib/windows-amd64/libopenmpt.dll",
+      "preload": [
+        "lib/windows-amd64/openmpt-ogg.dll",
+        "lib/windows-amd64/openmpt-zlib.dll",
+        "lib/windows-amd64/openmpt-mpg123.dll",
+        "lib/windows-amd64/openmpt-vorbis.dll"
+      ],
+      "minimum_os": "5.1",
+      "libopenmpt_version": "0.8.10",
+      "calling_convention": "cdecl"
+    },
+    "windows-arm64": {
+      "library": "lib/windows-arm64/libopenmpt.dll",
+      "preload": [
+        "lib/windows-arm64/openmpt-ogg.dll",
+        "lib/windows-arm64/openmpt-zlib.dll",
+        "lib/windows-arm64/openmpt-mpg123.dll",
+        "lib/windows-arm64/openmpt-vorbis.dll"
+      ],
+      "minimum_os": "10.0.19041",
+      "libopenmpt_version": "0.8.10",
+      "calling_convention": "cdecl"
+    },
+    "macos-arm64": {
+      "library": "lib/macos-arm64/audiodecoder.openmpt.21.0.2.dylib",
+      "preload": [],
+      "minimum_os": "11.0",
+      "libopenmpt_version": "0.4.23",
+      "calling_convention": "cdecl"
+    },
+    "macos-x86_64": {
+      "library": "lib/macos-x86_64/audiodecoder.openmpt.2.0.4.dylib",
+      "preload": [],
+      "minimum_os": "10.9",
+      "libopenmpt_version": "0.3.1",
+      "calling_convention": "cdecl",
+      "before_os": "10.9",
+      "fallback_target": "macos-x86_64-legacy"
+    },
+    "macos-x86_64-legacy": {
+      "library": "lib/macos-x86_64-legacy/libxmp.4.dylib",
+      "preload": [],
+      "minimum_os": "10.8",
+      "libxmp_version": "4.7.4",
+      "api": "libxmp4",
+      "calling_convention": "cdecl"
+    }
+  }
+}

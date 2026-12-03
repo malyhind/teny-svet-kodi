@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "fixed-fallback-font-resource",
+  "date": "2026-12-01",
+  "family": "Noto Sans",
+  "fallback_policy": "Only this fixed font after the author font; missing glyph is an explicit error. No OS font registration or arbitrary system font fallback.",
+  "entries": [
+    {
+      "file": "addons/script.module.teny.codecs/resources/fonts/NotoSans-Regular.ttf",
+      "install_path": "resources/fonts/NotoSans-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/main/hinted/ttf/NotoSans/NotoSans-Regular.ttf",
+      "git_blob_sha1": "d55220958aa51eeeb85048d746eabe43d2cd9f14",
+      "sha256": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5",
+      "bytes": 569208,
+      "license": "OFL-1.1",
+      "native_executable": false
+    },
+    {
+      "file": "addons/script.module.teny.codecs/resources/fonts/OFL.txt",
+      "install_path": "resources/fonts/OFL.txt",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/main/LICENSE",
+      "git_blob_sha1": "c82d72e422e2d08c5ab439b6bac7c2177ea0c565",
+      "sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb",
+      "bytes": 4377,
+      "license": "OFL-1.1",
+      "native_executable": false
+    }
+  ]
+}

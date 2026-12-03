@@ -1,0 +1,1940 @@
+# Kodi Media Center language file
+# Addon Name: Shadows and Light
+# Addon id: script.teny.svet
+msgid ""
+msgstr ""
+"Language: de_de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. teny-key: title
+msgctxt "#32000"
+msgid "Shadows and Light"
+msgstr "Schatten und Licht"
+
+#. teny-key: open_settings
+msgctxt "#32001"
+msgid "Open settings"
+msgstr "Einstellungen öffnen"
+
+#. teny-key: language_name
+msgctxt "#32002"
+msgid "English"
+msgstr "Deutsch"
+
+#. teny-key: about
+msgctxt "#32100"
+msgid "About"
+msgstr "Über das Projekt"
+
+#. teny-key: access
+msgctxt "#32101"
+msgid "Access"
+msgstr "Zugriff"
+
+#. teny-key: adult_access
+msgctxt "#32102"
+msgid "Materials for adults"
+msgstr "Inhalte für Erwachsene"
+
+#. teny-key: adults
+msgctxt "#32103"
+msgid "Adult materials"
+msgstr "Inhalte für Erwachsene"
+
+#. teny-key: advanced
+msgctxt "#32104"
+msgid "Advanced settings"
+msgstr "Erweiterte Einstellungen"
+
+#. teny-key: all
+msgctxt "#32105"
+msgid "All"
+msgstr "Alle"
+
+#. teny-key: all_kids
+msgctxt "#32106"
+msgid "All / Children"
+msgstr "Alle / Kinder"
+
+#. teny-key: all_kids_topics
+msgctxt "#32107"
+msgid "All children’s topics"
+msgstr "Alle Kinderkategorien"
+
+#. teny-key: all_works
+msgctxt "#32108"
+msgid "All works"
+msgstr "Alle Werke"
+
+#. teny-key: appearance
+msgctxt "#32109"
+msgid "Appearance"
+msgstr "Darstellung"
+
+#. teny-key: archive_voice
+msgctxt "#32110"
+msgid "Archive recording"
+msgstr "Archivaufnahme"
+
+#. teny-key: artist
+msgctxt "#32111"
+msgid "Artist"
+msgstr "Illustrator"
+
+#. teny-key: audio.decoder_unavailable
+msgctxt "#32112"
+msgid "The required decoder is unavailable in this Kodi build"
+msgstr "Der benötigte Decoder ist in dieser Kodi-Version nicht verfügbar"
+
+#. teny-key: audio.gateway_upgrade_pending
+msgctxt "#32113"
+msgid "Restart the addon after updating to enable radio"
+msgstr "Starte das Addon nach dem Update neu, um das Radio zu aktivieren"
+
+#. teny-key: audio.host_symbol_unavailable
+msgctxt "#32114"
+msgid "The required codec interface is unavailable in this Kodi build"
+msgstr "Die benötigte Codec-Schnittstelle ist in dieser Kodi-Version nicht verfügbar"
+
+#. teny-key: audio.kodi_sound_settings
+msgctxt "#32115"
+msgid "Could not enable playback sounds in Kodi"
+msgstr "Die Wiedergabegeräusche konnten in Kodi nicht aktiviert werden"
+
+#. teny-key: audio.music_failed
+msgctxt "#32116"
+msgid "Cannot play the selected music"
+msgstr "Die ausgewählte Musik kann nicht abgespielt werden"
+
+#. teny-key: audio.sfx_failed
+msgctxt "#32117"
+msgid "Could not play the additional sound"
+msgstr "Der zusätzliche Ton konnte nicht abgespielt werden"
+
+#. teny-key: audio.stream_url
+msgctxt "#32118"
+msgid "Enter an HTTP or HTTPS stream URL without embedded credentials"
+msgstr "Gib eine HTTP- oder HTTPS-Streamadresse ohne Benutzername und Passwort in der Adresse ein"
+
+#. teny-key: audio.tracker_platform
+msgctxt "#32119"
+msgid "MOD/XM/S3M/IT music is supported only on macOS and Windows"
+msgstr "MOD/XM/S3M/IT-Musik wird nur unter macOS und Windows unterstützt"
+
+#. teny-key: audio.window_underrun
+msgctxt "#32120"
+msgid "The next audio window was not ready in time"
+msgstr "Der nächste Audioabschnitt wurde nicht rechtzeitig vorbereitet"
+
+#. teny-key: author
+msgctxt "#32121"
+msgid "Author"
+msgstr "Autor"
+
+#. teny-key: auto
+msgctxt "#32122"
+msgid "Continuous"
+msgstr "Fortlaufend"
+
+#. teny-key: automatic
+msgctxt "#32123"
+msgid "Automatic"
+msgstr "Automatisch"
+
+#. teny-key: back
+msgctxt "#32124"
+msgid "Back"
+msgstr "Zurück"
+
+#. teny-key: brandline
+msgctxt "#32125"
+msgid "Filmstrips · Slides · Shadow theatre · Hand shadows"
+msgstr "Bildbänder · Dias · Schattentheater · Handschatten"
+
+#. teny-key: browse_selection
+msgctxt "#32126"
+msgid "Show works"
+msgstr "Werke anzeigen"
+
+#. teny-key: bundled
+msgctxt "#32127"
+msgid "Bundled"
+msgstr "Mitgeliefert"
+
+#. teny-key: cancel
+msgctxt "#32128"
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. teny-key: cancelled
+msgctxt "#32129"
+msgid "Cancelled"
+msgstr "Abgebrochen"
+
+#. teny-key: cancelling
+msgctxt "#32130"
+msgid "Cancelling…"
+msgstr "Wird abgebrochen…"
+
+#. teny-key: caption_global
+msgctxt "#32131"
+msgid "Use global setting"
+msgstr "Allgemeine Einstellung verwenden"
+
+#. teny-key: card_actions
+msgctxt "#32132"
+msgid "Material actions"
+msgstr "Aktionen zum Inhalt"
+
+#. teny-key: catalog.invalid_setting
+msgctxt "#32133"
+msgid "Invalid catalogue setting"
+msgstr "Ungültige Katalogeinstellung"
+
+#. teny-key: catalog.refresh
+msgctxt "#32134"
+msgid "Catalogue"
+msgstr "Katalog"
+
+#. teny-key: catalog_entry
+msgctxt "#32135"
+msgid "Open when entering"
+msgstr "Beim Öffnen anzeigen"
+
+#. teny-key: catalog_policy_mode
+msgctxt "#32136"
+msgid "Topic restrictions"
+msgstr "Kategoriebeschränkungen"
+
+#. teny-key: catalog_policy_topics
+msgctxt "#32137"
+msgid "Selected topics"
+msgstr "Ausgewählte Kategorien"
+
+#. teny-key: catalog_settings
+msgctxt "#32138"
+msgid "Catalogues and access"
+msgstr "Kataloge und Zugriff"
+
+#. teny-key: check_and_download
+msgctxt "#32139"
+msgid "Check and download"
+msgstr "Suchen und herunterladen"
+
+#. teny-key: check_only
+msgctxt "#32140"
+msgid "Check only"
+msgstr "Nur suchen"
+
+#. teny-key: check_update
+msgctxt "#32141"
+msgid "Check for updates"
+msgstr "Nach Updates suchen"
+
+#. teny-key: cleanup
+msgctxt "#32142"
+msgid "Clear temporary cache"
+msgstr "Temporären Cache leeren"
+
+#. teny-key: cleanup_confirm
+msgctxt "#32143"
+msgid "Clear temporary copies? Saved materials will remain."
+msgstr "Temporäre Kopien löschen? Gespeicherte Inhalte bleiben erhalten."
+
+#. teny-key: cleanup_covers
+msgctxt "#32144"
+msgid "Clear cover cache"
+msgstr "Cover-Cache leeren"
+
+#. teny-key: cleanup_covers_confirm
+msgctxt "#32145"
+msgid "Clear only cached covers? Saved works and source files will remain."
+msgstr "Nur den Cover-Cache leeren? Gespeicherte Werke und Quelldateien bleiben erhalten."
+
+#. teny-key: click_gain
+msgctxt "#32146"
+msgid "Frame click"
+msgstr "Klick beim Bildwechsel"
+
+#. teny-key: close_text
+msgctxt "#32147"
+msgid "Close text"
+msgstr "Text schließen"
+
+#. teny-key: close_work
+msgctxt "#32148"
+msgid "Close work"
+msgstr "Vorführung beenden"
+
+#. teny-key: collection
+msgctxt "#32149"
+msgid "Collection"
+msgstr "Sammlung"
+
+#. teny-key: complete
+msgctxt "#32150"
+msgid "Finished"
+msgstr "Abgeschlossen"
+
+#. teny-key: continue
+msgctxt "#32151"
+msgid "Continue"
+msgstr "Fortsetzen"
+
+#. teny-key: copies
+msgctxt "#32152"
+msgid "Copies and versions"
+msgstr "Kopien und Versionen"
+
+#. teny-key: dark_theme
+msgctxt "#32153"
+msgid "Dark"
+msgstr "Dunkel"
+
+#. teny-key: default_folder
+msgctxt "#32154"
+msgid "Default folder"
+msgstr "Standardordner"
+
+#. teny-key: delete
+msgctxt "#32155"
+msgid "Delete this copy"
+msgstr "Diese Kopie löschen"
+
+#. teny-key: delete_confirm
+msgctxt "#32156"
+msgid "Delete this copy and its owned files?"
+msgstr "Diese Kopie und die zugehörigen Dateien löschen?"
+
+#. teny-key: delete_failed
+msgctxt "#32157"
+msgid "Could not delete"
+msgstr "Löschen fehlgeschlagen"
+
+#. teny-key: direct
+msgctxt "#32158"
+msgid "Direct connection"
+msgstr "Direkte Verbindung"
+
+#. teny-key: disabled_state
+msgctxt "#32159"
+msgid "off"
+msgstr "aus"
+
+#. teny-key: download
+msgctxt "#32160"
+msgid "Download for offline"
+msgstr "Zur Offline-Nutzung herunterladen"
+
+#. teny-key: downloaded
+msgctxt "#32161"
+msgid "Downloaded"
+msgstr "Heruntergeladen"
+
+#. teny-key: empty_news
+msgctxt "#32162"
+msgid "No news yet"
+msgstr "Noch keine Neuigkeiten"
+
+#. teny-key: enabled_state
+msgctxt "#32163"
+msgid "on"
+msgstr "ein"
+
+#. teny-key: error_details
+msgctxt "#32164"
+msgid "Details"
+msgstr "Details"
+
+#. teny-key: exit
+msgctxt "#32165"
+msgid "Exit"
+msgstr "Beenden"
+
+#. teny-key: exit_addon
+msgctxt "#32166"
+msgid "Return to Kodi"
+msgstr "Zu Kodi zurückkehren"
+
+#. teny-key: failed
+msgctxt "#32167"
+msgid "The action could not be completed"
+msgstr "Die Aktion konnte nicht abgeschlossen werden"
+
+#. teny-key: favorite
+msgctxt "#32168"
+msgid "Add to favourites"
+msgstr "Zu Favoriten hinzufügen"
+
+#. teny-key: favorites
+msgctxt "#32169"
+msgid "Favourites"
+msgstr "Favoriten"
+
+#. teny-key: figure
+msgctxt "#32170"
+msgid "Figures"
+msgstr "Figuren"
+
+#. teny-key: files
+msgctxt "#32171"
+msgid "Open file"
+msgstr "Datei öffnen"
+
+#. teny-key: film
+msgctxt "#32172"
+msgid "Filmstrips"
+msgstr "Bildbänder"
+
+#. teny-key: film_description
+msgctxt "#32173"
+msgid "Archive and narrated editions"
+msgstr "Archivierte und vertonte Ausgaben"
+
+#. teny-key: filters
+msgctxt "#32174"
+msgid "Filters"
+msgstr "Filter"
+
+#. teny-key: folder
+msgctxt "#32175"
+msgid "MP3 folder"
+msgstr "MP3-Ordner"
+
+#. teny-key: folder_choose
+msgctxt "#32176"
+msgid "Choose folder"
+msgstr "Ordner auswählen"
+
+#. teny-key: font_package
+msgctxt "#32177"
+msgid "Package font"
+msgstr "Schrift des Pakets"
+
+#. teny-key: font_standard
+msgctxt "#32178"
+msgid "Standard"
+msgstr "Standard"
+
+#. teny-key: format.pdf_not_supported
+msgctxt "#32179"
+msgid "PDF is not supported"
+msgstr "PDF wird nicht unterstützt"
+
+#. teny-key: format.wrong_copy
+msgctxt "#32180"
+msgid "The source returned a different copy"
+msgstr "Die Quelle hat eine andere Kopie geliefert"
+
+#. teny-key: format.wrong_revision
+msgctxt "#32181"
+msgid "The file version differs from the selected version"
+msgstr "Die Dateiversion entspricht nicht der ausgewählten Version"
+
+#. teny-key: frame_click
+msgctxt "#32182"
+msgid "Frame change click"
+msgstr "Klick beim Bildwechsel"
+
+#. teny-key: frame_seconds
+msgctxt "#32183"
+msgid "Seconds per frame"
+msgstr "Sekunden pro Bild"
+
+#. teny-key: front
+msgctxt "#32184"
+msgid "Front light"
+msgstr "Licht von vorn"
+
+#. teny-key: full_text
+msgctxt "#32185"
+msgid "Full text"
+msgstr "Vollständiger Text"
+
+#. teny-key: hands
+msgctxt "#32186"
+msgid "Hand shadows"
+msgstr "Handschatten"
+
+#. teny-key: hands_description
+msgctxt "#32187"
+msgid "Performances, figures and lessons"
+msgstr "Aufführungen, Figuren und Lektionen"
+
+#. teny-key: hide_selected
+msgctxt "#32188"
+msgid "Hide selected"
+msgstr "Ausgewählte Kategorien ausblenden"
+
+#. teny-key: home
+msgctxt "#32189"
+msgid "Home"
+msgstr "Startseite"
+
+#. teny-key: home_server
+msgctxt "#32190"
+msgid "Home server"
+msgstr "Heimserver"
+
+#. teny-key: host
+msgctxt "#32191"
+msgid "Proxy host"
+msgstr "Proxy-Host"
+
+#. teny-key: how_to
+msgctxt "#32192"
+msgid "How to perform"
+msgstr "Selbst aufführen"
+
+#. teny-key: http-proxy
+msgctxt "#32193"
+msgid "HTTP proxy"
+msgstr "HTTP-Proxy"
+
+#. teny-key: hum_gain
+msgctxt "#32194"
+msgid "Projector hum"
+msgstr "Projektorbrummen"
+
+#. teny-key: info
+msgctxt "#32195"
+msgid "Information"
+msgstr "Informationen"
+
+#. teny-key: inherit
+msgctxt "#32196"
+msgid "Use global setting"
+msgstr "Allgemeine Einstellung verwenden"
+
+#. teny-key: initial
+msgctxt "#32197"
+msgid "Alphabet"
+msgstr "Alphabet"
+
+#. teny-key: interrupted
+msgctxt "#32198"
+msgid "Interrupted"
+msgstr "Unterbrochen"
+
+#. teny-key: interval_1h
+msgctxt "#32199"
+msgid "Every hour"
+msgstr "Stündlich"
+
+#. teny-key: interval_24h
+msgctxt "#32200"
+msgid "Daily"
+msgstr "Täglich"
+
+#. teny-key: interval_6h
+msgctxt "#32201"
+msgid "Every 6 hours"
+msgstr "Alle 6 Stunden"
+
+#. teny-key: interval_manual
+msgctxt "#32202"
+msgid "Manual"
+msgstr "Manuell"
+
+#. teny-key: interval_startup
+msgctxt "#32203"
+msgid "At startup"
+msgstr "Beim Start"
+
+#. teny-key: inverse_style
+msgctxt "#32204"
+msgid "Inverse"
+msgstr "Invertiert"
+
+#. teny-key: job.not_retryable
+msgctxt "#32205"
+msgid "This job cannot be retried"
+msgstr "Diese Aufgabe kann nicht erneut gestartet werden"
+
+#. teny-key: jobs
+msgctxt "#32206"
+msgid "Downloads"
+msgstr "Downloads"
+
+#. teny-key: jump
+msgctxt "#32207"
+msgid "Go to number"
+msgstr "Zu Nummer springen"
+
+#. teny-key: keyboard.invalid_layouts
+msgctxt "#32208"
+msgid "Choose available keyboard layouts"
+msgstr "Wähle verfügbare Tastaturlayouts aus"
+
+#. teny-key: keyboard.layout_count
+msgctxt "#32209"
+msgid "Choose one to three keyboard layouts"
+msgstr "Wähle ein bis drei Tastaturlayouts aus"
+
+#. teny-key: keyboard.unavailable
+msgctxt "#32210"
+msgid "Could not open Kodi keyboard settings"
+msgstr "Die Tastatureinstellungen von Kodi konnten nicht geöffnet werden"
+
+#. teny-key: keyboard_done
+msgctxt "#32211"
+msgid "Done"
+msgstr "Fertig"
+
+#. teny-key: keyboard_erase
+msgctxt "#32212"
+msgid "Delete"
+msgstr "Löschen"
+
+#. teny-key: keyboard_layouts
+msgctxt "#32213"
+msgid "Kodi on-screen keyboard layouts"
+msgstr "Layouts der Kodi-Bildschirmtastatur"
+
+#. teny-key: keyboard_letters
+msgctxt "#32214"
+msgid "Letters"
+msgstr "Buchstaben"
+
+#. teny-key: keyboard_lower
+msgctxt "#32215"
+msgid "abc"
+msgstr "abc"
+
+#. teny-key: keyboard_space
+msgctxt "#32216"
+msgid "Space"
+msgstr "Leerzeichen"
+
+#. teny-key: keyboard_symbols
+msgctxt "#32217"
+msgid "Symbols"
+msgstr "Symbole"
+
+#. teny-key: keyboard_upper
+msgctxt "#32218"
+msgid "ABC"
+msgstr "ABC"
+
+#. teny-key: kids
+msgctxt "#32219"
+msgid "Children’s selection"
+msgstr "Kinderauswahl"
+
+#. teny-key: language
+msgctxt "#32220"
+msgid "Interface language"
+msgstr "Sprache der Oberfläche"
+
+#. teny-key: learn
+msgctxt "#32221"
+msgid "Learn"
+msgstr "Lernen"
+
+#. teny-key: lessons
+msgctxt "#32222"
+msgid "Lessons"
+msgstr "Lektionen"
+
+#. teny-key: library
+msgctxt "#32223"
+msgid "Library"
+msgstr "Bibliothek"
+
+#. teny-key: light
+msgctxt "#32224"
+msgid "Lighting"
+msgstr "Beleuchtung"
+
+#. teny-key: light_side
+msgctxt "#32225"
+msgid "Light side"
+msgstr "Lichtseite"
+
+#. teny-key: light_theme
+msgctxt "#32226"
+msgid "Light"
+msgstr "Hell"
+
+#. teny-key: live
+msgctxt "#32227"
+msgid "Live show"
+msgstr "Live-Aufführung"
+
+#. teny-key: loading
+msgctxt "#32228"
+msgid "Loading…"
+msgstr "Wird geladen…"
+
+#. teny-key: managed-saved
+msgctxt "#32229"
+msgid "Saved copy"
+msgstr "Gespeicherte Kopie"
+
+#. teny-key: managed-temp
+msgctxt "#32230"
+msgid "Temporary copy"
+msgstr "Temporäre Kopie"
+
+#. teny-key: manual
+msgctxt "#32231"
+msgid "Manual"
+msgstr "Manuell"
+
+#. teny-key: mirror
+msgctxt "#32232"
+msgid "Mirror"
+msgstr "Spiegelung"
+
+#. teny-key: mode
+msgctxt "#32233"
+msgid "Mode"
+msgstr "Modus"
+
+#. teny-key: more
+msgctxt "#32234"
+msgid "More"
+msgstr "Mehr"
+
+#. teny-key: mp3
+msgctxt "#32235"
+msgid "MP3 file"
+msgstr "MP3-Datei"
+
+#. teny-key: music_file
+msgctxt "#32236"
+msgid "Audio file"
+msgstr "Audiodatei"
+
+#. teny-key: music_folder
+msgctxt "#32237"
+msgid "Music folder"
+msgstr "Musikordner"
+
+#. teny-key: music_gain
+msgctxt "#32238"
+msgid "Music volume"
+msgstr "Musiklautstärke"
+
+#. teny-key: music_live
+msgctxt "#32239"
+msgid "Live broadcast"
+msgstr "Live-Übertragung"
+
+#. teny-key: music_next
+msgctxt "#32240"
+msgid "Next music track"
+msgstr "Nächster Musiktitel"
+
+#. teny-key: music_now
+msgctxt "#32241"
+msgid "Now playing"
+msgstr "Aktuelle Wiedergabe"
+
+#. teny-key: music_off
+msgctxt "#32242"
+msgid "No background music"
+msgstr "Keine Hintergrundmusik"
+
+#. teny-key: music_package
+msgctxt "#32243"
+msgid "Package music"
+msgstr "Musik des Werks"
+
+#. teny-key: music_radio
+msgctxt "#32244"
+msgid "Radio"
+msgstr "Radio"
+
+#. teny-key: music_rain
+msgctxt "#32245"
+msgid "Rain"
+msgstr "Regen"
+
+#. teny-key: music_repeat
+msgctxt "#32246"
+msgid "Repeat music"
+msgstr "Musik wiederholen"
+
+#. teny-key: music_retry
+msgctxt "#32247"
+msgid "Retry music"
+msgstr "Musik erneut versuchen"
+
+#. teny-key: music_shuffle
+msgctxt "#32248"
+msgid "Shuffle"
+msgstr "Zufallswiedergabe"
+
+#. teny-key: music_source
+msgctxt "#32249"
+msgid "Music source"
+msgstr "Musikquelle"
+
+#. teny-key: music_stream
+msgctxt "#32250"
+msgid "Custom stream"
+msgstr "Eigener Stream"
+
+#. teny-key: navigation_hint
+msgctxt "#32251"
+msgid "Arrows: select · OK: open · Back: return"
+msgstr "Pfeile: auswählen · OK: öffnen · Zurück: zurückkehren"
+
+#. teny-key: navigation_hint_home
+msgctxt "#32252"
+msgid "Arrows: select · OK: open · Back: exit to Kodi"
+msgstr "Pfeile: auswählen · OK: öffnen · Zurück: zu Kodi zurückkehren"
+
+#. teny-key: network
+msgctxt "#32253"
+msgid "Network"
+msgstr "Netzwerk"
+
+#. teny-key: news
+msgctxt "#32254"
+msgid "News"
+msgstr "Neuigkeiten"
+
+#. teny-key: news.refresh
+msgctxt "#32255"
+msgid "News"
+msgstr "Neuigkeiten"
+
+#. teny-key: next
+msgctxt "#32256"
+msgid "Next"
+msgstr "Weiter"
+
+#. teny-key: next_page
+msgctxt "#32257"
+msgid "Next page"
+msgstr "Nächste Seite"
+
+#. teny-key: no_copies
+msgctxt "#32258"
+msgid "No available copies"
+msgstr "Keine Kopien verfügbar"
+
+#. teny-key: no_jobs
+msgctxt "#32259"
+msgid "No jobs"
+msgstr "Keine Aufgaben"
+
+#. teny-key: no_materials
+msgctxt "#32260"
+msgid "No materials here yet. Open a file or refresh the catalogue."
+msgstr "Diese Auswahl enthält noch keine Inhalte. Öffne eine Datei oder aktualisiere den Katalog."
+
+#. teny-key: no_news
+msgctxt "#32261"
+msgid "No news yet"
+msgstr "Noch keine Neuigkeiten"
+
+#. teny-key: no_text
+msgctxt "#32262"
+msgid "No prepared text is available for this work"
+msgstr "Für dieses Werk ist kein vorbereiteter Text verfügbar"
+
+#. teny-key: no_voice
+msgctxt "#32263"
+msgid "No narration"
+msgstr "Ohne Sprecher"
+
+#. teny-key: off
+msgctxt "#32264"
+msgid "Off"
+msgstr "Aus"
+
+#. teny-key: offers.refresh
+msgctxt "#32265"
+msgid "Section catalogues"
+msgstr "Bereichskataloge"
+
+#. teny-key: offline
+msgctxt "#32266"
+msgid "Offline"
+msgstr "Offline"
+
+#. teny-key: on
+msgctxt "#32267"
+msgid "On"
+msgstr "Ein"
+
+#. teny-key: only_selected
+msgctxt "#32268"
+msgid "Show only selected"
+msgstr "Nur ausgewählte Kategorien anzeigen"
+
+#. teny-key: open_kodi
+msgctxt "#32269"
+msgid "Open update"
+msgstr "Update öffnen"
+
+#. teny-key: original_video_gain
+msgctxt "#32270"
+msgid "Original video audio volume"
+msgstr "Lautstärke des ursprünglichen Videotons"
+
+#. teny-key: package
+msgctxt "#32271"
+msgid "Package music"
+msgstr "Musik des Werks"
+
+#. teny-key: package_voice
+msgctxt "#32272"
+msgid "Package narration"
+msgstr "Sprecheraufnahme des Werks"
+
+#. teny-key: password
+msgctxt "#32273"
+msgid "Password"
+msgstr "Passwort"
+
+#. teny-key: pause
+msgctxt "#32274"
+msgid "Pause"
+msgstr "Pause"
+
+#. teny-key: pin
+msgctxt "#32275"
+msgid "Settings PIN"
+msgstr "Einstellungs-PIN"
+
+#. teny-key: pin_enter
+msgctxt "#32276"
+msgid "Enter PIN"
+msgstr "PIN eingeben"
+
+#. teny-key: pin_incorrect
+msgctxt "#32277"
+msgid "Incorrect PIN"
+msgstr "Falsche PIN"
+
+#. teny-key: pin_mismatch
+msgctxt "#32278"
+msgid "The PIN entries do not match"
+msgstr "Die eingegebenen PINs stimmen nicht überein"
+
+#. teny-key: plain_text
+msgctxt "#32279"
+msgid "Plain text"
+msgstr "Einfacher Text"
+
+#. teny-key: play
+msgctxt "#32280"
+msgid "Play"
+msgstr "Abspielen"
+
+#. teny-key: policy.invalid_pin
+msgctxt "#32281"
+msgid "The PIN must contain 4 to 8 digits"
+msgstr "Die PIN muss 4 bis 8 Ziffern enthalten"
+
+#. teny-key: policy.pin_cooldown
+msgctxt "#32282"
+msgid "Too many attempts. Wait before trying again."
+msgstr "Zu viele Versuche. Warte vor dem nächsten Versuch."
+
+#. teny-key: policy.pin_required
+msgctxt "#32283"
+msgid "Enter the PIN to change settings"
+msgstr "Gib die PIN ein, um Einstellungen zu ändern"
+
+#. teny-key: policy.reserved_recovery_pin
+msgctxt "#32284"
+msgid "This PIN is reserved for recovery. Choose another."
+msgstr "Diese PIN ist für die Wiederherstellung reserviert. Wähle eine andere."
+
+#. teny-key: port
+msgctxt "#32285"
+msgid "Port"
+msgstr "Port"
+
+#. teny-key: position
+msgctxt "#32286"
+msgid "Position"
+msgstr "Position"
+
+#. teny-key: prepare_update
+msgctxt "#32287"
+msgid "Prepare update"
+msgstr "Update vorbereiten"
+
+#. teny-key: preparing
+msgctxt "#32288"
+msgid "Preparing…"
+msgstr "Wird vorbereitet…"
+
+#. teny-key: previous
+msgctxt "#32289"
+msgid "Previous"
+msgstr "Zurück"
+
+#. teny-key: previous_page
+msgctxt "#32290"
+msgid "Previous page"
+msgstr "Vorherige Seite"
+
+#. teny-key: projector_hum
+msgctxt "#32291"
+msgid "Projector hum"
+msgstr "Projektorbrummen"
+
+#. teny-key: protect_favorites
+msgctxt "#32292"
+msgid "Protect favourites during cleanup"
+msgstr "Favoriten beim Bereinigen schützen"
+
+#. teny-key: q
+msgctxt "#32293"
+msgid "Search"
+msgstr "Suchen"
+
+#. teny-key: radio
+msgctxt "#32294"
+msgid "Radio"
+msgstr "Radio"
+
+#. teny-key: rain
+msgctxt "#32295"
+msgid "Rain"
+msgstr "Regen"
+
+#. teny-key: read_folder
+msgctxt "#32296"
+msgid "Read folder"
+msgstr "Leseordner"
+
+#. teny-key: ready
+msgctxt "#32297"
+msgid "Ready"
+msgstr "Bereit"
+
+#. teny-key: rear
+msgctxt "#32298"
+msgid "Rear light"
+msgstr "Licht von hinten"
+
+#. teny-key: recovery
+msgctxt "#32299"
+msgid "Forgot PIN?"
+msgstr "PIN vergessen?"
+
+#. teny-key: refresh
+msgctxt "#32300"
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+#. teny-key: refresh_catalogue
+msgctxt "#32301"
+msgid "Refresh catalogue"
+msgstr "Katalog aktualisieren"
+
+#. teny-key: rehearse
+msgctxt "#32302"
+msgid "Rehearse"
+msgstr "Proben"
+
+#. teny-key: remote
+msgctxt "#32303"
+msgid "In catalogue"
+msgstr "Im Katalog"
+
+#. teny-key: repeat_unit
+msgctxt "#32304"
+msgid "Repeat action"
+msgstr "Aktion wiederholen"
+
+#. teny-key: reset
+msgctxt "#32305"
+msgid "Reset filters"
+msgstr "Filter zurücksetzen"
+
+#. teny-key: restart
+msgctxt "#32306"
+msgid "Start over"
+msgstr "Von vorn beginnen"
+
+#. teny-key: resume_prompt
+msgctxt "#32307"
+msgid "Offer to resume"
+msgstr "Fortsetzen anbieten"
+
+#. teny-key: resume_question
+msgctxt "#32308"
+msgid "Resume from the saved position?"
+msgstr "An der gespeicherten Position fortsetzen?"
+
+#. teny-key: retry
+msgctxt "#32309"
+msgid "Retry"
+msgstr "Erneut versuchen"
+
+#. teny-key: running
+msgctxt "#32310"
+msgid "Running"
+msgstr "Wird ausgeführt"
+
+#. teny-key: same_focus
+msgctxt "#32311"
+msgid "Return"
+msgstr "Zurückkehren"
+
+#. teny-key: save_folder
+msgctxt "#32312"
+msgid "Save folder"
+msgstr "Speicherordner"
+
+#. teny-key: saved
+msgctxt "#32313"
+msgid "Saved"
+msgstr "Gespeichert"
+
+#. teny-key: saved_budget
+msgctxt "#32314"
+msgid "Saved content limit (internal storage)"
+msgstr "Limit gespeicherter Inhalte (interner Speicher)"
+
+#. teny-key: search
+msgctxt "#32315"
+msgid "Search"
+msgstr "Suchen"
+
+#. teny-key: search_scope
+msgctxt "#32316"
+msgid "Search in"
+msgstr "Suchen in"
+
+#. teny-key: section_menu
+msgctxt "#32317"
+msgid "Section menu"
+msgstr "Bereichsmenü"
+
+#. teny-key: settings
+msgctxt "#32318"
+msgid "Settings"
+msgstr "Einstellungen"
+
+#. teny-key: show
+msgctxt "#32319"
+msgid "Playback"
+msgstr "Wiedergabe"
+
+#. teny-key: show_on_home
+msgctxt "#32320"
+msgid "Show updates on Home"
+msgstr "Updates auf der Startseite anzeigen"
+
+#. teny-key: shows
+msgctxt "#32321"
+msgid "Performances"
+msgstr "Aufführungen"
+
+#. teny-key: slides
+msgctxt "#32322"
+msgid "Slides"
+msgstr "Dias"
+
+#. teny-key: slides_description
+msgctxt "#32323"
+msgid "Images and slide collections"
+msgstr "Bilder und Diasammlungen"
+
+#. teny-key: socks5
+msgctxt "#32324"
+msgid "SOCKS5"
+msgstr "SOCKS5"
+
+#. teny-key: sort
+msgctxt "#32325"
+msgid "Sort"
+msgstr "Sortierung"
+
+#. teny-key: sort_title
+msgctxt "#32326"
+msgid "By title"
+msgstr "Nach Titel"
+
+#. teny-key: sort_year_asc
+msgctxt "#32327"
+msgid "Oldest first"
+msgstr "Älteste zuerst"
+
+#. teny-key: sort_year_desc
+msgctxt "#32328"
+msgid "Newest first"
+msgstr "Neueste zuerst"
+
+#. teny-key: sound
+msgctxt "#32329"
+msgid "Sound"
+msgstr "Ton"
+
+#. teny-key: sound_archive
+msgctxt "#32330"
+msgid "Archive recording"
+msgstr "Archivaufnahme"
+
+#. teny-key: sound_authored
+msgctxt "#32331"
+msgid "Authored narration"
+msgstr "Vertonung durch Autoren"
+
+#. teny-key: sound_machine
+msgctxt "#32332"
+msgid "Machine narration"
+msgstr "Maschinelle Vertonung"
+
+#. teny-key: sound_reviewed_synthesis
+msgctxt "#32333"
+msgid "Reviewed synthesis"
+msgstr "Geprüfte Sprachsynthese"
+
+#. teny-key: sound_types
+msgctxt "#32334"
+msgid "Narration types"
+msgstr "Vertonungsarten"
+
+#. teny-key: sound_unknown
+msgctxt "#32335"
+msgid "Recording with unspecified origin"
+msgstr "Aufnahme unbekannter Herkunft"
+
+#. teny-key: source
+msgctxt "#32336"
+msgid "Archive"
+msgstr "Archiv"
+
+#. teny-key: source.live_not_finite
+msgctxt "#32337"
+msgid "A live broadcast cannot be saved as a complete offline copy"
+msgstr "Eine Live-Übertragung kann nicht als vollständige Offline-Kopie gespeichert werden"
+
+#. teny-key: stop
+msgctxt "#32338"
+msgid "Stop"
+msgstr "Stoppen"
+
+#. teny-key: storage
+msgctxt "#32339"
+msgid "Storage"
+msgstr "Speicher"
+
+#. teny-key: storage.corrupt_asset
+msgctxt "#32340"
+msgid "A saved file is damaged. Download the copy again"
+msgstr "Eine gespeicherte Datei ist beschädigt. Lade die Kopie erneut herunter"
+
+#. teny-key: storage.delete
+msgctxt "#32341"
+msgid "Deleting copy"
+msgstr "Kopie wird gelöscht"
+
+#. teny-key: storage.disconnected
+msgctxt "#32342"
+msgid "Connect the selected storage and try again"
+msgstr "Verbinde den ausgewählten Speicher und versuche es erneut"
+
+#. teny-key: storage.no_space
+msgctxt "#32343"
+msgid "Storage is full"
+msgstr "Der Speicher ist voll"
+
+#. teny-key: storage.offline_incomplete
+msgctxt "#32344"
+msgid "The copy is not fully saved yet"
+msgstr "Die Kopie ist noch nicht vollständig gespeichert"
+
+#. teny-key: storage.protected_quota
+msgctxt "#32345"
+msgid "The limit is below protected data. Remove selected saved copies or voices first"
+msgstr "Das Limit liegt unter der Größe der geschützten Daten. Entferne zuerst ausgewählte gespeicherte Kopien oder Stimmen"
+
+#. teny-key: storage.quota
+msgctxt "#32346"
+msgid "Storage limit reached"
+msgstr "Speicherlimit erreicht"
+
+#. teny-key: storage.wrong_scope
+msgctxt "#32347"
+msgid "The copy belongs to another source"
+msgstr "Die Kopie gehört zu einer anderen Quelle"
+
+#. teny-key: storage.wrong_volume
+msgctxt "#32348"
+msgid "A different drive is connected. Reconnect the drive used for this copy"
+msgstr "Ein anderes Laufwerk ist verbunden. Verbinde das für diese Kopie verwendete Laufwerk erneut"
+
+#. teny-key: stream
+msgctxt "#32349"
+msgid "Custom stream"
+msgstr "Eigener Stream"
+
+#. teny-key: stream_url
+msgctxt "#32350"
+msgid "Station or stream URL"
+msgstr "Adresse des Senders oder Streams"
+
+#. teny-key: system
+msgctxt "#32351"
+msgid "Follow Kodi"
+msgstr "Kodi folgen"
+
+#. teny-key: temp_budget
+msgctxt "#32352"
+msgid "Temporary storage limit"
+msgstr "Limit für temporäre Kopien"
+
+#. teny-key: text
+msgctxt "#32353"
+msgid "Captions"
+msgstr "Untertitel"
+
+#. teny-key: text.font_format
+msgctxt "#32354"
+msgid "A TTF or OTF font is required"
+msgstr "Eine TTF- oder OTF-Schrift ist erforderlich"
+
+#. teny-key: text.font_invalid
+msgctxt "#32355"
+msgid "Cannot read the package font"
+msgstr "Die Schrift des Pakets kann nicht gelesen werden"
+
+#. teny-key: text.font_metrics
+msgctxt "#32356"
+msgid "The font has invalid metrics"
+msgstr "Die Schriftmetriken sind ungültig"
+
+#. teny-key: text.font_raster
+msgctxt "#32357"
+msgid "Cannot render the font glyphs"
+msgstr "Die Schriftzeichen können nicht gezeichnet werden"
+
+#. teny-key: text.font_shape
+msgctxt "#32358"
+msgid "Cannot shape text with this font"
+msgstr "Der Text kann mit dieser Schrift nicht gesetzt werden"
+
+#. teny-key: text.font_surface_budget
+msgctxt "#32359"
+msgid "The font does not fit the text area at this size"
+msgstr "Die Schrift passt bei dieser Größe nicht in den Textbereich"
+
+#. teny-key: text.grapheme_too_wide
+msgctxt "#32360"
+msgid "A font glyph is wider than the text area"
+msgstr "Ein Schriftzeichen ist breiter als der Textbereich"
+
+#. teny-key: text.invalid_enabled
+msgctxt "#32361"
+msgid "Invalid caption state"
+msgstr "Ungültiger Untertitelzustand"
+
+#. teny-key: text.invalid_font
+msgctxt "#32362"
+msgid "Choose the package or standard font"
+msgstr "Wähle die Schrift des Pakets oder die Standardschrift"
+
+#. teny-key: text.invalid_language
+msgctxt "#32363"
+msgid "Cannot select the text language"
+msgstr "Die Textsprache kann nicht ausgewählt werden"
+
+#. teny-key: text.invalid_page
+msgctxt "#32364"
+msgid "Cannot select this text page"
+msgstr "Diese Textseite kann nicht ausgewählt werden"
+
+#. teny-key: text.invalid_size
+msgctxt "#32365"
+msgid "Choose an available text size"
+msgstr "Wähle eine verfügbare Textgröße aus"
+
+#. teny-key: text.invalid_unicode
+msgctxt "#32366"
+msgid "The text contains an invalid Unicode sequence"
+msgstr "Der Text enthält eine ungültige Unicode-Sequenz"
+
+#. teny-key: text.missing_glyph
+msgctxt "#32367"
+msgid "A character is missing from both the package and standard fonts"
+msgstr "Ein Zeichen fehlt sowohl in der Paketschrift als auch in der Standardschrift"
+
+#. teny-key: text_enabled
+msgctxt "#32368"
+msgid "Show captions"
+msgstr "Untertitel anzeigen"
+
+#. teny-key: text_font
+msgctxt "#32369"
+msgid "Text font"
+msgstr "Textschrift"
+
+#. teny-key: text_initials
+msgctxt "#32370"
+msgid "Illustrated initials"
+msgstr "Illustrierte Initialen"
+
+#. teny-key: text_language
+msgctxt "#32371"
+msgid "Text language"
+msgstr "Textsprache"
+
+#. teny-key: text_page_help
+msgctxt "#32372"
+msgid "← → Pages · OK Menu · Back Close"
+msgstr "← → Seiten · OK Menü · Zurück Schließen"
+
+#. teny-key: text_size
+msgctxt "#32373"
+msgid "Text size"
+msgstr "Textgröße"
+
+#. teny-key: theatre
+msgctxt "#32374"
+msgid "Shadow theatre"
+msgstr "Schattentheater"
+
+#. teny-key: theatre_description
+msgctxt "#32375"
+msgid "Performances, lighting and narration"
+msgstr "Aufführungen, Beleuchtung und Sprecheraufnahmen"
+
+#. teny-key: theatrical_style
+msgctxt "#32376"
+msgid "Theatrical"
+msgstr "Theatralisch"
+
+#. teny-key: theme
+msgctxt "#32377"
+msgid "Viewer theme"
+msgstr "Farbschema"
+
+#. teny-key: theme_auto
+msgctxt "#32378"
+msgid "Follow Kodi"
+msgstr "Kodi folgen"
+
+#. teny-key: tools
+msgctxt "#32379"
+msgid "Tools"
+msgstr "Werkzeuge"
+
+#. teny-key: topic
+msgctxt "#32380"
+msgid "Topic"
+msgstr "Kategorie"
+
+#. teny-key: topic_adults
+msgctxt "#32381"
+msgid "For adults"
+msgstr "Für Erwachsene"
+
+#. teny-key: topic_arts
+msgctxt "#32382"
+msgid "Culture and arts"
+msgstr "Kultur und Kunst"
+
+#. teny-key: topic_fairy-tales
+msgctxt "#32383"
+msgid "Fairy tales"
+msgstr "Märchen"
+
+#. teny-key: topic_history
+msgctxt "#32384"
+msgid "History"
+msgstr "Geschichte"
+
+#. teny-key: topic_learning
+msgctxt "#32385"
+msgid "Learning"
+msgstr "Lernen"
+
+#. teny-key: topic_literature
+msgctxt "#32386"
+msgid "Literature"
+msgstr "Literatur"
+
+#. teny-key: topic_nature
+msgctxt "#32387"
+msgid "Nature and animals"
+msgstr "Natur und Tiere"
+
+#. teny-key: topic_poetry
+msgctxt "#32388"
+msgid "Poetry and fables"
+msgstr "Gedichte und Fabeln"
+
+#. teny-key: topic_prose
+msgctxt "#32389"
+msgid "Stories and novellas"
+msgstr "Erzählungen und Novellen"
+
+#. teny-key: topic_winter
+msgctxt "#32390"
+msgid "Winter and holidays"
+msgstr "Winter und Feiertage"
+
+#. teny-key: transport.offline
+msgctxt "#32391"
+msgid "Offline. Open a saved copy"
+msgstr "Offline. Öffne eine gespeicherte Kopie"
+
+#. teny-key: transport.scope_changed
+msgctxt "#32392"
+msgid "The source changed. Try again"
+msgstr "Die Quelle wurde geändert. Versuche es erneut"
+
+#. teny-key: ui.invalid_route
+msgctxt "#32393"
+msgid "This section is unavailable. Reopen the add-on."
+msgstr "Dieser Bereich ist nicht verfügbar. Öffne das Addon erneut."
+
+#. teny-key: unfavorite
+msgctxt "#32394"
+msgid "Remove favourite"
+msgstr "Aus Favoriten entfernen"
+
+#. teny-key: unknown_year
+msgctxt "#32395"
+msgid "year unknown"
+msgstr "Jahr unbekannt"
+
+#. teny-key: update_available
+msgctxt "#32396"
+msgid "An update is available"
+msgstr "Ein Update ist verfügbar"
+
+#. teny-key: update_current
+msgctxt "#32397"
+msgid "Installed version and available updates"
+msgstr "Installierte Version und verfügbare Updates"
+
+#. teny-key: update_interval
+msgctxt "#32398"
+msgid "Check interval"
+msgstr "Prüfintervall"
+
+#. teny-key: update_mode
+msgctxt "#32399"
+msgid "When an update is available"
+msgstr "Wenn ein Update verfügbar ist"
+
+#. teny-key: update_policy
+msgctxt "#32400"
+msgid "Kodi installs updates"
+msgstr "Kodi installiert Updates"
+
+#. teny-key: update_policy_details
+msgctxt "#32401"
+msgid "Kodi installs updates. To confirm each installation, disable this add-on’s automatic updates in Kodi."
+msgstr "Kodi installiert Updates. Um jede Installation zu bestätigen, deaktiviere automatische Updates für dieses Addon in Kodi."
+
+#. teny-key: update_prepared
+msgctxt "#32402"
+msgid "Update packages are ready for Kodi"
+msgstr "Die Update-Pakete sind für Kodi bereit"
+
+#. teny-key: updates
+msgctxt "#32403"
+msgid "Updates"
+msgstr "Updates"
+
+#. teny-key: updates.check
+msgctxt "#32404"
+msgid "Checking for updates"
+msgstr "Suche nach Updates"
+
+#. teny-key: updates.prepare
+msgctxt "#32405"
+msgid "Preparing an update"
+msgstr "Update wird vorbereitet"
+
+#. teny-key: user-source
+msgctxt "#32406"
+msgid "Source file"
+msgstr "Quelldatei"
+
+#. teny-key: username
+msgctxt "#32407"
+msgid "Username"
+msgstr "Benutzername"
+
+#. teny-key: view_hands
+msgctxt "#32408"
+msgid "Hand view"
+msgstr "Handansicht"
+
+#. teny-key: view_shadow
+msgctxt "#32409"
+msgid "Watch"
+msgstr "Ansehen"
+
+#. teny-key: viewable
+msgctxt "#32410"
+msgid "Viewed frames cached"
+msgstr "Gesehene Bilder im Cache"
+
+#. teny-key: viewer_control
+msgctxt "#32411"
+msgid "Playback controls"
+msgstr "Wiedergabesteuerung"
+
+#. teny-key: viewer_stopped
+msgctxt "#32412"
+msgid "Stopped"
+msgstr "Gestoppt"
+
+#. teny-key: voice
+msgctxt "#32413"
+msgid "Voice"
+msgstr "Stimme"
+
+#. teny-key: voice.complete
+msgctxt "#32414"
+msgid "Saving narration"
+msgstr "Sprecheraufnahme wird gespeichert"
+
+#. teny-key: voice.not_available
+msgctxt "#32415"
+msgid "The selected narration is unavailable for this version"
+msgstr "Die ausgewählte Sprecheraufnahme ist für diese Version nicht verfügbar"
+
+#. teny-key: voice_gain
+msgctxt "#32416"
+msgid "Voice volume"
+msgstr "Sprachlautstärke"
+
+#. teny-key: voice_language
+msgctxt "#32417"
+msgid "Speech language"
+msgstr "Sprache der Sprecheraufnahme"
+
+#. teny-key: voice_variant
+msgctxt "#32418"
+msgid "Recording variant"
+msgstr "Aufnahmevariante"
+
+#. teny-key: warm_style
+msgctxt "#32419"
+msgid "Warm"
+msgstr "Warm"
+
+#. teny-key: white
+msgctxt "#32420"
+msgid "White field"
+msgstr "Weißes Feld"
+
+#. teny-key: white_style
+msgctxt "#32421"
+msgid "White"
+msgstr "Weiß"
+
+#. teny-key: with_sound
+msgctxt "#32422"
+msgid "With narration"
+msgstr "Mit Sprecher"
+
+#. teny-key: year
+msgctxt "#32423"
+msgid "Year"
+msgstr "Jahr"
+
+#. teny-key: error.access
+msgctxt "#32424"
+msgid "This action is blocked by the current access settings."
+msgstr "Diese Aktion ist mit den aktuellen Zugriffseinstellungen gesperrt."
+
+#. teny-key: error.catalog
+msgctxt "#32425"
+msgid "The catalogue or material could not be read. Refresh the catalogue and try again."
+msgstr "Der Katalog oder der Inhalt konnte nicht gelesen werden. Aktualisieren Sie den Katalog und versuchen Sie es erneut."
+
+#. teny-key: error.format
+msgctxt "#32426"
+msgid "The file or package is damaged or uses an unsupported format."
+msgstr "Die Datei oder das Paket ist beschädigt oder verwendet ein nicht unterstütztes Format."
+
+#. teny-key: error.job
+msgctxt "#32427"
+msgid "The task could not be completed. Try again."
+msgstr "Die Aufgabe konnte nicht abgeschlossen werden. Versuchen Sie es erneut."
+
+#. teny-key: error.media
+msgctxt "#32428"
+msgid "The media could not be prepared or played. Check its files and sound settings."
+msgstr "Der Inhalt konnte nicht vorbereitet oder wiedergegeben werden. Prüfen Sie die Dateien und Toneinstellungen."
+
+#. teny-key: error.network
+msgctxt "#32429"
+msgid "The data could not be received. Check the connection and network settings."
+msgstr "Die Daten konnten nicht empfangen werden. Prüfen Sie die Verbindung und Netzwerkeinstellungen."
+
+#. teny-key: error.news
+msgctxt "#32430"
+msgid "The news could not be refreshed. Previously saved news remain available."
+msgstr "Die Nachrichten konnten nicht aktualisiert werden. Gespeicherte Nachrichten bleiben verfügbar."
+
+#. teny-key: error.operation
+msgctxt "#32431"
+msgid "The action could not be completed. Try again."
+msgstr "Die Aktion konnte nicht ausgeführt werden. Versuchen Sie es erneut."
+
+#. teny-key: error.service
+msgctxt "#32432"
+msgid "The addon service is unavailable. Reopen the addon and try again."
+msgstr "Der Dienst des Addons ist nicht verfügbar. Öffnen Sie das Addon erneut und versuchen Sie es noch einmal."
+
+#. teny-key: error.source
+msgctxt "#32433"
+msgid "The selected source is unavailable. Reconnect its storage or refresh the catalogue."
+msgstr "Die gewählte Quelle ist nicht verfügbar. Verbinden Sie den Datenträger erneut oder aktualisieren Sie den Katalog."
+
+#. teny-key: error.storage
+msgctxt "#32434"
+msgid "The selected storage could not be read or changed. Check its connection, available space and access permissions."
+msgstr "Der gewählte Speicher konnte nicht gelesen oder geändert werden. Prüfen Sie die Verbindung, den freien Speicherplatz und die Zugriffsrechte."
+
+#. teny-key: error.text
+msgctxt "#32435"
+msgid "The text or font could not be prepared. Try the standard font or another text language."
+msgstr "Der Text oder die Schrift konnte nicht vorbereitet werden. Versuchen Sie die Standardschrift oder eine andere Textsprache."
+
+#. teny-key: error.update
+msgctxt "#32436"
+msgid "The update could not be checked or prepared. Try again in Updates."
+msgstr "Das Update konnte nicht geprüft oder vorbereitet werden. Versuchen Sie es unter Updates erneut."
+
+#. teny-key: error.voice
+msgctxt "#32437"
+msgid "The selected voice could not be used. Check its language, compatibility and downloaded files."
+msgstr "Die gewählte Sprachaufnahme konnte nicht verwendet werden. Prüfen Sie die Sprache, Kompatibilität und heruntergeladenen Dateien."
+
+#. teny-key: storage.permission
+msgctxt "#32438"
+msgid "Access to the selected folder was denied. Check its permissions or choose another folder."
+msgstr "Der Zugriff auf den gewählten Ordner wurde verweigert. Prüfen Sie die Berechtigungen oder wählen Sie einen anderen Ordner."
+
+#. teny-key: policy.denied
+msgctxt "#32439"
+msgid "This material is blocked by the current access settings."
+msgstr "Dieser Inhalt ist mit den aktuellen Zugriffseinstellungen gesperrt."
+
+#. teny-key: service.unavailable
+msgctxt "#32440"
+msgid "The addon service could not be started. Reopen the addon and try again."
+msgstr "Der Dienst des Addons konnte nicht gestartet werden. Öffnen Sie das Addon erneut und versuchen Sie es noch einmal."
+
+#. teny-key: job.cancelled
+msgctxt "#32441"
+msgid "The task was cancelled."
+msgstr "Die Aufgabe wurde abgebrochen."
+
+#. teny-key: queued
+msgctxt "#32442"
+msgid "Queued"
+msgstr "In der Warteschlange"
+
+#. teny-key: storage.audio_cache
+msgctxt "#32443"
+msgid "Clearing prepared audio"
+msgstr "Vorbereiteten Audiocache leeren"
+
+#. teny-key: network.configure
+msgctxt "#32444"
+msgid "Applying network settings"
+msgstr "Netzwerkeinstellungen anwenden"
+
+#. teny-key: project_site
+msgctxt "#32445"
+msgid "Project website"
+msgstr "Projektwebseite"
+
+#. teny-key: application_site
+msgctxt "#32446"
+msgid "Application website"
+msgstr "Webseite der Anwendung"
+
+#. teny-key: project_channel
+msgctxt "#32447"
+msgid "Project channel"
+msgstr "Projektkanal"
+
+#. teny-key: sources
+msgctxt "#32448"
+msgid "Material sources"
+msgstr "Quellen der Inhalte"
+
+#. teny-key: licenses
+msgctxt "#32449"
+msgid "Licences and notices"
+msgstr "Lizenzen und Hinweise"
+
+#. teny-key: license
+msgctxt "#32450"
+msgid "Licence"
+msgstr "Lizenz"
+
+#. teny-key: contact
+msgctxt "#32451"
+msgid "Contact"
+msgstr "Kontakt"
+
+#. teny-key: code_license
+msgctxt "#32452"
+msgid "Addon code licence"
+msgstr "Lizenz des Addon-Codes"
+
+#. teny-key: catalogue_notice
+msgctxt "#32453"
+msgid "The catalogue includes reference records; not every record has a digitized copy. Author-created presentations are identified separately."
+msgstr "Der Katalog enthält Referenzeinträge; nicht zu jedem Eintrag ist eine digitalisierte Kopie vorhanden. Von Autoren erstellte Präsentationen sind gesondert gekennzeichnet."
+
+#. teny-key: editions_reference_only
+msgctxt "#32454"
+msgid "Reference information about editions; no separate viewing catalogue."
+msgstr "Referenzinformationen zu Ausgaben; kein gesonderter Wiedergabekatalog."
+
+#. teny-key: qr_code
+msgctxt "#32455"
+msgid "QR code"
+msgstr "QR-Code"
+
+#. teny-key: voice_recording_missing
+msgctxt "#32456"
+msgid "A ready recording is missing for some text."
+msgstr "Für einen Teil des Textes fehlt eine fertige Aufnahme."
+
+#. teny-key: voice_auto_download
+msgctxt "#32457"
+msgid "Download complete recordings automatically"
+msgstr "Vollständige Aufnahmen automatisch herunterladen"
+
+#. teny-key: voice_import
+msgctxt "#32458"
+msgid "Import a recording package"
+msgstr "Aufnahmepaket importieren"
+
+#. teny-key: voice_remove
+msgctxt "#32459"
+msgid "Delete recording"
+msgstr "Aufnahme löschen"
+
+#. teny-key: voice.import
+msgctxt "#32460"
+msgid "Saving recording"
+msgstr "Aufnahme wird gespeichert"
+
+#. teny-key: voice.remove
+msgctxt "#32461"
+msgid "Deleting recording"
+msgstr "Aufnahme wird gelöscht"
+
+#. teny-key: voice.wrong_package
+msgctxt "#32462"
+msgid "This file is not a recording package."
+msgstr "Diese Datei ist kein Aufnahmepaket."
+
+#. teny-key: configure_storage
+msgctxt "#32463"
+msgid "Configure storage"
+msgstr "Speicher konfigurieren"
+
+#. teny-key: storage.select
+msgctxt "#32464"
+msgid "Selecting storage"
+msgstr "Speicher auswählen"
+
+#. teny-key: save_internal
+msgctxt "#32465"
+msgid "Save to internal storage"
+msgstr "Im internen Speicher speichern"
+
+#. teny-key: save_internal_confirm
+msgctxt "#32466"
+msgid "Retry this download in Kodi internal storage? Its storage limit applies. The selected external folder and its files are kept."
+msgstr "Diesen Download im internen Speicher von Kodi mit dessen Limit wiederholen? Der gewählte externe Ordner und seine Dateien bleiben erhalten."
+
+#. teny-key: discard_download
+msgctxt "#32467"
+msgid "Remove unfinished download"
+msgstr "Unvollständigen Download entfernen"
+
+#. teny-key: discard_download_confirm
+msgctxt "#32468"
+msgid "Remove only the unfinished files of this download? Saved works and your original files are kept."
+msgstr "Nur die unvollständigen Dateien dieses Downloads entfernen? Gespeicherte Werke und Ihre Originaldateien bleiben erhalten."
+
+#. teny-key: storage.discard
+msgctxt "#32469"
+msgid "Removing unfinished download"
+msgstr "Unvollständigen Download entfernen"
+
+#. teny-key: notice_new
+msgctxt "#32470"
+msgid "New"
+msgstr "Neu"
+
+#. teny-key: notice_new_version
+msgctxt "#32471"
+msgid "New version"
+msgstr "Neue Version"
+
+#. teny-key: notice_updated
+msgctxt "#32472"
+msgid "Updated"
+msgstr "Aktualisiert"
+
+#. teny-key: update_work
+msgctxt "#32473"
+msgid "Update this work"
+msgstr "Dieses Werk aktualisieren"
+
+#. teny-key: auto_update_installed
+msgctxt "#32474"
+msgid "Automatically update installed productions"
+msgstr "Installierte Aufführungen automatisch aktualisieren"
+
+#. teny-key: catalog.update_disabled
+msgctxt "#32475"
+msgid "Automatic updates are turned off. This download can be completed manually."
+msgstr "Automatische Updates sind deaktiviert. Dieser Download kann manuell abgeschlossen werden."
+
+#. teny-key: series
+msgctxt "#32476"
+msgid "Collections"
+msgstr "Sammlungen"
+
+#. teny-key: collection_parts
+msgctxt "#32477"
+msgid "Parts of this collection"
+msgstr "Teile dieser Sammlung"
+
+#. teny-key: collection_next
+msgctxt "#32478"
+msgid "Next part"
+msgstr "Nächster Teil"
+
+#. teny-key: collection_end
+msgctxt "#32479"
+msgid "End of collection"
+msgstr "Ende der Sammlung"
+
+#. teny-key: collection_counts
+msgctxt "#32480"
+msgid "Ready: {ready} · Available: {available} · Total: {total}"
+msgstr "Bereit: {ready} · Verfügbar: {available} · Gesamt: {total}"
+
+#. teny-key: collection_conflict
+msgctxt "#32481"
+msgid "Collection order is inconsistent"
+msgstr "Die Reihenfolge der Sammlung ist widersprüchlich"
+
+#. teny-key: format.invalid_collection
+msgctxt "#32482"
+msgid "Invalid collection metadata"
+msgstr "Ungültige Sammlungsdaten"
