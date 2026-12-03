@@ -54,6 +54,8 @@ def metadata(addon,summary,platforms=SUPPORTED):
     ET.SubElement(ext,'description',lang='ru_RU').text='Диафильмы, слайды, театр теней и тени руками.'
     ET.SubElement(ext,'platform').text=platforms
     ET.SubElement(ext,'license').text='MIT'
+    if addon.get('id')=='script.teny.svet':
+        ET.SubElement(ET.SubElement(ext,'assets'),'icon').text='icon.png'
 
 def manifest(ident,version,python_api=None,module_version=None,desktop=False,platforms=SUPPORTED):
     names={'script.teny.svet':'Тени и свет','service.teny.svet':'Тени и свет: служба',
@@ -69,6 +71,7 @@ def manifest(ident,version,python_api=None,module_version=None,desktop=False,pla
     if ident=='script.teny.svet':
         plugin=ET.SubElement(addon,'extension',point='xbmc.python.pluginsource',library='browser.py');ET.SubElement(plugin,'provides').text='video image'
         ext=ET.SubElement(addon,'extension',point='xbmc.python.script',library='default.py');ET.SubElement(ext,'provides').text='executable'
+        ET.SubElement(addon,'extension',point='xbmc.service',library='settings_service.py',start='startup')
     elif ident=='script.module.teny.codecs':ET.SubElement(addon,'extension',point='xbmc.python.module',library='lib')
     else:ET.SubElement(addon,'extension',point='xbmc.service',library='bootstrap.py' if ident=='service.teny.gateway' else 'service.py',start='startup')
     metadata(addon,names[ident],platforms)
@@ -258,6 +261,9 @@ def build(args):
                 'portable_fonts_allowed':True,'signing':{'developer_id':'not-required-for-data-addon','authenticode':'not-required-for-data-addon'},
                 'publication_performed':False,'catalog_snapshot':str(args.catalog_snapshot.resolve()) if args.catalog_snapshot else None}
         (output/'release.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
+        if args.release:
+            from stage_site import prepare_input
+            prepare_input(output)
         print(json.dumps({'development':not args.release,'artifacts':len(manifests)+1,'bundled_archives':count,'output':str(output)},ensure_ascii=False))
     finally:shutil.rmtree(staging,ignore_errors=True)
 

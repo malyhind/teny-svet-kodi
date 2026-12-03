@@ -316,7 +316,7 @@ class Actor(Loading,TextFlow):
             archive=self.catalog.archive();require(archive,'catalog.missing')
             query=dict(params,limit=100000,offset=0);items=archive.query(query,self.policy)['items']
             return {field:sorted(set(text(i.get(field,'')) for i in items if i.get(field))) for field in ('year','author','artist','initial','source')}
-        if method=='settings.get':return {'values':dict((k,self.prefs.get(k)) for k in __import__('teny.database',fromlist=['DEFAULTS']).DEFAULTS),'language':self.prefs.get('ui_language'),'pin_protected':bool(self.prefs.get('pin')),'network_mode':self.network_config.get('network_mode','direct')}
+        if method=='settings.get':return {'values':dict((k,self.prefs.get(k)) for k in __import__('teny.database',fromlist=['DEFAULTS']).DEFAULTS),'language':self.prefs.get('ui_language'),'pin_protected':bool(self.prefs.get('pin')),'network_mode':self.network_config.get('network_mode','direct'),'online':self.network_config.get('online',True)}
         if method=='music.configure':
             self.policy.require_settings();config=music_selection(params.get('selection'))
             self.prefs.set('music_selection',config,params.get('content_key'));self.prefs.set('music_source',config['mode'],params.get('content_key'))
@@ -342,6 +342,9 @@ class Actor(Loading,TextFlow):
             return True
         if method=='settings.set':
             self.policy.require_settings();key=params['key'];value=params.get('value')
+            if key=='online':
+                require(isinstance(value,bool) and not params.get('content_key'),'network.invalid_setting')
+                return self.dispatch('network.configure',dict(self.network_config,online=value))
             if key in TEXT_KEYS:validate_text(key,value,reset=params.get('content_key') is not None)
             if key=='remote_keyboard_layout':require(value in ('auto','en','ru'),'keyboard.invalid_layouts')
             if key in ('temp_budget','saved_budget'):

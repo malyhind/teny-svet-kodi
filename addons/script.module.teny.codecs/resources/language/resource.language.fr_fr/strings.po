@@ -1938,3 +1938,53 @@ msgstr "L’ordre des parties est incohérent"
 msgctxt "#32482"
 msgid "Invalid collection metadata"
 msgstr "Métadonnées de collection invalides"
+
+#. teny-key: unlock_settings
+msgctxt "#32483"
+msgid "Unlock settings"
+msgstr "Déverrouiller les paramètres"
+
+#. teny-key: native_ru
+msgctxt "#32484"
+msgid "Русский"
+msgstr "Русский"
+
+#. teny-key: native_en
+msgctxt "#32485"
+msgid "English"
+msgstr "English"
+
+#. teny-key: native_es
+msgctxt "#32486"
+msgid "Español"
+msgstr "Español"
+
+#. teny-key: native_fr
+msgctxt "#32487"
+msgid "Français"
+msgstr "Français"
+
+#. teny-key: native_de
+msgctxt "#32488"
+msgid "Deutsch"
+msgstr "Deutsch"
+
+#. teny-key: online_access
+msgctxt "#32489"
+msgid "Allow online access"
+msgstr "Autoriser l’accès à Internet"
+
+#. teny-key: apply_filters
+msgctxt "#32490"
+msgid "Show results"
+msgstr "Afficher les résultats"
+
+#. teny-key: temp_budget_mib
+msgctxt "#32491"
+msgid "Temporary cache limit (MiB)"
+msgstr "Limite du cache temporaire (MiB)"
+
+#. teny-key: saved_budget_mib
+msgctxt "#32492"
+msgid "Downloaded content limit (MiB)"
+msgstr "Limite du contenu téléchargé (MiB)"

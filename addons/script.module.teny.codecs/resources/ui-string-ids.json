@@ -388,6 +388,16 @@
     "white": 32420,
     "white_style": 32421,
     "with_sound": 32422,
-    "year": 32423
+    "year": 32423,
+    "unlock_settings": 32483,
+    "native_ru": 32484,
+    "native_en": 32485,
+    "native_es": 32486,
+    "native_fr": 32487,
+    "native_de": 32488,
+    "online_access": 32489,
+    "apply_filters": 32490,
+    "temp_budget_mib": 32491,
+    "saved_budget_mib": 32492
   }
 }

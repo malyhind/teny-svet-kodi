@@ -11,7 +11,7 @@ import xbmcgui
 from .client import Client
 from .compat import Queue,Empty,translate_path,text,quote
 from .localization import Localizer,theme
-from .errors import TenyError
+from .errors import TenyError,require
 from . import error_ui
 from . import about
 from .navigation import Navigation,item_token,action_token,section_kind
@@ -911,6 +911,7 @@ class App(object):
         if kind in ('hands','lesson','figure'):options+=['view_hands','view_shadow','white']
         if kind in ('theatre','hands','lesson','figure'):options.append('light')
         if (self.state.get('current') or self.current_item).get('content_key'):options.append('copies')
+        if (self.state.get('current') or self.current_item).get('content_key'):options.append('card_actions')
         options+=['info','settings','exit_addon']
         def operation():return xbmcgui.Dialog().select(self.tr('more'),[self.tr(k) for k in options])
         index=self.modal('more',operation)
@@ -927,6 +928,7 @@ class App(object):
         elif key=='light':self.light_dialog()
         elif key=='info':self.info(self.state.get('current') or self.current_item)
         elif key=='copies':self.show_copies(self.state.get('current') or self.current_item,from_viewer=True)
+        elif key=='card_actions':self.modal('material',lambda:self.card_actions(self.state.get('current') or self.current_item))
         elif key=='settings':self.show_settings()
         elif key=='exit_addon':
             if self.native_ui:xbmc.executebuiltin('Dialog.Close(selectdialog,true)',True)
@@ -1007,6 +1009,10 @@ class App(object):
         index=xbmcgui.Dialog().select(heading,[self.tr(k) for k in options])
         if index<0:return
         key=options[index]
+        return self.card_action(key,item)
+
+    def card_action(self,key,item):
+        require(key in ('favorite','copies','info','download','update_work','collection_parts','voice','delete'),'ui.invalid_route')
         if key=='favorite' and item.get('content_key'):self.client.submit('favorites.toggle',{'content_key':item['content_key']})
         elif key=='copies' and item.get('content_key'):
             self.show_copies(item)
@@ -1163,26 +1169,53 @@ class App(object):
     def show_settings(self,section=None):
         def operation():
             if not self.authorize_settings():return
-            self.settings_cursors={};keys=['appearance','show','voice','catalog_settings','network','storage','access','news','about']
-            if section=='storage':
-                self.refresh_settings();self.storage_settings();return
-            while self.running:
-                self.refresh_settings();index=self.settings_select('settings',keys)
-                if index<0:return
-                key=keys[index]
-                if key=='appearance':self.appearance_settings()
-                elif key=='show':self.playback_settings()
-                elif key=='voice':self.voice_settings()
-                elif key=='catalog_settings':self.catalog_settings()
-                elif key=='network':self.network_settings()
-                elif key=='storage':self.storage_settings()
-                elif key=='access':self.access_settings()
-                elif key=='news':self.news_settings()
-                elif key=='about':self.about_settings()
+            from .native_settings import SettingsProjection
+            mirror=SettingsProjection(self.addon,self.client,xbmcgui.Window(10000))
+            mirror.refresh()
+            self.addon.openSettings()
         try:self.modal('settings',operation) if self.scene else operation()
         except Exception as error:self.error(error)
-        finally:self.client.sync('settings.close')
+        # The addon-ID settings monitor flushes OK before closing PIN access.
         if self.window and not self.scene and self.running and not self.refresh_main_appearance():self.render_current()
+
+    def native_setting_action(self,key):
+        from .settings_schema import ACCESS,CATEGORIES
+        allowed=set(row[1] for category,rows in CATEGORIES for row in rows if isinstance(row,tuple) and row[0]=='action')
+        require(key in allowed,'ui.invalid_route')
+        self.settings_cursors={};self.refresh_settings()
+        if key not in ('info','project_site','application_site','project_channel','sources','licenses','news'):
+            if not self.authorize_settings():return
+            xbmcgui.Window(10000).setProperty(ACCESS,'true')
+        if key=='unlock_settings':return
+        if key=='pin':
+            first=self.keyboard_text('pin',hidden=True)
+            if first is None:return
+            again=self.keyboard_text('pin',hidden=True)
+            if again is None:return
+            if first!=again:xbmcgui.Dialog().ok(self.tr('failed'),self.tr('pin_mismatch'));return
+            self.client.sync('pin.set',{'pin':first})
+        elif key=='keyboard_layouts':self.keyboard_settings()
+        elif key=='voice_import':self.import_voice_file(protected=True)
+        elif key=='saved_voice':self.saved_voice_settings()
+        elif key.startswith('catalog_'):self.catalog_kind_settings(key[len('catalog_'):])
+        elif key=='refresh_catalogue':self.client.submit('catalog.refresh',callback=self.loading_result)
+        elif key=='network':self.network_settings()
+        elif key in ('read_folder','save_folder'):self.choose_storage_folder(key)
+        elif key in ('cleanup','cleanup_covers'):
+            question='cleanup_covers_confirm' if key=='cleanup_covers' else 'cleanup_confirm'
+            if xbmcgui.Dialog().yesno(self.tr(key),self.tr(question)):
+                self.client.submit('storage.clear_covers' if key=='cleanup_covers' else 'storage.clear_temp',callback=self.loading_result)
+        elif key=='news':self.news_list()
+        elif key in ('check_update','prepare_update'):self.client.sync('updates.check' if key=='check_update' else 'updates.prepare')
+        elif key=='open_kodi':xbmc.executebuiltin('ActivateWindow(AddonBrowser,addons://user/all/)')
+        elif key in ('project_site','application_site','project_channel'):
+            row=next(row for row in about.load()['links'] if row.get('label_key')==key)
+            self.project_qr(row)
+        else:
+            data=about.load()
+            if key=='info':xbmcgui.Dialog().textviewer(self.tr('about'),about.overview(data,self.addon.getAddonInfo('version'),self.tr))
+            elif key=='sources':self.source_settings(data)
+            else:self.license_settings(data)
 
     def voice_settings(self):
         keys=['film','theatre','hands','voice_import','saved']
@@ -1554,7 +1587,13 @@ def main(argv=None):
     if not args:
         xbmc.executebuiltin('RunAddon(script.teny.svet)');return
     settings_only=args==['settings']
-    if not settings_only:raise TenyError('ui.invalid_route')
+    action=args[1] if len(args)==2 and args[0]=='setting' else None
+    if not settings_only and not action:raise TenyError('ui.invalid_route')
+    if action:
+        app=App()
+        try:app.start(native=True,operation=lambda:app.native_setting_action(action))
+        except Exception as error:app.error(error);app.client.close()
+        return
     if settings_only and ui_launch.request_settings():return
     app=App()
     try:app.start(settings_only=settings_only)

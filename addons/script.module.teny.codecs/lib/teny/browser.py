@@ -2,6 +2,7 @@
 """Kodi owns directory rendering and navigation; this module supplies its data."""
 from __future__ import absolute_import,division,unicode_literals
 import json
+import copy
 import os
 import sys
 import uuid
@@ -64,7 +65,41 @@ class Commands(App):
     """Use shared domain commands without creating a catalogue WindowXML."""
     def reload(self):
         self.nav.renew()
-        xbmc.executebuiltin('Container.Update('+location('section',self.query)+',replace)')
+        if not getattr(self,'defer_filters',False):xbmc.executebuiltin('Container.Update('+location('list',self.query)+',replace)')
+
+    def collection_filters(self):
+        """One optional filter form; apply once instead of reopening a menu."""
+        before=copy.deepcopy(self.query);base_before=copy.deepcopy(self.nav.current['base_query']);kind_before=self.kind;self.defer_filters=True
+        keys=['search_scope','collection','topic','initial','year','author','artist','source','sound_types','sort','reset']
+        selected=0
+        try:
+            while self.running:
+                labels=[self.tr('apply_filters')]
+                for key in keys:
+                    if key=='search_scope':value=self.tr(section_kind(self.query.get('kind')) or 'all')
+                    elif key=='collection':value=self.tr('kids' if self.query.get('collection')=='kids' else 'all_works')
+                    elif key=='reset':labels.append(self.tr(key));continue
+                    else:
+                        current=self.query.get(key)
+                        labels.append(self.filter_label(key,current) if current not in (None,'',[]) else self.tr(key)+': '+self.tr('all'))
+                        continue
+                    labels.append(self.tr(key)+': '+value)
+                choice=xbmcgui.Dialog().select(self.tr('filters'),labels,preselect=selected)
+                if choice<0:
+                    self.nav.current.update(query=before,base_query=base_before,kind=kind_before);return
+                selected=choice
+                if choice==0:
+                    self.defer_filters=False;self.reload();return
+                key=keys[choice-1]
+                if key=='search_scope':
+                    kinds=['','film','slides','theatre','hands'];current=section_kind(self.query.get('kind')) or ''
+                    index=xbmcgui.Dialog().select(self.tr(key),[self.tr(value or 'all') for value in kinds],preselect=kinds.index(current))
+                    if index<0:continue
+                    for name in ('kind','hand_type','series','series_namespace','series_label','offset'):self.query.pop(name,None)
+                    if kinds[index]:self.query['kind']=kinds[index]
+                    self.nav.current['kind']=kinds[index] or None
+                else:self.filter_dialog(key)
+        finally:self.defer_filters=False
 
     def show_updates(self):
         def operation():
@@ -135,7 +170,14 @@ class Browser(object):
             year=text(item.get('year') or '')
             if year.isdigit():info['year']=int(year)
             video_info(entry,info)
-            entry.addContextMenuItems([(self.tr('card_actions'),'RunPlugin('+location('item_actions',self.query,item)+')')])
+            actions=['favorite','download','copies','info']
+            if item.get('update_available'):actions.append('update_work')
+            if item.get('kind')!='slides':actions.append('voice')
+            if item.get('ownership') in ('managed-temp','managed-saved'):actions.append('delete')
+            context=[(self.tr(key),'RunPlugin('+location('item_command',self.query,item,command=key)+')') for key in actions]
+            context.extend([(self.tr('filters'),'RunPlugin('+location('filters',self.query)+')'),
+                            (self.tr('search'),'RunPlugin('+location('search',self.query)+')')])
+            entry.addContextMenuItems(context)
         self.rows.append((url,entry,folder))
     def command(self,key,route=None,query=None,**params):
         self.row(self.tr(key),location(route or key,self.query if query is None else query,**params))
@@ -168,13 +210,14 @@ class Browser(object):
         for kind in ['film','slides','theatre','hands']:
             self.row(self.tr(kind),location('section',{'kind':kind},entry='1'),True,art=self.ui.section_art(kind),description=self.tr(kind+'_description'))
         for view in ['continue','favorites','downloaded']:
-            self.row(self.tr(view),location('section',{'view':view}),True)
+            self.row(self.tr(view),location('list',{'view':view}),True)
+        self.command('files')
+        self.command('jobs')
         self.command('search')
         news=self.ui.client.sync('news.list')
         if self.ui.settings.get('news_on_home',True) and news.get('items'):
             unread=set(news.get('unread',[]))
             self.row(('● ' if unread else '')+self.tr('news'),location('news_page'),True,description=news['items'][0]['title'])
-        self.row(self.tr('tools'),location('services'),True)
         self.command('exit_addon','exit')
         self.finish(self.tr('home'))
     def enter_query(self):
@@ -200,14 +243,38 @@ class Browser(object):
                 query=dict(self.query,kind='figure' if value=='figure' else 'hands');query.pop('offset',None);query.pop('hand_type',None)
                 if value!='figure':query['hand_type']=value
                 self.row(self.tr(label),location('list',query),True,art=self.ui.section_art('hands'))
-        else:self.row(self.tr('continue' if view=='continue' else 'browse_selection'),location('list',self.query),True,art=self.ui.section_art(kind) if kind else None)
+        else:
+            current=self.query.get('collection')=='kids'
+            for kids in (current,not current):
+                query=dict(self.query);query.pop('offset',None)
+                if kids:query['collection']='kids'
+                else:query.pop('collection',None)
+                if kids!=current:query.pop('topic',None)
+                label=self.tr('kids' if kids else 'all_works')
+                if query.get('topic'):label+=' · '+self.tr('topic_'+query['topic'])
+                self.row(label,location('list',query),True,art=self.ui.section_art(kind) if kind else None)
         if kind in ('theatre','hands','lesson') and not view:self.row(self.tr('series'),location('series',self.query),True)
         if view!='continue':
-            for key,route in [('all_kids','collection'),('topic','topic'),('initial','alphabet'),('filters','filters'),('search','search')]:self.command(key,route)
-            if kind=='film':self.row(('✓ ' if self.query.get('with_sound') else '')+self.tr('with_sound'),location('with_sound',self.query))
-        self.command('card_actions','actions')
-        if view=='downloaded':self.command('configure_storage','storage')
-        self.finish(self.heading()+' · '+self.tr('section_menu'))
+            for key,field in [('topic','topic'),('initial','initial')]:
+                self.row(self.tr(key),location('facets',self.query,field=field),True)
+            self.command('filters','filters')
+            self.command('search')
+            if kind=='film':
+                query=dict(self.query,with_sound=True);query.pop('offset',None)
+                self.row(self.tr('with_sound'),location('list',query),True)
+        self.finish(self.heading())
+
+    def facets(self):
+        field=self.params.get('field');require(field in ('topic','initial'),'ui.invalid_route')
+        if field=='initial':values=list(ALPHABET);labels=[value or self.tr('all') for value in values]
+        else:
+            values=['']+self.ui.client.sync('catalog.topics',{'kind':self.query.get('kind'),'collection':self.query.get('collection')})['topics']
+            labels=[self.tr('all')]+[self.tr('topic_'+value) for value in values[1:]]
+        for value,label in zip(values,labels):
+            query=dict(self.query);query.pop('offset',None);query.pop(field,None)
+            if value:query[field]=value
+            self.row(label,location('list',query),True)
+        self.finish(self.heading()+' · '+self.tr('topic' if field=='topic' else 'initial'))
     def services(self):
         for key in ['files','jobs','refresh_catalogue','settings','updates']:self.command(key)
         self.row(self.tr('news'),location('news_page'),True)
@@ -247,8 +314,6 @@ class Browser(object):
         offset=self.query.get('offset',0)
         if offset:self.row(self.tr('previous_page'),location('list',dict(self.query,offset=max(0,offset-60))),True)
         if offset+60<result['total']:self.row(self.tr('next_page'),location('list',dict(self.query,offset=offset+60)),True)
-        if not result['items'] and self.query.get('view')=='downloaded':
-            self.command('configure_storage','storage');self.finish(self.heading()+' · '+self.tr('no_materials'));return
         self.finish(self.heading()+(' · '+self.tr('no_materials') if not result['items'] else ''),'videos')
     def action_picker(self):
         query=dict(self.query)
@@ -277,9 +342,11 @@ class Browser(object):
             self.ui.nav.enter('search' if 'q' in self.query else 'library',self.query.get('kind'),self.query,base,push=False)
             if route=='open':self.ui.open_item(dict(reference(json.loads(self.params['item'])),resume=json.loads(self.params['item']).get('resume')))
             elif route=='item_actions':self.ui.card_actions(self.resolved_item())
-            elif route=='actions':self.action_picker()
+            elif route=='item_command':self.ui.card_action(self.params.get('command'),self.resolved_item())
+            elif route=='actions':
+                if self.params.get('item'):self.ui.card_actions(self.resolved_item())
             elif route=='collection':self.ui.choose_collection()
-            elif route=='filters':self.ui.filter_dialog()
+            elif route=='filters':self.ui.collection_filters()
             elif route=='topic':self.ui.filter_dialog('topic')
             elif route=='with_sound':
                 require(self.query.get('kind')=='film','ui.invalid_route')
@@ -302,12 +369,8 @@ class Browser(object):
             elif route=='search':
                 value=self.ui.keyboard_text('search',self.query.get('q',''))
                 if value is None:return
-                kinds=['','film','slides','theatre','hands'];current=section_kind(self.query.get('kind')) or ''
-                scope=xbmcgui.Dialog().select(self.tr('search_scope'),[self.tr(k or 'all') for k in kinds],preselect=kinds.index(current))
-                if scope<0:return
-                query={'q':value}
-                if kinds[scope]:query['kind']=kinds[scope]
-                xbmc.executebuiltin('Container.Update('+location('section',query)+')')
+                query=dict(self.query,q=value);query.pop('offset',None)
+                xbmc.executebuiltin('Container.Update('+location('list',query)+')')
             elif route=='files':self.ui.open_file()
             elif route=='jobs':self.ui.show_jobs()
             elif route=='refresh_catalogue':self.ui.client.submit('catalog.refresh',callback=self.ui.loading_result)
@@ -334,7 +397,10 @@ class Browser(object):
         if route=='root':self.root()
         elif route=='section':self.section()
         elif route=='list':self.library()
-        elif route=='services':self.services()
+        elif route=='services':
+            self.plugin.endOfDirectory(self.handle,succeeded=False,cacheToDisc=False)
+            self.ui.show_settings()
+        elif route=='facets':self.facets()
         elif route=='news_page':self.news()
         elif route=='series':self.series()
         else:raise TenyError('ui.invalid_route')

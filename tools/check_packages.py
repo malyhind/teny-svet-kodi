@@ -58,12 +58,24 @@ def check(output=None):
                     assert extensions['xbmc.python.pluginsource'].get('library')=='browser.py'
                     assert set(extensions['xbmc.python.pluginsource'].findtext('provides').split())=={'video','image'}
                     assert extensions['xbmc.python.script'].get('library')=='default.py'
+                    assert extensions['xbmc.service'].get('library')=='settings_service.py'
+                    assert extensions['xbmc.service'].get('start')=='startup'
+                    assert ident+'/settings_service.py' in names
+                    assert metadata.findtext('./extension[@point="xbmc.addon.metadata"]/assets/icon')=='icon.png'
+                    assert archive.read(ident+'/icon.png')==(ROOT/'addons'/ident/'icon.png').read_bytes()
                     assert ident+'/browser.py' in names and ident+'/default.py' in names
                     skin=ident+'/resources/skins/Default/1080i/'
                     assert not any(skin+n in names for n in ('Main.xml','MainLight.xml','Updates.xml'))
                     assert all(skin+n in names for n in ('Scene.xml','Overlay.xml','OverlayLight.xml'))
-                    settings=ET.fromstring(archive.read(ident+'/resources/settings.xml'));action=settings.find('.//setting')
-                    assert action.get('type')=='action' and action.get('action')=='RunScript(script.teny.svet,settings)' and action.get('option')=='close'
+                    from native_settings_xml import resource
+                    from teny.settings_schema import BY_KEY,PREFIX
+                    raw_settings=archive.read(ident+'/resources/settings.xml')
+                    assert raw_settings==resource(), 'Stale native settings schema in UI ZIP'
+                    settings=ET.fromstring(raw_settings)
+                    fields={row.get('id'):row for row in settings.findall('.//setting') if row.get('id')}
+                    assert set(fields)=={PREFIX+key for key in BY_KEY}
+                    assert all(row.get('type') in ('enum','bool','number') for row in fields.values())
+                    assert not any(row.get('action')=='RunScript(script.teny.svet,settings)' for row in settings.findall('.//setting'))
                     for language in ('en_gb','ru_ru','es_es','fr_fr','de_de'):
                         from teny.kodi_po import read_po
                         resources=ROOT/'addons/script.module.teny.codecs/resources'

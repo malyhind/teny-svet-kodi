@@ -1,6 +1,78 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <settings>
-  <category label="32000">
-    <setting type="action" label="32001" action="RunScript(script.teny.svet,settings)" option="close"/>
+  <category label="32101">
+    <setting type="action" label="32483" action="RunScript(script.teny.svet,setting,unlock_settings)" visible="!String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32275" action="RunScript(script.teny.svet,setting,pin)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+  </category>
+  <category label="32109">
+    <setting id="teny.ui_language" type="enum" label="32220" default="0" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" lvalues="32351|32484|32485|32486|32487|32488" />
+    <setting id="teny.theme" type="enum" label="32377" default="0" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" lvalues="32378|32226|32153" />
+    <setting type="action" label="32213" action="RunScript(script.teny.svet,setting,keyboard_layouts)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+  </category>
+  <category label="32319">
+    <setting id="teny.mode" type="enum" label="32233" default="0" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" lvalues="32231|32122" />
+    <setting id="teny.text_enabled" type="bool" label="32368" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting id="teny.text_size" type="enum" label="32373" default="1" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" values="24|32|40|48" />
+    <setting id="teny.text_font" type="enum" label="32369" default="0" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" lvalues="32177|32178" />
+    <setting id="teny.text_initials" type="bool" label="32370" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting id="teny.frame_seconds" type="enum" label="32183" default="1" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" values="5|8|10|15|20|30|45|60|90|120" />
+    <setting id="teny.resume_prompt" type="bool" label="32307" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting id="teny.projector_hum" type="bool" label="32291" default="false" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting id="teny.frame_click" type="bool" label="32182" default="false" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+  </category>
+  <category label="32413">
+    <setting type="lsep" label="32172" />
+    <setting id="teny.voice_mode_film" type="enum" label="32413" default="0" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" lvalues="32264|32123" />
+    <setting id="teny.auto_voice_film" type="bool" label="32457" default="false" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="lsep" label="32374" />
+    <setting id="teny.voice_mode_theatre" type="enum" label="32413" default="1" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" lvalues="32264|32123" />
+    <setting id="teny.auto_voice_theatre" type="bool" label="32457" default="false" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="lsep" label="32186" />
+    <setting id="teny.voice_mode_hands" type="enum" label="32413" default="1" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" lvalues="32264|32123" />
+    <setting id="teny.auto_voice_hands" type="bool" label="32457" default="false" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32458" action="RunScript(script.teny.svet,setting,voice_import)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32313" action="RunScript(script.teny.svet,setting,saved_voice)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+  </category>
+  <category label="32138">
+    <setting type="action" label="32172" action="RunScript(script.teny.svet,setting,catalog_film)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32322" action="RunScript(script.teny.svet,setting,catalog_slides)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32374" action="RunScript(script.teny.svet,setting,catalog_theatre)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32186" action="RunScript(script.teny.svet,setting,catalog_hands)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting id="teny.adult_access" type="bool" label="32102" default="false" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting id="teny.auto_update_installed" type="bool" label="32474" default="false" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32301" action="RunScript(script.teny.svet,setting,refresh_catalogue)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+  </category>
+  <category label="32253">
+    <setting id="teny.online" type="bool" label="32489" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32253" action="RunScript(script.teny.svet,setting,network)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+  </category>
+  <category label="32339">
+    <setting type="action" label="32296" action="RunScript(script.teny.svet,setting,read_folder)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32312" action="RunScript(script.teny.svet,setting,save_folder)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting id="teny.temp_budget" type="number" label="32491" default="512" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting id="teny.saved_budget" type="number" label="32492" default="4096" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting id="teny.protect_favorites" type="bool" label="32292" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32142" action="RunScript(script.teny.svet,setting,cleanup)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32144" action="RunScript(script.teny.svet,setting,cleanup_covers)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+  </category>
+  <category label="32254">
+    <setting id="teny.news_on_home" type="bool" label="32320" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32254" action="RunScript(script.teny.svet,setting,news)" />
+  </category>
+  <category label="32403">
+    <setting id="teny.update_interval" type="enum" label="32398" default="4" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" lvalues="32202|32203|32199|32201|32200" />
+    <setting id="teny.update_mode" type="enum" label="32399" default="0" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" lvalues="32140|32139" />
+    <setting id="teny.update_on_home" type="bool" label="32320" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32141" action="RunScript(script.teny.svet,setting,check_update)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32287" action="RunScript(script.teny.svet,setting,prepare_update)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32269" action="RunScript(script.teny.svet,setting,open_kodi)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+  </category>
+  <category label="32100">
+    <setting type="action" label="32195" action="RunScript(script.teny.svet,setting,info)" />
+    <setting type="action" label="32445" action="RunScript(script.teny.svet,setting,project_site)" />
+    <setting type="action" label="32446" action="RunScript(script.teny.svet,setting,application_site)" />
+    <setting type="action" label="32447" action="RunScript(script.teny.svet,setting,project_channel)" />
+    <setting type="action" label="32448" action="RunScript(script.teny.svet,setting,sources)" />
+    <setting type="action" label="32449" action="RunScript(script.teny.svet,setting,licenses)" />
   </category>
 </settings>

@@ -1,0 +1,12 @@
+{
+  "installer": {
+    "repository_addon_version": "1.0.0",
+    "site_metadata": {
+      "architecture": "universal",
+      "architecture_label": "ZIP репозитория",
+      "min_os": "Kodi 17 или новее. Для webOS — Kodi 21 или новее. UWP/Xbox не поддерживается.",
+      "install_notes": "Установите ZIP репозитория в Kodi через «Дополнения → Установить из ZIP-файла»."
+    }
+  },
+  "repository_url": "https://raw.githubusercontent.com/malyhind/teny-svet-kodi/main/repository"
+}

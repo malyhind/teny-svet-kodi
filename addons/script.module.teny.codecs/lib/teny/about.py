@@ -27,7 +27,7 @@ def label(row,tr):
     return value
 
 def overview(data,version,tr):
-    lines=[tr('title')+' · '+text(version),tr('brandline'),tr('author')+': '+data['author'],data['initiative'],tr('contact')+': '+data['contact'],tr('code_license')+': AGPL-3.0-or-later']
+    lines=[tr('title')+' · '+text(version),tr('brandline'),tr('author')+': '+data['author'],data['initiative'],tr('contact')+': '+data['contact'],tr('code_license')+': MIT']
     for row in data['links']:lines.append(label(row,tr)+'\n'+row['url'])
     lines.append(tr('catalogue_notice'))
     for row in data.get('references',[]):lines.append(row['name']+' · '+tr(row['notice_key']))
