@@ -153,6 +153,32 @@ class NativeBrowserContract(unittest.TestCase):
         self.browser('news_page').run();row=self.plugin.rows[0];params=module.parameters(row[0].split('?',1)[1])
         self.assertEqual(row[1].values['teny.row_role'],'article');self.assertEqual(params['route'],'news_item');self.assertEqual(params['news_id'],'one')
         self.assertEqual(params['scope_key'],module.identity_key('feed-scope','public'))
+    def test_news_home_list_and_article_pass_effective_language_to_cached_actor(self):
+        import shutil,tempfile
+        from teny.database import Database
+        from teny.news import News,localized
+        from teny.service import Actor
+        from test_news_multilingual import multilingual_feed
+        folder=tempfile.mkdtemp(prefix='teny-news-browser-')
+        db=Database(os.path.join(folder,'db.sqlite'),os.path.join(fixtures.ROOT,'docs/spec/contracts/profile-schema.sql'))
+        self.addCleanup(shutil.rmtree,folder);self.addCleanup(db.close)
+        calls=[];feed=multilingual_feed()
+        def network(method,params):calls.append(method);return {'status':200,'value':feed,'headers':{}}
+        news=News(db,network);news.refresh();calls=[];actor=Actor.__new__(Actor);actor.news=news
+        previous=self.client.sync
+        self.client.sync=lambda method,params=None,**kwargs:actor.dispatch(method,params or {}) if method.startswith('news.') else previous(method,params,**kwargs)
+        opened=[];self.ui.show_news=opened.append
+        for language in ('ru','en','es','fr','de'):
+            self.ui.tr=fixtures.module.Localizer(language);expected=localized(feed['items'][0],language)
+            self.browser().run();row=next(r for r in self.plugin.rows if module.parameters(r[0].split('?',1)[1]).get('route')=='news_page')
+            self.assertEqual(row[1].info[1]['plot'],expected['title'])
+            self.browser('news_page').run();article=self.plugin.rows[0]
+            self.assertTrue(article[1].values['label'].endswith(expected['title']))
+            self.assertEqual(article[1].info[1]['plot'],expected['summary'])
+            params=module.parameters(article[0].split('?',1)[1])
+            self.action('news_item',news_id=params['news_id'],scope_key=params['scope_key'])
+            self.assertEqual(opened[-1]['title'],expected['title']);self.assertEqual(opened[-1]['id'],'one')
+        self.assertFalse(calls);self.assertEqual([item['id'] for item in news.unread()],['one'])
     def test_hiding_news_only_removes_home_entry_and_keeps_reader_in_native_settings(self):
         self.ui.settings['news_on_home']=False
         self.responses['news.list']={'items':[{'id':'one','title':'Article'}],'scope_id':'public','unread':['one']}

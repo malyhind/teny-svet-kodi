@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "functional_version": "1.0.19",
+  "functional_version": "1.0.20",
   "source_acceptance_complete": false,
   "original_code_license": "MIT",
   "changed_audio_boundary_accepted": true,
@@ -27,7 +27,7 @@
     "source_hashes": {
       "addons/script.module.teny.codecs/resources/ui-string-ids.json": "4a0fb38ee40b32f3132d8cbff8b472125a6cee487596d30906061ff06a4e5d4a",
       "addons/script.module.teny.codecs/lib/teny/catalog.py": "979ea77d1d590093ba1400c5cdf456e73cb93adf42d83cbeaf58a986d815c2f7",
-      "addons/script.module.teny.codecs/lib/teny/service.py": "863d62098bfae87c38205777452b53d906260826f01158f223d794358a3a4117",
+      "addons/script.module.teny.codecs/lib/teny/service.py": "2faf9d444abb627957c9d8dd2d19657a95fd71bcf6b7b529295e617a153365e4",
       "addons/script.module.teny.codecs/lib/teny/settings_schema.py": "eef78be013a3ba8dcc2983935041b5a7d04c7800b4d7afdeb8349a3acd9c941b",
       "addons/script.module.teny.codecs/lib/teny/artwork.py": "92dceefb0401f6efe7fe88d8e0291e6536ee503030ca2f849be0651aba34c0fc",
       "addons/script.module.teny.codecs/lib/teny/menu_art.py": "50b7c3869d7922f72dd5817c3780256ea04948f0ec0c9f18cf560927483b7fdc",
@@ -36,10 +36,10 @@
       "addons/script.module.teny.codecs/lib/teny/thumbnail_library.py": "27c7247cf4b89de3e2b25b0a1863b5656a8207670cad6413b7c2a13864ddbd60",
       "addons/script.module.teny.codecs/lib/teny/bundles.py": "f14861fc9da12b8db7a207fb5ac672ea4388deb34b840951d883bef62d984209",
       "addons/script.module.teny.codecs/lib/teny/policy.py": "741cb0f9449e010d1035693e5cda7f552dacd43e841ae03d81a89d1384d747ee",
-      "addons/script.module.teny.codecs/lib/teny/browser.py": "f30e25cc13ae4eb62476a283b4cd2edfbf85adf0db1226310f7ce5c52fb54228",
+      "addons/script.module.teny.codecs/lib/teny/browser.py": "b81ced85acf894d46152ff77834e4fe8f289576fe11b97ea8db4d9b34ced207f",
       "addons/script.module.teny.codecs/lib/teny/jobs.py": "0794cc673825ee09c54a76c6155ceb6ceb241db68d7818e0be94d388300465bc",
       "addons/script.module.teny.codecs/lib/teny/catalog_settings.py": "98fe9546a9ede91d54666958bf2c37857e0f8b7f69e1e327b8bd516b08470067",
-      "addons/script.module.teny.codecs/lib/teny/app.py": "089d41f9f4c62996fd794ac6d9ac2d6e1943045e7d05407495d4a20c1071a65b",
+      "addons/script.module.teny.codecs/lib/teny/app.py": "519ab86f780e3e7566b92bb711011e5e6a37066e6e09b8f336bf7177cc7984c2",
       "addons/script.module.teny.codecs/lib/teny/catalog_ui.py": "00860ea1e9760473916ed2a04ac0c182a25a20f7ece9717d2ef100ba18306b3d",
       "addons/script.module.teny.codecs/resources/catalog/kids-defaults.json": "69fbf9a5197231b2ae686065fdc26053b320496eb260817122dd89bbfc3cbbde",
       "addons/script.module.teny.codecs/resources/language/resource.language.de_de/strings.po": "a88a607b0332b6f81bbdaaff7d840922ee9669355487e5dec7c8e89233d09f81",
@@ -149,7 +149,7 @@
       "tests/test_section_visibility.py": "5f934b8344721d5428947a26fc4b5f2b8c4c4db1ec62c9bbc896a9501e68511c",
       "tests/test_instruction_pagination.py": "8d77bd31aa270f453c9d033c9ce4e20c160bedd250db45b177a3704d4bd01525",
       "tests/test_playback_reported_regressions.py": "ac6e8f6cafee1653799385b1cfb1a16e7f0fe22855fbd6e6977962787526e95d",
-      "tools/export_public.py": "79c95f0449b7523242bb16773691da171ace2765ec206c70800a9b557d0287b2",
+      "tools/export_public.py": "410daa2e452e70aaaba9c54704ac40ac065794f4d7bb71086ed2c84227522127",
       "tools/build.py": "1ca3d72478fe5500a909cff0ffb7827389c0d40c161c38c892030ee35a219aa0",
       "tools/check_packages.py": "f52b6a28d35b361e9b3c74af8cd498435daed1df8e403d9592c40c1ce4047319",
       "addons/script.teny.svet/resources/language/resource.language.en_gb/strings.po": "4c1cec95a0336563c3bb7e7a7e8969cffd7ac4cff8fe1f2a1c67b7ac0adbc5ab",
@@ -255,10 +255,15 @@
       "source-data/bundled/hands/figures/wellington-1.1.3.teny-figure": "59525bad508fbfdf13aaf9775b93ba9e7c78a595a84fb0c443d2c7bc61ece72a",
       "source-data/bundled/hands/figures/wolf-1.1.3.teny-figure": "e48f93579d245ef706f2c2eed3491958334bf29928f3bc217cc6f7972fed652c",
       "source-data/bundled/hands/figures/woman-with-spoon-1.2.5.teny-figure": "0eb50b8dbbdf398e304dd351b4453fc37a504d0464fae79737d3e71ce4e2148e",
-      "tests/test_browser.py": "bdb88f577c15c7c83532c3359a39892f146f6a38c12ecbe83ca0e202955e8644",
-      "tests/test_ui.py": "a08bfd058692858dc1c552bd65dcd27c02836a60fc23b834d18985cccde7bd01",
+      "tests/test_browser.py": "4c0cac12b2592fe6d602f8c528f39226861837b09983f7c1afaf0aa684c12599",
+      "tests/test_ui.py": "5393bf1ca3e314b2f5124530cb81046ecfa83a3d0aa6d8bc84e67dbfa8426c24",
       "addons/script.module.teny.codecs/lib/teny/offers.py": "84509b14ac4452c7a5e5597399126d04547cd64ebb7a4e3f73105863ef53eab4",
-      "tests/test_catalog_upgrade.py": "38f0af535f2b258f477ba2bb629f35c9de99a3697b1fb7da69415bc2013f9b75"
+      "tests/test_catalog_upgrade.py": "38f0af535f2b258f477ba2bb629f35c9de99a3697b1fb7da69415bc2013f9b75",
+      "addons/script.module.teny.codecs/lib/teny/news.py": "370383fba3f2aa0a24d1a446c6b927bd1720e62c5382846fdb5fffb473504ec7",
+      "tests/test_news_multilingual.py": "c8563159f0425173f1339dd3927d2b1b1c7fbee25287c2027aa3ffe53439c63c",
+      "tests/test_network.py": "a6157cda52d5d7aec27a3094635be99845216812eac3f8242e2c2bc85c1d4618",
+      "docs/spec/Новости сайта и приложений.md": "dc2011017e9df5cfdce25d25191545c925d27f6cd33f263d79c2d5c15c6c8a9d",
+      "docs/spec/contracts/news-feed.schema.json": "4a81462840b64050c99027f42f0fe86c61902475acf5b50f9b139da4012a4101"
     },
     "removed_sources": [],
     "whole_product_accepted": false,
@@ -275,7 +280,10 @@
       "reports/prepared-builtin-final-client-1.0.18.json",
       "reports/prepared-builtin-native-1.0.18.json",
       "reports/catalog-upgrade-source-1.0.19.json",
-      "reports/catalog-upgrade-native-1.0.19.json"
+      "reports/catalog-upgrade-native-1.0.19.json",
+      "reports/multilingual-news-source-1.0.20.json",
+      "reports/multilingual-news-native-1.0.20.json",
+      "reports/packaging-checks-1.0.20.json"
     ]
   },
   "navigation_art_changed_paths_accepted": true,
@@ -386,5 +394,35 @@
     "final_packages_verified": true,
     "native_evidence": "reports/catalog-upgrade-native-1.0.19.json",
     "changed_path_accepted": true
+  },
+  "multilingual_news_acceptance": {
+    "source_passed": true,
+    "new_scenarios": 10,
+    "affected_regressions": 7,
+    "languages": [
+      "ru",
+      "en",
+      "es",
+      "fr",
+      "de"
+    ],
+    "domains": [
+      "tenireel.ru",
+      "teny.oopssre.ru"
+    ],
+    "native_checks_pending": false,
+    "final_package_checks_pending": false,
+    "generator_changed": false,
+    "evidence": [
+      "reports/multilingual-news-source-1.0.20.json",
+      "reports/multilingual-news-native-1.0.20.json",
+      "reports/packaging-checks-1.0.20.json"
+    ],
+    "final_packages_verified": true,
+    "client_changed_path_accepted": true,
+    "native_legacy_reader_verified": true,
+    "live_multilingual_receipt_verified": false,
+    "native_translated_article_verified": false,
+    "website_data_is_client_release_dependency": false
   }
 }

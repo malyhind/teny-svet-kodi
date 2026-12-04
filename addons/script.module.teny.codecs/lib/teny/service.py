@@ -23,7 +23,7 @@ from .text import nominal_windows,voice_windows,pages
 from .kodi_media import KodiMedia,NullMedia
 from .errors import TenyError,require
 from .updates import UpdateController,RepositoryConfigurator
-from .news import News,markdown
+from .news import News,markdown,localized as localized_news
 from .media_formats import MediaFormats
 from .identity import key
 from .loading import Loading
@@ -406,12 +406,13 @@ class Actor(Loading,TextFlow):
             if was_suspended and not self.suspended:self.resume_thumbnails()
             return True
         if method=='jobs':return [j for j in self.jobs.values() if j['kind'] not in TRANSIENT]
-        if method=='news.list':return {'scope_id':self.news.scope,'items':self.news.items(),'unread':[i['id'] for i in self.news.unread()],'busy':self.news.busy}
+        if method=='news.list':return dict(self.news.state(),scope_id=self.news.scope,items=self.news.items(params.get('language')),unread=[i['id'] for i in self.news.unread()],busy=self.news.busy)
         if method=='news.refresh':return self.refresh_news(True)
         if method=='news.read':
             require(params.get('scope_id')==self.news.scope,'news.stale_scope')
             item=next((i for i in self.news.items() if i['id']==params['id']),None);require(item,'news.item_missing')
             self.news.mark(item)
+            item=localized_news(item,params.get('language'))
             return {'item':item,'body':markdown(item['content_text'])}
         if method=='catalog.query':
             query=dict(params);artwork=query.pop('artwork',False);result=self.catalog.query(query)
@@ -1111,7 +1112,7 @@ class Actor(Loading,TextFlow):
         owner=self.news_jobs.pop(ident,None)
         if owner:
             if job['state']=='ready' and owner is self.news:owner.finish(message['value']);self.home_dirty=True
-            else:owner.finish()
+            else:owner.finish(error=job.get('error',{'code':'news.stale_scope'}))
             return
         owner=self.offers_jobs.pop(ident,None)
         if owner:

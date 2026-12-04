@@ -337,7 +337,34 @@ class UserInterfaceContract(unittest.TestCase):
             self.client.sync_calls.append((method,params or {}));return {'item':item,'body':'Текст заметки'}
         self.client.sync=cached;a.show_news(dict(item,scope_id='public'))
         self.assertEqual(Dialog.messages,[('Заметка','Текст заметки')]);self.assertEqual(a.nav.current,before);self.assertEqual(a.window.focus,104)
-        self.assertEqual(self.client.sync_calls,[('news.read',{'id':'one','scope_id':'public'})]);self.assertFalse(self.client.calls)
+        self.assertEqual(self.client.sync_calls,[('news.read',{'id':'one','scope_id':'public','language':a.tr.language})]);self.assertFalse(self.client.calls)
+    def test_news_selector_and_reader_use_effective_language_from_one_cached_document(self):
+        import shutil,tempfile
+        from teny.database import Database
+        from teny.news import News,localized,markdown
+        from teny.service import Actor
+        from test_news_multilingual import multilingual_feed
+        folder=tempfile.mkdtemp(prefix='teny-news-ui-')
+        db=Database(os.path.join(folder,'db.sqlite'),os.path.join(ROOT,'docs/spec/contracts/profile-schema.sql'))
+        self.addCleanup(shutil.rmtree,folder);self.addCleanup(db.close)
+        calls=[];feed=multilingual_feed()
+        def network(method,params):calls.append(method);return {'status':200,'value':feed,'headers':{}}
+        news=News(db,network);news.refresh();calls=[];actor=Actor.__new__(Actor);actor.news=news
+        self.client.sync=lambda method,params=None,**kwargs:actor.dispatch(method,params or {})
+        before=self.app.nav.snapshot();self.app.window.focus=104
+        for language in ('ru','en','es','fr','de'):
+            self.app.tr=module.Localizer(language);Dialog.messages=[];Dialog.answers=[0]
+            self.app.news_list();expected=localized(feed['items'][0],language)
+            self.assertEqual(Dialog.messages[-1],(expected['title'],markdown(expected['content_text'])))
+            self.assertEqual(Dialog.messages[0][1],[expected['title']]);self.assertEqual(self.app.nav.snapshot(),before)
+            self.assertEqual(self.app.window.focus,104)
+        self.assertFalse(calls);self.assertFalse(self.client.calls)
+    def test_empty_news_error_is_not_displayed_as_a_successful_empty_feed(self):
+        errors=[];self.app.error=lambda error:errors.append(error.code)
+        self.client.sync=lambda *args,**kwargs:{'items':[],'error':{'code':'news.schema'}}
+        self.app.news_list();self.assertEqual(errors,['news.schema']);self.assertFalse(Dialog.messages)
+        self.client.sync=lambda *args,**kwargs:{'items':[],'error':None}
+        self.app.news_list();self.assertEqual(Dialog.messages,[(self.app.tr('news'),self.app.tr('empty_news'))])
     def test_news_home_toggle_is_reachable_with_ok_back_and_does_not_disable_fetching(self):
         values=self.settings_backend();values['news_on_home']=True;Dialog.answers=[1,-1]
         self.app.news_settings();self.assertFalse(values['news_on_home'])

@@ -120,7 +120,7 @@ class Browser(object):
         entry.setProperty('teny.row_role',role or ('work' if item else 'navigation' if folder else 'command'))
         icon=art or 'DefaultFolder.png' if folder else art or 'DefaultFile.png'
         entry.setArt(art if isinstance(art,dict) else {'icon':icon,'thumb':icon})
-        if folder and description:video_info(entry,{'title':label,'plot':description})
+        if (folder or role=='article') and description:video_info(entry,{'title':label,'plot':description})
         if item:
             entry.setProperty('teny.content_key',item.get('content_key',''))
             if item.get('artwork') and art!='DefaultVideo.png':entry.setProperty('teny.cover_id',item['artwork']['key'])
@@ -179,7 +179,7 @@ class Browser(object):
             self.row(self.tr(view),location('list',{'view':view}),True,art=self.menu_art(view))
         self.command('files')
         self.command('search')
-        news=self.ui.client.sync('news.list')
+        news=self.ui.client.sync('news.list',{'language':self.ui.tr.language})
         if self.ui.settings.get('news_on_home',True) and news.get('items'):
             unread=set(news.get('unread',[]))
             self.row(('● ' if unread else '')+self.tr('news'),location('news_page'),True,art=self.menu_art('news'),description=news['items'][0]['title'])
@@ -251,10 +251,10 @@ class Browser(object):
             self.row(label,location('list',query),True,art=self.menu_art('series',thumb=group.get('image_path')),description=counts+'\n'+group['description'] if group.get('description') else counts)
         self.finish(self.heading()+' · '+self.tr('series'))
     def news(self):
-        news=self.ui.client.sync('news.list');unread=set(news.get('unread',[]))
+        news=self.ui.client.sync('news.list',{'language':self.ui.tr.language});unread=set(news.get('unread',[]))
         for item in news.get('items',[]):
             self.row(('● ' if item['id'] in unread else '')+item['title'],location('news_item',news_id=item['id'],scope_key=identity_key('feed-scope',news['scope_id'])),art=self.menu_art('news'),description=item.get('summary',''),role='article')
-        self.finish(self.tr('news') if self.rows else self.tr('news')+' · '+self.tr('no_news'))
+        self.finish(self.tr('news') if self.rows else self.tr('news')+' · '+self.tr('failed' if news.get('error') else 'no_news'))
     def works(self,query=None,artwork=False):
         query=self.query if query is None else query
         if query.get('view')!='continue':return self.ui.client.sync('catalog.query',dict(query,limit=60,**({'artwork':True} if artwork else {})))
@@ -359,7 +359,7 @@ class Browser(object):
             elif route=='refresh_catalogue':self.ui.client.submit('catalog.refresh',callback=self.ui.loading_result)
             elif route=='news':self.ui.news_list()
             elif route=='news_item':
-                news=self.ui.client.sync('news.list')
+                news=self.ui.client.sync('news.list',{'language':self.ui.tr.language})
                 require(identity_key('feed-scope',news['scope_id'])==self.params.get('scope_key'),'news.stale_scope')
                 item=next((i for i in news['items'] if i['id']==self.params.get('news_id')),None);require(item,'news.item_missing')
                 self.ui.show_news(dict(item,scope_id=news['scope_id']))

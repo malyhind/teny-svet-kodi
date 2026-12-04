@@ -196,7 +196,7 @@ class App(object):
 
     def show_news(self,item):
         # This reads the actor's durable snapshot only, without network I/O.
-        value=self.client.sync('news.read',{'scope_id':item['scope_id'],'id':item['id']})
+        value=self.client.sync('news.read',{'scope_id':item['scope_id'],'id':item['id'],'language':self.tr.language})
         xbmcgui.Dialog().textviewer(value['item']['title'],value['body'])
 
 
@@ -300,8 +300,11 @@ class App(object):
             elif job.get('error'):self.error(TenyError(job['error']['code'],job['error'].get('message','')))
 
     def news_list(self):
-        value=self.client.sync('news.list')
-        if not value['items']:xbmcgui.Dialog().ok(self.tr('news'),self.tr('empty_news'));return
+        value=self.client.sync('news.list',{'language':self.tr.language})
+        if not value['items']:
+            if value.get('error'):self.error(TenyError(value['error']['code']))
+            else:xbmcgui.Dialog().ok(self.tr('news'),self.tr('empty_news'))
+            return
         selected=xbmcgui.Dialog().select(self.tr('news'),[i['title'] for i in value['items']])
         if selected>=0:self.show_news(dict(value['items'][selected],scope_id=value['scope_id']))
 
