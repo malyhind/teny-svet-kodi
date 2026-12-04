@@ -221,4 +221,13 @@ class NativeBrowserContract(unittest.TestCase):
         self.assertEqual(seen,[('title','Текст'),('plot','Описание'),('year',1961)])
         old=fixtures.ListItem();module.video_info(old,{'title':'Old','plot':''});self.assertEqual(old.info,('video',{'title':'Old','plot':''}))
 
+    def test_work_information_uses_native_plot_in_all_sections_without_extra_requests(self):
+        for kind in ['film','slides','theatre','hands']:
+            self.plugin=Plugin();self.client.sync_calls=[]
+            self.responses['catalog.query']={'items':[{'title':'Story','kind':kind,'content_key':'work','year':1964,'author':'Author','description':'Summary','offline_complete':True}],'total':1}
+            self.browser('list',{'kind':kind}).run();entry=self.plugin.rows[0][1]
+            self.assertEqual(entry.info[1]['title'],'Story · 1964');self.assertEqual(entry.info[1]['year'],1964)
+            for value in ['Автор: Author','Summary',self.ui.tr('card_offline_complete')]:self.assertIn(value,entry.info[1]['plot'])
+            self.assertEqual([method for method,params in self.client.sync_calls],['catalog.query']);self.assertFalse(self.builtins)
+
 if __name__=='__main__':unittest.main()

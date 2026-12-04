@@ -2132,3 +2132,18 @@ msgstr "Añadir a la selección infantil"
 msgctxt "#32524"
 msgid "Remove from children’s selection"
 msgstr "Quitar de la selección infantil"
+
+#. teny-key: studio
+msgctxt "#32525"
+msgid "Studio"
+msgstr "Estudio"
+
+#. teny-key: card_frames
+msgctxt "#32526"
+msgid "Frames"
+msgstr "Fotogramas"
+
+#. teny-key: card_offline_complete
+msgctxt "#32527"
+msgid "Fully saved for offline viewing"
+msgstr "Guardado completo para ver sin conexión"

@@ -66,7 +66,7 @@ class Catalog(object):
             with open(path,'rb') as stream:self.bundled=json.loads(stream.read().decode('utf8'))['items']
             for item in self.bundled:
                 item['path']=os.path.join(module_root,'resources/bundled',item['path'])
-                item.update(bundled=True,ownership='bundled',state='ready',copy_id='bundled:'+item['id']+':'+item.get('version','0'))
+                item.update(bundled=True,ownership='bundled',state='ready',offline_complete=True,copy_id='bundled:'+item['id']+':'+item.get('version','0'))
         self.archive_path=os.path.join(profile,'catalog','public.sqlite')
         self.bundled_archive=os.path.join(module_root,'resources/catalog/catalog.sqlite')
         self.scope='public'
@@ -177,6 +177,10 @@ class Catalog(object):
         for field in ('general_card','catalog_collection','collection_id','kids_included'):item.pop(field,None)
         if item.get('_scope_id') not in (None,self.scope) or info.get('scope_id') not in (None,self.scope):return None
         item.update({k:v for k,v in row.items() if k not in ('metadata_json','provenance_json')})
+        # Release metadata can belong to another copy. Only this copy's
+        # receipt proves that its pictures, audio and dependencies are saved.
+        item.pop('offline_complete',None)
+        if isinstance(info.get('complete'),bool):item['offline_complete']=info['complete'] and row.get('state')=='ready' and row.get('copy_id') not in self.unavailable_copies
         item['managed_uri']=row['uri'];item.pop('path',None)
         # A saved copy may share release metadata with an installed source file.
         # Its receipt belongs only to that copy's provenance.

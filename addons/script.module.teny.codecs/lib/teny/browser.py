@@ -14,6 +14,7 @@ from .compat import text,quote,unquote,text_type,integer_types,urlsplit
 from .errors import TenyError,require
 from .navigation import section_kind,category_query
 from .identity import key as identity_key
+from .card_info import plot as card_plot
 
 ADDON='script.teny.svet'
 BASE='plugin://'+ADDON+'/'
@@ -123,7 +124,7 @@ class Browser(object):
             entry.setProperty('teny.content_key',item.get('content_key',''))
             if item.get('artwork') and art!='DefaultVideo.png':entry.setProperty('teny.cover_id',item['artwork']['key'])
             entry.setArt({'icon':'DefaultVideo.png','thumb':art or 'DefaultVideo.png'})
-            info={'title':label,'plot':item.get('description','') or description}
+            info={'title':label,'plot':card_plot(item,self.tr)}
             year=text(item.get('year') or '')
             if year.isdigit():info['year']=int(year)
             video_info(entry,info)

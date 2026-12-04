@@ -724,6 +724,12 @@ class Actor(Loading,TextFlow):
                     kind=section_kind('film' if row['kind']=='video' else row['kind'])
                     if kind in seen:continue
                     seen.add(kind);item=dict(json.loads(row['metadata_json']),content_key=row['content_key'],revision_key=row['revision_key'],copy_id=row.get('copy_id'))
+                    # The history position is durable; copy availability is
+                    # current catalogue data, never an old release-level flag.
+                    item.pop('offline_complete',None)
+                    try:item=self.catalog.find(row['content_key'],row['revision_key'],row.get('copy_id'),collection=json.loads(row['position_json']).get('catalog_collection'))
+                    except TenyError:pass
+                    row['metadata_json']=json_bytes(item).decode('utf8')
                     decorated=self.decorate_artwork([item])[0]
                     if decorated.get('artwork'):row['artwork']=decorated['artwork']
             for row in rows:

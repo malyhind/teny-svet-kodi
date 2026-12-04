@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "functional_version": "1.0.13",
+  "functional_version": "1.0.14",
   "source_acceptance_complete": false,
   "original_code_license": "MIT",
   "changed_audio_boundary_accepted": true,
@@ -25,9 +25,9 @@
       "FV-06"
     ],
     "source_hashes": {
-      "addons/script.module.teny.codecs/resources/ui-string-ids.json": "4af24829df2d60c34f8791fb8f880226c854ebcdf561d946d949bcf0351a87c4",
-      "addons/script.module.teny.codecs/lib/teny/catalog.py": "bc1749409eb63e90644561a4ac184f6d17913be946d89d1a7026f97b61e29c7b",
-      "addons/script.module.teny.codecs/lib/teny/service.py": "e95797640118a2475353f468b61a1cca2fda3b4caf37eb13120498e48d85317b",
+      "addons/script.module.teny.codecs/resources/ui-string-ids.json": "af96946815cec5cbce266d92c8514b91ac033f7799dd9bc49040e3afead93677",
+      "addons/script.module.teny.codecs/lib/teny/catalog.py": "ed2d45c566c371ba6f7cc9a909468e5f34d2c45e5cafd87c3408114608d7fa3d",
+      "addons/script.module.teny.codecs/lib/teny/service.py": "c33875339ea870dd973868ee1438f1aa2953309de32bb6b99ecbd23de1014b97",
       "addons/script.module.teny.codecs/lib/teny/settings_schema.py": "b345d34a38b773557d5b54db9733f4b8ee73b5c69177756920130d251868f838",
       "addons/script.module.teny.codecs/lib/teny/artwork.py": "55413c873ab92c2a79277daf8feb30c4672d5b98012bf1f1d9f0af99a33b7b83",
       "addons/script.module.teny.codecs/lib/teny/menu_art.py": "c21f67b22d1836ad7e81e8076039b7f8c8f2c5aa7196865adee15592e75f582d",
@@ -36,17 +36,17 @@
       "addons/script.module.teny.codecs/lib/teny/thumbnail_library.py": "bbb54b9e8f7daa56ce7decbfb68267f4d529172dea493955d9d3d1d8b5fcd536",
       "addons/script.module.teny.codecs/lib/teny/bundles.py": "f14861fc9da12b8db7a207fb5ac672ea4388deb34b840951d883bef62d984209",
       "addons/script.module.teny.codecs/lib/teny/policy.py": "302d2c8c8a9a21e190b74fc0cec26ee7d336433d3e599dbcde71b51cf96f4fad",
-      "addons/script.module.teny.codecs/lib/teny/browser.py": "286248bd851137f0b9dad9caa96704a09a2b6f60f2b59c90737e0ed189b286fd",
+      "addons/script.module.teny.codecs/lib/teny/browser.py": "613f94a8901cfae9e5e18dbfdaa7335995bcd6333efe63a23c1bf84a1db6677c",
       "addons/script.module.teny.codecs/lib/teny/jobs.py": "0794cc673825ee09c54a76c6155ceb6ceb241db68d7818e0be94d388300465bc",
       "addons/script.module.teny.codecs/lib/teny/catalog_settings.py": "9a4a797f5df938e7116335e23103eaeeec12c9fddfa88be33568f4c88cdc213c",
       "addons/script.module.teny.codecs/lib/teny/app.py": "555dd120b269b41d90e269940bf00e170ce4c24fb465995fe3afecdadfcef67b",
       "addons/script.module.teny.codecs/lib/teny/catalog_ui.py": "00860ea1e9760473916ed2a04ac0c182a25a20f7ece9717d2ef100ba18306b3d",
       "addons/script.module.teny.codecs/resources/catalog/kids-defaults.json": "69fbf9a5197231b2ae686065fdc26053b320496eb260817122dd89bbfc3cbbde",
-      "addons/script.module.teny.codecs/resources/language/resource.language.de_de/strings.po": "e2016807a25184c079825741300246a6c4041f68fbb728fa8a1a36149d04461b",
-      "addons/script.module.teny.codecs/resources/language/resource.language.fr_fr/strings.po": "caad53760d0e253a1f8a1ddcd4f0386def8c5c2bff630175993cc5d625e5ff79",
-      "addons/script.module.teny.codecs/resources/language/resource.language.es_es/strings.po": "b0e00f8c968f9b0f2493098fee48ba14272496f08d2df207311a674dad567587",
-      "addons/script.module.teny.codecs/resources/language/resource.language.ru_ru/strings.po": "96fde9154077a321fa1a40cd1d59404d33467494710e5917275bb02602ea5651",
-      "addons/script.module.teny.codecs/resources/language/resource.language.en_gb/strings.po": "fdfcf1c2a9d8f79575428c3b489e323c2b513c340327ecddabde89167bbcc76a",
+      "addons/script.module.teny.codecs/resources/language/resource.language.de_de/strings.po": "d54584f57154b822ff043df283c7e1b37b590244d58969c542439fd06d48020e",
+      "addons/script.module.teny.codecs/resources/language/resource.language.fr_fr/strings.po": "a5afd3b5162ef9533082930743e595df52e31a8cf95457d7b7ab540079ba451e",
+      "addons/script.module.teny.codecs/resources/language/resource.language.es_es/strings.po": "13695acd13fd9683edb54a3e8cf9447be26c37ac2da0f09beabe0ee599c6b3ff",
+      "addons/script.module.teny.codecs/resources/language/resource.language.ru_ru/strings.po": "220e694c1a971628941197b0f9bf0a822447eb105c29af4ddf6d0f107b817d84",
+      "addons/script.module.teny.codecs/resources/language/resource.language.en_gb/strings.po": "87dce012be99b95db0158d8b3a74010d8dce1ccf82440cdf9f0905bc04a22cd0",
       "addons/script.teny.svet/resources/settings.xml": "67e41cc828e799b1fcaab66ef38a6e5c8f13b4ea5b615af38365410fdb1a76b6",
       "addons/script.teny.svet/resources/media/navigation/index.json": "73aa595de98f3eb201e44b68b4c602764d523f7010bc7ba1653a955496cb565a",
       "addons/script.teny.svet/resources/media/navigation/pictures/film/filters.png": "9ad48dfda5497fefcb2fd6856f5714fe4aec3098ffe1d116424aea401eae4422",
@@ -116,7 +116,8 @@
       "addons/script.teny.svet/resources/media/navigation/pictures/hands/figures.png": "46a48bcb5089a09a582243718f62f7c96e58caa4477d27186876bf0e36d116aa",
       "addons/script.teny.svet/resources/media/navigation/pictures/hands/collections.png": "0487f0d322fec10cf62a1a11947fa17eb9fed689d185a7821693bf5ba3727113",
       "addons/script.teny.svet/resources/media/navigation/pictures/hands/lessons.png": "6ec0efcde3555af7d35320bb3ac12d0495b79c74cbc392addf63c4d3fff40207",
-      "addons/script.teny.svet/resources/media/navigation/pictures/hands/shows.png": "c8a7af7a07f6a3795ce0c2049734bbde9bebd7b2e9306512fbce7b69af9428a8"
+      "addons/script.teny.svet/resources/media/navigation/pictures/hands/shows.png": "c8a7af7a07f6a3795ce0c2049734bbde9bebd7b2e9306512fbce7b69af9428a8",
+      "addons/script.module.teny.codecs/lib/teny/card_info.py": "f130f83012308a8b17218c8d74fc34c5cfac07f8e14d2cc794ae5817d774a8c8"
     },
     "removed_sources": [],
     "whole_product_accepted": false,
@@ -124,7 +125,8 @@
       "reports/kids-selection-source-1.0.12.json",
       "reports/kids-selection-native-1.0.12.json",
       "reports/catalog-settings-pages-source-1.0.11.json",
-      "reports/thumbnail-art-changed-checks-1.0.9.json"
+      "reports/thumbnail-art-changed-checks-1.0.9.json",
+      "reports/card-information-source-1.0.14.json"
     ]
   },
   "navigation_art_changed_paths_accepted": true,
@@ -138,5 +140,34 @@
     "packaging_evidence": "reports/packaging-checks-1.0.13.json",
     "both_branches_packaged": true,
     "whole_product_accepted": false
+  },
+  "card_information_acceptance": {
+    "schema": 1,
+    "functional_version": "1.0.14",
+    "date": "2026-12-04",
+    "kind": "native-card-information-changed-path",
+    "source_checks_passed": true,
+    "targeted_tests": 11,
+    "native_display_pending": false,
+    "source_hashes": {
+      "addons/script.module.teny.codecs/lib/teny/card_info.py": "f130f83012308a8b17218c8d74fc34c5cfac07f8e14d2cc794ae5817d774a8c8",
+      "addons/script.module.teny.codecs/lib/teny/browser.py": "613f94a8901cfae9e5e18dbfdaa7335995bcd6333efe63a23c1bf84a1db6677c",
+      "addons/script.module.teny.codecs/lib/teny/catalog.py": "ed2d45c566c371ba6f7cc9a909468e5f34d2c45e5cafd87c3408114608d7fa3d",
+      "addons/script.module.teny.codecs/lib/teny/service.py": "c33875339ea870dd973868ee1438f1aa2953309de32bb6b99ecbd23de1014b97",
+      "addons/script.module.teny.codecs/resources/ui-string-ids.json": "af96946815cec5cbce266d92c8514b91ac033f7799dd9bc49040e3afead93677",
+      "addons/script.module.teny.codecs/resources/language/resource.language.de_de/strings.po": "d54584f57154b822ff043df283c7e1b37b590244d58969c542439fd06d48020e",
+      "addons/script.module.teny.codecs/resources/language/resource.language.fr_fr/strings.po": "a5afd3b5162ef9533082930743e595df52e31a8cf95457d7b7ab540079ba451e",
+      "addons/script.module.teny.codecs/resources/language/resource.language.es_es/strings.po": "13695acd13fd9683edb54a3e8cf9447be26c37ac2da0f09beabe0ee599c6b3ff",
+      "addons/script.module.teny.codecs/resources/language/resource.language.ru_ru/strings.po": "220e694c1a971628941197b0f9bf0a822447eb105c29af4ddf6d0f107b817d84",
+      "addons/script.module.teny.codecs/resources/language/resource.language.en_gb/strings.po": "87dce012be99b95db0158d8b3a74010d8dce1ccf82440cdf9f0905bc04a22cd0"
+    },
+    "python_compatibility": "reports/language-compatibility.json",
+    "translations": "reports/translation-data-checks.json",
+    "network_requests_on_selection": 0,
+    "whole_product_accepted": false,
+    "Shift_latency_fixed": false,
+    "unrelated_checks_reused": true,
+    "native_display_evidence": "reports/card-information-native-1.0.14.json",
+    "both_python_lines_packaged": true
   }
 }

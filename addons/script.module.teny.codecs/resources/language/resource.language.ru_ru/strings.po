@@ -2131,3 +2131,18 @@ msgstr "Добавить в «Детские»"
 msgctxt "#32524"
 msgid "Remove from children’s selection"
 msgstr "Убрать из «Детских»"
+
+#. teny-key: studio
+msgctxt "#32525"
+msgid "Studio"
+msgstr "Студия"
+
+#. teny-key: card_frames
+msgctxt "#32526"
+msgid "Frames"
+msgstr "Кадров"
+
+#. teny-key: card_offline_complete
+msgctxt "#32527"
+msgid "Fully saved for offline viewing"
+msgstr "Сохранено полностью для просмотра без сети"
