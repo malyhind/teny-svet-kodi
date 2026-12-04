@@ -62,16 +62,16 @@ class Loading(object):
         acquire=Acquirer(self.profile,self.fetcher,self.offers,entries,self.network_config.get('public_base','https://tenireel.ru'));acquire.saved_space=self.saved_space;acquire.catalog_art=getattr(self,'catalog_art',None);return acquire
     def resolve_loading_item(self,params):
         item=params.get('item')
-        context={k:item[k] for k in ('collection_id','catalog_collection') if item and item.get(k)}
+        context={k:(item or params)[k] for k in ('collection_id','catalog_collection') if (item or params).get(k)}
+        require(context.get('catalog_collection') in (None,'all','kids'),'catalog.invalid_setting')
         if item and item.get('ownership')=='remote' and item.get('content_key'):
-            candidates=self.catalog.copies(item['content_key'],item.get('edition_id'))
+            candidates=self.catalog.copies(item['content_key'],item.get('edition_id'),context.get('catalog_collection'))
             wanted=item;item=next((i for i in candidates if i.get('ownership')=='remote' and i['content_key']==wanted['content_key'] and i.get('revision_key')==wanted.get('revision_key') and i.get('copy_key')==wanted.get('copy_key')),None)
             require(item,'catalog.item_missing')
         elif item and item.get('content_key') and (item.get('catalogued') or item.get('copy_id') or item.get('revision_key')):
-            item=self.catalog.find(item['content_key'],None if item.get('general_card') else item.get('revision_key'),None if item.get('general_card') else item.get('copy_id'))
+            item=self.catalog.find(item['content_key'],None if item.get('general_card') else item.get('revision_key'),None if item.get('general_card') else item.get('copy_id'),context.get('catalog_collection'))
         elif item:item=dict(item)
-        else:item=self.catalog.find(params['content_key'],params.get('revision_key'),params.get('copy_id'))
-        require(context.get('catalog_collection') in (None,'all','kids'),'catalog.invalid_setting')
+        else:item=self.catalog.find(params['content_key'],params.get('revision_key'),params.get('copy_id'),context.get('catalog_collection'))
         require(self.policy.allowed(item,context.get('catalog_collection')),'policy.denied')
         item=dict(item,**context)
         self.prefs.bind_item(item,self.catalog.namespace())
@@ -184,12 +184,13 @@ class Loading(object):
             except TenyError as error:self.error=error.as_dict()
         return result
     def begin_work_update(self,params):
-        item=self.catalog.find(params['content_key']);new=item.get('update_available');require(new,'catalog.item_missing')
+        item=self.catalog.find(params['content_key'],collection=params.get('catalog_collection'));new=item.get('update_available');require(new,'catalog.item_missing')
+        new=dict(new,catalog_collection=item.get('catalog_collection'))
         return self.begin_download({'item':new},work_update=True)
     def begin_download(self,params,retry=None,automatic=False,work_update=False,resolved_item=None,offer_snapshot=None):
         require(not self.db.readonly,'storage.newer_schema')
         item=dict(retry['item']) if retry else dict(resolved_item) if resolved_item is not None else self.resolve_loading_item(params)
-        require(self.policy.allowed(item),'policy.denied')
+        require(self.policy.allowed(item,item.get('catalog_collection')),'policy.denied')
         options=self.loading_options(item,params,offer_snapshot) if automatic or not retry else dict(retry['options'])
         spec=dict(retry['root']) if retry else self.registry.root_spec('save',self.prefs)
         self.refresh_saved_space(spec)
@@ -279,7 +280,7 @@ class Loading(object):
                     from .catalog import version_order
                     prior=[i for i in self.catalog.package_items() if i.get('content_key')==metadata['content_key'] and (i.get('bundled') or i.get('ownership') in ('managed-saved','user-source'))]
                     replacing=owner.get('operation')=='download' and bool(prior) and version_order(metadata.get('version'))>max(version_order(i.get('version')) for i in prior)
-                    copy_id=self.registry.commit(bundle,None if owner.get('operation')=='voice.import' else self.policy,self.prefs);job.update(copy_id=copy_id,content_key=bundle.index['content_key'],root_id=bundle.root.id)
+                    copy_id=self.registry.commit(bundle,None if owner.get('operation')=='voice.import' else self.policy,self.prefs,job.get('plan',{}).get('item',{}).get('catalog_collection'));job.update(copy_id=copy_id,content_key=bundle.index['content_key'],root_id=bundle.root.id)
                     self.catalog.editions.installed(metadata,replacing)
                     self.collection_epoch+=1
                     job['plan'].pop('staging_bundle',None)
@@ -288,7 +289,7 @@ class Loading(object):
         if self.journal:self.journal.save(job)
         return True
     def delete_loading_copy(self,params):
-        copy_id=params['copy_id'];rows=self.catalog.copies(params['content_key']);item=next((i for i in rows if i.get('copy_id')==copy_id),None);require(item,'storage.copy_missing')
+        copy_id=params['copy_id'];rows=self.catalog.copies(params['content_key'],collection=params.get('catalog_collection'));item=next((i for i in rows if i.get('copy_id')==copy_id),None);require(item,'storage.copy_missing')
         pending=next((ident for ident,value in self.delete_jobs.items() if value==copy_id),None)
         if pending:return {'job_id':pending}
         scope=self.catalog.scope;receipt=self.registry.receipt(copy_id,scope);require(receipt,'storage.not_owned')

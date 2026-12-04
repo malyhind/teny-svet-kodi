@@ -53,8 +53,11 @@ class ListItem(object):
     def addContextMenuItems(self,value):self.context=value
 
 class Dialog(object):
-    answers=[];messages=[];options=[]
-    def select(self,title,labels,**kwargs):self.messages.append((title,labels));self.options.append(kwargs);return self.answers.pop(0) if self.answers else -1
+    answers=[];messages=[];options=[];rows=[]
+    def select(self,title,labels,**kwargs):
+        self.rows.append(labels)
+        self.messages.append((title,[row.values.get('label','') if isinstance(row,ListItem) else row for row in labels]))
+        self.options.append(kwargs);return self.answers.pop(0) if self.answers else -1
     def contextmenu(self,labels):return self.select('',labels)
     def ok(self,*args):self.messages.append(args)
     def notification(self,*args,**kwargs):self.messages.append(args)
@@ -332,6 +335,8 @@ class UserInterfaceContract(unittest.TestCase):
         self.app.news_settings();self.assertFalse(values['news_on_home'])
         self.assertEqual([p for m,p in self.client.sync_calls if m=='settings.set'],[{'key':'news_on_home','value':False}])
         self.assertTrue(any(self.app.tr('off') in label for label in Dialog.messages[-1][1]))
+        self.assertTrue(any(self.app.tr('news_on_home') in label for label in Dialog.messages[-1][1]))
+        self.assertFalse(any(self.app.tr('show_on_home') in label for label in Dialog.messages[-1][1]))
     def test_empty_news_remains_accessible_in_settings(self):
         self.client.sync=lambda method,params=None:{'items':[],'scope_id':'public'}
         self.app.news_list();self.assertEqual(Dialog.messages,[(self.app.tr('news'),self.app.tr('empty_news'))])

@@ -91,11 +91,13 @@ class Catalog(object):
         if ready:self.unavailable_copies.discard(ready)
         if before!=self.unavailable_copies:self.availability_revision+=1
 
-    def decorate(self,item):
-        candidates=[i for i in (self.offers.items() if self.offers else []) if i.get('content_key')==item.get('content_key') and not i.get('unsupported_features') and not pdf_only(i) and self.policy.allowed(i)]
+    def decorate(self,item,collection=None):
+        item=dict(item);item.pop('catalog_collection',None)
+        if collection=='kids':item['catalog_collection']='kids'
+        candidates=[i for i in (self.offers.items() if self.offers else []) if i.get('content_key')==item.get('content_key') and not i.get('unsupported_features') and not pdf_only(i) and self.policy.allowed(i,collection)]
         latest=max(candidates,key=lambda i:version_order(i.get('version'))) if candidates else None
         if latest and version_order(latest.get('version'))<=version_order(item.get('version')):latest=None
-        return self.editions.decorate(item,latest,item.get('version') if item.get('managed_uri') or item.get('path') or item.get('bundled') else None)
+        return self.policy.kids_metadata(self.editions.decorate(item,latest,item.get('version') if item.get('managed_uri') or item.get('path') or item.get('bundled') else None))
 
     def collection_works(self,query=None):
         query=query or {};seen=set();result=[]
@@ -113,7 +115,7 @@ class Catalog(object):
         from .collections import next_part
         if not self.policy.allowed(current,current.get('catalog_collection')):return None
         item=next_part(current,self.collection_works({'collection':current.get('catalog_collection')}))
-        return self.decorate(item) if item else None
+        return self.decorate(item,current.get('catalog_collection')) if item else None
 
     def archive(self):
         if os.path.isfile(self.archive_path):return ArchiveIndex(self.archive_path,self.namespace())
@@ -123,12 +125,12 @@ class Catalog(object):
     def set_scope(self,scope):
         self.availability(reset=True);self.scope=scope;self.archive_path=os.path.join(self.profile,'catalog',scope_file(scope)+'.sqlite')
 
-    def query(self,query):
+    def query(self,query,all_items=False,archive_override=None):
         from .film_voice_index import FilmVoices
         voices=FilmVoices(self.offers.items(('film-voices',)) if self.offers else [])
         shelf=query.get('view')
         require(shelf in (None,'favorites','downloaded'),'catalog.invalid_setting')
-        result=self.shelf(shelf) if shelf else self.package_items()
+        result=self.shelf(shelf,query.get('collection')) if shelf else self.package_items()
         result=self.policy.filter([voices.decorate(i) for i in result if i.get('kind') not in ('voice','film-voice') and not i.get('unsupported_features') and not pdf_only(i)],query.get('collection'))
         # Keep the latest compatible package on a general card; exact versions remain in copies.
         result.sort(key=self.preference,reverse=True)
@@ -137,8 +139,8 @@ class Catalog(object):
             ident=item.get('content_key') or item.get('id')
             if ident in seen:continue
             if matches(item,query):seen.add(ident);output.append(item)
-        archive=self.archive();archive_total=0
-        offset=max(0,int(query.get('offset',0)));limit=max(1,min(500,int(query.get('limit',60))))
+        archive=archive_override or self.archive();archive_total=0
+        offset=max(0,int(query.get('offset',0)));limit=2147483647 if all_items else max(1,min(500,int(query.get('limit',60))))
         if not shelf and not query.get('series') and archive and query.get('kind') in (None,'','all','film','slides'):
             remote=archive.query(dict(query,offset=0,limit=offset+limit+len(output)),self.policy,voices)
             archive_total=remote['total'];overlap=0
@@ -151,16 +153,16 @@ class Catalog(object):
             output.sort(key=lambda i:(positive((membership(i,query['series']) or {}).get('part_number')),sort_key(i)))
             output=[dict(i,collection_id=query['series'],catalog_collection=query.get('collection') or 'all') for i in output]
         else:output.sort(key=lambda i:sort_key(i,query.get('sort')))
-        offset=max(0,int(query.get('offset',0)));limit=max(1,min(500,int(query.get('limit',60))))
-        return {'items':[dict(self.decorate(i),general_card=shelf!='downloaded') for i in output[offset:offset+limit]],'total':len(output)+archive_total,'offset':offset,
+        offset=max(0,int(query.get('offset',0)));limit=2147483647 if all_items else max(1,min(500,int(query.get('limit',60))))
+        return {'items':[dict(self.decorate(i,query.get('collection')),general_card=shelf!='downloaded') for i in output[offset:offset+limit]],'total':len(output)+archive_total,'offset':offset,
                 'catalog_state':'ready' if archive else 'missing','scope_id':self.scope}
 
-    def shelf(self,view):
+    def shelf(self,view,collection=None):
         if view=='favorites':rows=self.db.query('SELECT content_key FROM favorites')
         else:rows=self.db.query("SELECT releases.content_key,releases.revision_key,copies.copy_id FROM copies JOIN releases USING(release_key) WHERE copies.ownership='managed-saved' AND copies.state='ready'")
         result=[]
         for row in rows:
-            try:result.append(self.find(row['content_key'],row.get('revision_key'),row.get('copy_id')))
+            try:result.append(self.find(row['content_key'],row.get('revision_key'),row.get('copy_id'),collection))
             except TenyError as error:
                 if error.code not in ('storage.source_missing','catalog.item_missing','policy.denied'):raise
         return [self.editions.decorate(i) for i in result]
@@ -172,7 +174,7 @@ class Catalog(object):
     def local_item(self,row):
         item=json.loads(row['metadata_json']);info=json.loads(row.get('provenance_json') or '{}')
         # Navigation intent belongs to the caller, never to stored work metadata.
-        item.pop('general_card',None)
+        for field in ('general_card','catalog_collection','collection_id','kids_included'):item.pop(field,None)
         if item.get('_scope_id') not in (None,self.scope) or info.get('scope_id') not in (None,self.scope):return None
         item.update({k:v for k,v in row.items() if k not in ('metadata_json','provenance_json')})
         item['managed_uri']=row['uri'];item.pop('path',None)
@@ -183,27 +185,27 @@ class Catalog(object):
         if 'available_voices' in info:item['available_voices']=info['available_voices']
         return None if pdf_only(item) else item
 
-    def copies(self,content_key,edition_id=None):
+    def copies(self,content_key,edition_id=None,collection=None):
         rows=self.db.query('SELECT copies.*,releases.content_key,releases.revision_key,releases.metadata_json,releases.version,works.kind FROM copies JOIN releases USING(release_key) JOIN works USING(content_key) WHERE content_key=?',(content_key,))
         result=[]
         for row in rows:
             item=self.local_item(row)
-            if item is not None and self.policy.allowed(item):result.append(item)
+            if item is not None and self.policy.allowed(item,collection):result.append(item)
         result.sort(key=lambda item:(version_order(item.get('version','0')),item.get('ownership')=='managed-saved'),reverse=True)
         for item in (self.offers.items() if self.offers else []):
-            if item['content_key']==content_key and self.policy.allowed(item):result.append(dict(item,ownership='remote',state='remote'))
+            if item['content_key']==content_key and self.policy.allowed(item,collection):result.append(dict(item,ownership='remote',state='remote'))
         archive=self.archive()
         if archive:
             original=archive.find(content_key) if not edition_id else None
             edition_id=edition_id or (original or {}).get('edition_id')
             if edition_id:
-                for item in self.policy.filter(archive.copies(edition_id)):
+                for item in self.policy.filter(archive.copies(edition_id),collection):
                     item.update(ownership='remote',state='remote');result.append(item)
         for item in self.bundled:
-            if item.get('content_key')==content_key and self.policy.allowed(item) and not any(i.get('copy_id')==item.get('copy_id') for i in result):result.append(dict(item,state='ready',ownership='bundled'))
-        return [dict(self.editions.decorate(i),general_card=False) for i in result if not pdf_only(i)]
+            if item.get('content_key')==content_key and self.policy.allowed(item,collection) and not any(i.get('copy_id')==item.get('copy_id') for i in result):result.append(dict(item,state='ready',ownership='bundled'))
+        return [dict(self.decorate(i,collection),general_card=False) for i in result if not pdf_only(i)]
 
-    def find(self,content_key,revision_key=None,copy_id=None):
+    def find(self,content_key,revision_key=None,copy_id=None,collection=None,for_settings=False):
         choices=[]
         for row in self.db.query("SELECT copies.*,works.kind,releases.metadata_json,releases.content_key,releases.revision_key FROM copies JOIN releases USING(release_key) JOIN works USING(content_key) WHERE works.content_key=? AND copies.state IN ('ready','viewable')",(content_key,)):
             item=self.local_item(row)
@@ -216,10 +218,10 @@ class Catalog(object):
         choices=[i for i in choices if not pdf_only(i) and (not copy_id or i.get('copy_id')==copy_id) and (not revision_key or i.get('revision_key')==revision_key)]
         if choices:
             if copy_id or revision_key:
-                item=sorted(choices,key=self.preference,reverse=True)[0];require(self.policy.allowed(item),'policy.denied')
+                item=sorted(choices,key=self.preference,reverse=True)[0];require(for_settings or self.policy.allowed(item,collection),'policy.denied')
             else:
-                choices=self.policy.filter([i for i in choices if not i.get('unsupported_features')]);require(choices,'policy.denied');item=sorted(choices,key=self.preference,reverse=True)[0]
-            return dict(self.decorate(item),general_card=not (copy_id or revision_key))
+                choices=[i for i in choices if not i.get('unsupported_features') and (for_settings or self.policy.allowed(i,collection))];require(choices,'policy.denied');item=sorted(choices,key=self.preference,reverse=True)[0]
+            return dict(self.decorate(item,collection),general_card=not (copy_id or revision_key))
         raise TenyError('storage.source_missing' if copy_id or revision_key else 'catalog.item_missing')
 
     def register_bundled(self):

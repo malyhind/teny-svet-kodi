@@ -1,0 +1,10 @@
+[
+  {
+    "id": "next_page",
+    "prompt": "Use case: illustration-story. Create a NEW wide 16:9 menu illustration for a catalogue pagination command: NEXT PAGE. Use the attached image as a STYLE REFERENCE ONLY: tactile layered cut-paper picturebook, soft paper fibres, dark navy background, amber, cream and dusty plum palette, soft warm light, same illustration family. Main subject: an open illustrated catalogue album whose pages contain a GRID of multiple small illustrated story cards, with a large clearly visible page curling over as it is turned towards the next right-hand spread. Add a LARGE bold golden curved arrow pointing RIGHT across the foreground, immediately legible at thumbnail size. This means turning a whole PAGE of catalogue cards, not moving to the next frame of a film. A small stack of paper pages supports the album. Comfortable margins; complete charming illustration, not a floating UI glyph. No projector, no cinematic reels, no words, letters, digits, logos, labels or watermarks."
+  },
+  {
+    "id": "previous_page",
+    "prompt": "Use case: illustration-story. Create a NEW wide 16:9 menu illustration for a catalogue pagination command: PREVIOUS PAGE. Use the attached image as a STYLE REFERENCE ONLY: tactile layered cut-paper picturebook, soft paper fibres, dark navy background, amber, cream and dusty plum palette, soft warm light, same illustration family. Main subject: an open illustrated catalogue album whose pages contain a GRID of multiple small illustrated story cards, with a large clearly visible page curling over as it is turned back to the previous left-hand spread. Add a LARGE bold golden curved arrow pointing LEFT across the foreground, immediately legible at thumbnail size. This means turning a whole PAGE of catalogue cards, not moving to the next frame of a film. A small stack of paper pages supports the album. Comfortable margins; complete charming illustration, not a floating UI glyph. No projector, no cinematic reels, no words, letters, digits, logos, labels or watermarks."
+  }
+]

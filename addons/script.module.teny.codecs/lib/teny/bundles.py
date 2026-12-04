@@ -158,13 +158,15 @@ class BundleRegistry(object):
         rows=self.db.query('SELECT root_id FROM roots WHERE uri=?',(uri,))
         if ident is None and rows:ident=rows[0]['root_id']
         return {'uri':uri,'root_id':ident}
-    def commit(self,bundle,policy=None,prefs=None):
+    def commit(self,bundle,policy=None,prefs=None,collection=None):
         with bundle.lock:value=json.loads(json_bytes(bundle.index).decode('utf8'))
         require(value['state'] in ('ready','viewable'),'storage.incomplete_bundle')
         require(value['mode']!='save' or value['complete'],'storage.offline_incomplete')
-        bundle.root.verify();metadata=dict(value['metadata']);metadata.pop('general_card',None);metadata['package_kind']=metadata.get('kind');metadata['kind']='film' if value['kind']=='video' else value['kind']
+        bundle.root.verify();metadata=dict(value['metadata'])
+        for field in ('general_card','catalog_collection','collection_id','kids_included'):metadata.pop(field,None)
+        metadata['package_kind']=metadata.get('kind');metadata['kind']='film' if value['kind']=='video' else value['kind']
         if value['kind'] in ('hands','figure','lesson'):metadata['hands_kind']='figure' if value['kind']=='figure' else metadata.get('package_kind','show')
-        if policy:require(policy.allowed(metadata),'policy.denied')
+        if policy:require(policy.allowed(dict(metadata,content_key=value['content_key']),collection),'policy.denied')
         ck,rk=value['content_key'],value['revision_key'];release=ck+'/'+rk
         prior=self.db.query('SELECT metadata_json FROM releases WHERE release_key=?',(release,))
         if prior:

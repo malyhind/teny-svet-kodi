@@ -3,7 +3,7 @@ from __future__ import absolute_import,unicode_literals
 import json
 from .compat import text_type
 from .errors import require
-from .policy import TOPICS,topic_id
+from .policy import TOPICS,topic_id,kids_item_kind,kids_item_id
 KINDS=('film','slides','theatre','hands')
 def section(kind):
     kind='hands' if kind in ('figure','lesson') else kind
@@ -39,7 +39,7 @@ class CatalogSettings(object):
             for value in candidates:
                 value=topic_id(value)
                 if value=='for-adults' or value=='adults' and (collection=='kids' or not self.prefs.get('adult_access')):continue
-                if rule.get('mode')=='only' and value not in chosen or rule.get('mode')!='only' and value in chosen:continue
+                if collection!='kids' and (rule.get('mode')=='only' and value not in chosen or rule.get('mode')!='only' and value in chosen):continue
                 result.add(value)
         return sorted(result)
     def get(self,kind):
@@ -54,6 +54,17 @@ class CatalogSettings(object):
         key='entry' if 'entry' in patch else 'policy'
         value=entry(patch[key]) if key=='entry' else policy(patch[key],self.access.rule(kind))
         self.prefs.set('catalog_'+key+'_'+kind,value);return self.get(kind)
+    def include_kids(self,item,include):
+        self.access.require_settings();kind=kids_item_kind(item)
+        require(kind and isinstance(include,bool),'catalog.invalid_setting')
+        edition=kids_item_id(item);current=self.access.rule(kind)
+        added=set(current.get('kids_added',[]));removed=set(current.get('kids_removed',[]))
+        added.discard(edition);removed.discard(edition)
+        if include:added.add(edition)
+        else:removed.add(edition)
+        updated=dict(current,kids_added=sorted(added),kids_removed=sorted(removed))
+        if updated!=current:self.prefs.set('catalog_policy_'+kind,updated)
+        return {'kind':kind,'item_id':edition,'included':self.access.kids_includes(item)}
     def query(self,kind):
         chosen=self.get(kind)['entry']
         if chosen['mode']=='kids':return dict({'collection':'kids'},**({'topic':chosen['topic']} if chosen.get('topic') else {}))

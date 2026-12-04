@@ -14,7 +14,7 @@ from teny.identity import package_version
 from teny.updates import index_packages
 
 def check(output=None):
-    output=output or ROOT/'dist';release=json.loads((output/'release.json').read_text());records=[];module_members={}
+    output=output or ROOT/'dist';release=json.loads((output/'release.json').read_text());records=[];module_members={};navigation_members={}
     provider_id='script.module.teny.openmpt';pins=json.loads((ROOT/'docs/openmpt-provider-lock.json').read_text());native_count=0
     for line,api,modern in [('legacy','2.25.0',False),('modern','3.0.0',True)]:
         directory=output/'repository'/line;data=(directory/'addons.xml').read_bytes();index=ET.fromstring(data)
@@ -63,6 +63,20 @@ def check(output=None):
                     assert ident+'/settings_service.py' in names
                     assert metadata.findtext('./extension[@point="xbmc.addon.metadata"]/assets/icon')=='icon.png'
                     assert archive.read(ident+'/icon.png')==(ROOT/'addons'/ident/'icon.png').read_bytes()
+                    nav_prefix=ident+'/resources/media/navigation/'
+                    nav_index=json.loads(archive.read(nav_prefix+'index.json'))
+                    nav_hashes={}
+                    for row in nav_index['files']:
+                        payload=archive.read(ident+'/'+row['path'])
+                        assert len(payload)==row['bytes'] and hashlib.sha256(payload).hexdigest()==row['sha256']
+                        assert payload==(ROOT/'addons'/ident/row['path']).read_bytes(), 'Stale navigation artwork: '+row['path']
+                        nav_hashes[row['path']]=row['sha256']
+                    assert nav_index==json.loads((ROOT/'addons'/ident/'resources/media/navigation/index.json').read_text())
+                    assert {ident+'/'+p for p in nav_hashes}=={n for n in names if n.startswith(nav_prefix) and n.endswith('.png')}
+                    assert len(nav_hashes)==68 and not any(n.startswith(nav_prefix) and n.endswith('.svg') for n in names)
+                    navigation_members[line]=nav_hashes
+                    for kind in ('film','slides','theatre','hands'):
+                        assert archive.read(ident+'/resources/media/'+kind+'.jpg')==(ROOT/'source-data/artwork'/('home-'+kind+'.jpg')).read_bytes(), 'Approved main picture changed'
                     assert ident+'/browser.py' in names and ident+'/default.py' in names
                     skin=ident+'/resources/skins/Default/1080i/'
                     assert not any(skin+n in names for n in ('Main.xml','MainLight.xml','Updates.xml'))
@@ -133,11 +147,13 @@ def check(output=None):
                         assert hashlib.sha256(archive.read(ident+'/'+entry['install_path'])).hexdigest()==entry['sha256']
                 records.append({'line':line,'id':ident,'version':version,'sha256':digest,'own_executable_payloads':0,'status':'passed'})
     assert len(module_members)==4 and all(v==next(iter(module_members.values())) for v in module_members.values())
+    assert navigation_members['legacy']==navigation_members['modern']
     assert native_count==len(pins['native_files'])*2
     report={'schema':1,'kind':'development-packaging' if release.get('development',True) else 'release-artifact-acceptance','functional_version':release['functional_version'],'passed':True,
             'own_executable_payloads':0,'same_python_core_both_lines':True,'bundled_archives':100,'entries':records,
             'python_sources_match_worktree':True,'music_assets_and_presets_verified':True,'desktop_provider_pinned_native_files':len(pins['native_files']),'host_dependency_selection_verified':True,
             'native_configure_entry_both_lines':True,'native_browser_and_secondary_script_both_lines':True,'custom_catalogue_templates_shipped':False,
+            'same_navigation_art_both_lines':True,'local_navigation_PNG_resources':68,'four_approved_main_images_preserved':True,
             'full_functional_conformance':False,'publication_performed':False}
     (ROOT/'reports').mkdir(exist_ok=True)
     (ROOT/'reports/packaging-checks.json').write_text(json.dumps(report,indent=2)+'\n')

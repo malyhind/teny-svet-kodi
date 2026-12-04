@@ -24,7 +24,8 @@ class NativeBrowserContract(unittest.TestCase):
         self.browser('section',query).run();labels=[r[1].values['label'] for r in self.plugin.rows];self.assertIn(self.ui.tr('with_sound'),labels)
         self.assertEqual(labels[1],self.ui.tr('with_sound'));self.assertLess(labels.index(self.ui.tr('with_sound')),labels.index(self.ui.tr('filters')))
         self.assertTrue(self.plugin.rows[1][2]);self.assertEqual(self.plugin.rows[1][1].values['teny.row_role'],'navigation')
-        self.assertEqual(self.plugin.rows[1][1].art['thumb'],self.ui.section_art('film'))
+        self.assertTrue(self.plugin.rows[1][1].art['thumb'].endswith('/navigation/pictures/common/sound.png'))
+        self.assertNotEqual(self.plugin.rows[1][1].art['thumb'],self.ui.section_art('film'))
         sound_query=json.loads(module.parameters(self.plugin.rows[1][0].split('?',1)[1])['query']);self.assertEqual(sound_query,{'kind':'film','with_sound':True})
         self.action('with_sound',query);expected={'kind':'film','with_sound':True};self.assertEqual(self.updated_query(),expected)
         self.action('with_sound',expected);expected.pop('with_sound');self.assertEqual(self.updated_query(),expected)
@@ -38,6 +39,8 @@ class NativeBrowserContract(unittest.TestCase):
         self.ui.start=lambda native,operation:operation();self.plugin=Plugin();self.builtins=[]
         patcher=patch.object(module.xbmc,'executebuiltin',side_effect=self.builtins.append,create=True);patcher.start();self.addCleanup(patcher.stop)
         patcher=patch.object(module.xbmc,'getInfoLabel',return_value='',create=True);patcher.start();self.addCleanup(patcher.stop)
+        self.home=fixtures.Window()
+        patcher=patch.object(module.xbmcgui,'Window',return_value=self.home,create=True);patcher.start();self.addCleanup(patcher.stop)
         fixtures.Dialog.answers=[];fixtures.Dialog.messages=[];fixtures.Dialog.options=[]
         self.responses={'history':[],'news.list':{'items':[],'scope_id':'public','unread':[]},'catalog.query':{'items':[],'total':0},'catalog.enter':{'entry_query':{}}}
         def sync(method,params=None,**kwargs):self.client.sync_calls.append((method,params or {}));return self.responses[method]
@@ -61,7 +64,7 @@ class NativeBrowserContract(unittest.TestCase):
         self.browser('list',{'kind':'film','sort':'year_desc'}).run()
         self.assertEqual(self.plugin.sort,self.plugin.SORT_METHOD_UNSORTED)
         self.assertEqual([r[1].values['teny.content_key'] for r in self.plugin.rows[:2]],['B','A'])
-        self.assertEqual(module.parameters(self.plugin.rows[-1][0].split('?',1)[1])['route'],'list')
+        self.assertEqual(module.parameters(self.plugin.rows[-1][0].split('?',1)[1])['route'],'page')
     def test_work_art_uses_only_owned_loopback_and_neutral_title_year(self):
         owned='http://127.0.0.1:19231/teny-svet-covers/namespace/capability/key'
         self.responses['catalog.query']={'items':[

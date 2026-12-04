@@ -417,6 +417,18 @@
     "topic_dvizhenie": 32508,
     "topic_etyudy": 32509,
     "topic_svet-i-ekran": 32510,
-    "topic_perehody": 32511
+    "topic_perehody": 32511,
+    "thumbnails": 32512,
+    "thumbnail_counts": 32513,
+    "thumbnail_folder": 32514,
+    "thumbnail_sync": 32515,
+    "thumbnail_pause": 32516,
+    "thumbnail_clear": 32517,
+    "thumbnail_clear_confirm": 32518,
+    "thumbnail_offline": 32519,
+    "news_on_home": 32521,
+    "kids_topics": 32522,
+    "kids_add": 32523,
+    "kids_remove": 32524
   }
 }

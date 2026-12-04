@@ -7,7 +7,7 @@ from .compat import PriorityQueue,text,json_bytes
 from .database import utc_now
 from .errors import TenyError
 
-PRIORITY={'render':0,'unit':0,'open':1,'text':2,'text.document':2,'download':2,'import':2,'news.refresh':4,'updates.check':4,'updates.prepare':3}
+PRIORITY={'render':0,'unit':0,'open':1,'text':2,'text.document':2,'download':2,'import':2,'news.refresh':4,'updates.check':4,'updates.prepare':3,'thumbnails.step':9}
 TRANSIENT=('render','unit','open','text','text.document')
 
 class Journal(object):

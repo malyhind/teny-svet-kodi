@@ -136,8 +136,8 @@ msgstr "Autor"
 
 #. teny-key: auto
 msgctxt "#32122"
-msgid "Continuous"
-msgstr "Fortlaufend"
+msgid "Automatic slideshow"
+msgstr "Automatische Wiedergabe"
 
 #. teny-key: automatic
 msgctxt "#32123"
@@ -2080,3 +2080,55 @@ msgstr "Licht und Leinwand"
 msgctxt "#32511"
 msgid "Transitions"
 msgstr "Übergänge"
+
+msgctxt "#32512"
+msgid "Film thumbnails"
+msgstr "Vorschaubilder für Bildbänder"
+
+msgctxt "#32513"
+msgid "{done}/{total}; stored: {stored} files, {mib} MiB"
+msgstr "{done}/{total}; gespeichert: {stored} Dateien, {mib} MiB"
+
+msgctxt "#32514"
+msgid "Thumbnail storage folder"
+msgstr "Speicherordner für Vorschaubilder"
+
+msgctxt "#32515"
+msgid "Download / resume / update"
+msgstr "Herunterladen / fortsetzen / aktualisieren"
+
+msgctxt "#32516"
+msgid "Pause thumbnail downloads"
+msgstr "Herunterladen der Vorschaubilder pausieren"
+
+msgctxt "#32517"
+msgid "Delete saved thumbnails"
+msgstr "Gespeicherte Vorschaubilder löschen"
+
+msgctxt "#32518"
+msgid "Delete this thumbnail library? Films, speech, other storage and built-in artwork will be kept."
+msgstr "Diese Vorschaubild-Bibliothek löschen? Bildbänder, Sprachaufnahmen, andere Speicher und integrierte Bilder bleiben erhalten."
+
+msgctxt "#32519"
+msgid "Offline: saved thumbnails remain available"
+msgstr "Offline: gespeicherte Vorschaubilder bleiben verfügbar"
+
+#. teny-key: news_on_home
+msgctxt "#32521"
+msgid "Show news on home"
+msgstr "Nachrichten auf der Startseite anzeigen"
+
+#. teny-key: kids_topics
+msgctxt "#32522"
+msgid "Rubrics in the children’s selection"
+msgstr "Rubriken der Kinderauswahl"
+
+#. teny-key: kids_add
+msgctxt "#32523"
+msgid "Add to children’s selection"
+msgstr "Zur Kinderauswahl hinzufügen"
+
+#. teny-key: kids_remove
+msgctxt "#32524"
+msgid "Remove from children’s selection"
+msgstr "Aus der Kinderauswahl entfernen"

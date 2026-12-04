@@ -92,6 +92,7 @@ CATEGORIES = [
                           'adult_access', 'auto_update_installed', ('action', 'refresh_catalogue')]),
     ('network', ['online', ('action', 'network')]),
     ('storage', [('action', 'jobs'), ('action', 'read_folder'), ('action', 'save_folder'),
+                 ('action', 'thumbnails'),
                  'temp_budget', 'saved_budget', 'protect_favorites',
                  ('action', 'cleanup'), ('action', 'cleanup_covers')]),
     ('news', ['news_on_home', ('action', 'news')]),
@@ -109,7 +110,6 @@ def label(key):
     if key.startswith('voice_mode_'):return 'voice'
     if key.startswith('auto_voice_'):return 'voice_auto_download'
     if key == 'update_on_home':return 'show_on_home'
-    if key == 'news_on_home':return 'show_on_home'
     if key == 'online':return 'online_access'
     return {'saved_voice': 'saved', 'catalog_film': 'film', 'catalog_slides': 'slides',
             'catalog_theatre': 'theatre', 'catalog_hands': 'hands'}.get(key, key)

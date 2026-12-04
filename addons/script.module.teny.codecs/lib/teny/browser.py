@@ -84,7 +84,7 @@ class Commands(App):
                         labels.append(self.filter_label(key,current) if current not in (None,'',[]) else self.tr(key)+': '+self.tr('all'))
                         continue
                     labels.append(self.tr(key)+': '+value)
-                choice=xbmcgui.Dialog().select(self.tr('filters'),labels,preselect=selected)
+                choice=self.select_menu(self.tr('filters'),['apply_filters']+keys,labels,preselect=selected)
                 if choice<0:
                     self.nav.current.update(query=before,base_query=base_before,kind=kind_before);return
                 selected=choice
@@ -110,12 +110,14 @@ class Browser(object):
         self.query=checked_query(json.loads(self.params.get('query','{}')));self.rows=[]
     @property
     def tr(self):return self.ui.tr
+    def menu_art(self,key,thumb=None):
+        return self.ui.menu_art(key,thumb,kind=section_kind(self.query.get('kind')))
     def row(self,label,url,folder=False,item=None,art=None,description='',role=None):
         entry=xbmcgui.ListItem(label=label,label2=description)
         entry.setProperty('IsPlayable','false')
         entry.setProperty('teny.row_role',role or ('work' if item else 'navigation' if folder else 'command'))
         icon=art or 'DefaultFolder.png' if folder else art or 'DefaultFile.png'
-        entry.setArt({'icon':icon,'thumb':icon})
+        entry.setArt(art if isinstance(art,dict) else {'icon':icon,'thumb':icon})
         if folder and description:video_info(entry,{'title':label,'plot':description})
         if item:
             entry.setProperty('teny.content_key',item.get('content_key',''))
@@ -126,6 +128,7 @@ class Browser(object):
             if year.isdigit():info['year']=int(year)
             video_info(entry,info)
             actions=['favorite','download','copies','info']
+            if self.ui.kids_action(item):actions.append(self.ui.kids_action(item))
             if item.get('update_available'):actions.append('update_work')
             if item.get('kind')!='slides':actions.append('voice')
             if item.get('ownership') in ('managed-temp','managed-saved'):actions.append('delete')
@@ -135,7 +138,7 @@ class Browser(object):
             entry.addContextMenuItems(context)
         self.rows.append((url,entry,folder))
     def command(self,key,route=None,query=None,**params):
-        self.row(self.tr(key),location(route or key,self.query if query is None else query,**params))
+        self.row(self.tr(key),location(route or key,self.query if query is None else query,**params),art=self.menu_art(key))
     def work(self,item,label=None):
         value=item.get('artwork') or {};art=value.get('url','');parsed=urlsplit(art)
         if parsed.scheme!='http' or parsed.hostname!='127.0.0.1' or parsed.username or parsed.password or not parsed.path.startswith('/teny-svet-covers/'):art='DefaultVideo.png'
@@ -147,6 +150,7 @@ class Browser(object):
         notice=self.tr('notice_'+item['novelty']) if item.get('novelty') in ('new','new_version','updated') else ''
         self.row(title+' · '+(year or self.tr('unknown_year'))+(' · '+notice if notice else ''),location('open',self.query,item),item=item,art=art,description=year)
     def finish(self,title,content='files'):
+        self.plugin.setProperty(self.handle,'teny.catalog_policy','true')
         self.plugin.setProperty(self.handle,'teny.catalog_art','true' if self.params.get('route') in ('facets','series') else '')
         keys=[row[1].getProperty('teny.cover_id') for row in self.rows if row[1].getProperty('teny.cover_id')]
         self.plugin.setProperty(self.handle,'teny.cover_keys',json.dumps(keys))
@@ -162,17 +166,17 @@ class Browser(object):
             if (update.get('available') or {}).get('available'):
                 notice=self.tr('update_prepared' if update.get('ready') else 'update_available')+' '+text(update.get('release') or '')
                 if update.get('activity')=='prepare':notice+=' · '+self.tr('preparing')
-                self.row(notice,location('updates'))
+                self.row(notice,location('updates'),art=self.menu_art('updates'))
         for kind in ['film','slides','theatre','hands']:
             self.row(self.tr(kind),location('section',{'kind':kind},entry='1'),True,art=self.ui.section_art(kind),description=self.tr(kind+'_description'))
         for view in ['continue','favorites','downloaded']:
-            self.row(self.tr(view),location('list',{'view':view}),True)
+            self.row(self.tr(view),location('list',{'view':view}),True,art=self.menu_art(view))
         self.command('files')
         self.command('search')
         news=self.ui.client.sync('news.list')
         if self.ui.settings.get('news_on_home',True) and news.get('items'):
             unread=set(news.get('unread',[]))
-            self.row(('● ' if unread else '')+self.tr('news'),location('news_page'),True,description=news['items'][0]['title'])
+            self.row(('● ' if unread else '')+self.tr('news'),location('news_page'),True,art=self.menu_art('news'),description=news['items'][0]['title'])
         self.finish(self.tr('home'))
     def enter_query(self):
         kind=self.query.get('kind')
@@ -196,21 +200,21 @@ class Browser(object):
             for value,label in [('show','shows'),('figure','figure'),('lesson','lessons')]:
                 query=dict(self.query,kind='figure' if value=='figure' else 'hands');query.pop('offset',None);query.pop('hand_type',None)
                 if value!='figure':query['hand_type']=value
-                self.row(self.tr(label),location('list',query),True,art=self.ui.section_art('hands'))
+                self.row(self.tr(label),location('list',query),True,art=self.menu_art(label))
         else:
             current=self.query.get('collection')=='kids'
             for position,kids in enumerate((current,not current)):
                 query=category_query(self.query,'kids' if kids else 'all')
                 label=self.tr('kids' if kids else 'all_works')
                 if query.get('topic'):label+=' · '+self.tr('topic_'+query['topic'])
-                self.row(label,location('list',query),True,art=self.ui.section_art(kind) if kind else None)
+                self.row(label,location('list',query),True,art=self.menu_art('kids' if kids else 'all_works'))
                 if position==0 and kind=='film' and view!='continue':
                     sound_query=category_query(self.query,'sound')
-                    self.row(self.tr('with_sound'),location('list',sound_query),True,art=self.ui.section_art('film'))
-        if kind in ('theatre','hands','lesson') and not view:self.row(self.tr('series'),location('series',self.query),True)
+                    self.row(self.tr('with_sound'),location('list',sound_query),True,art=self.menu_art('with_sound'))
+        if kind in ('theatre','hands','lesson') and not view:self.row(self.tr('series'),location('series',self.query),True,art=self.menu_art('series'))
         if view!='continue':
             for key,field in [('topic','topic'),('initial','initial')]:
-                self.row(self.tr(key),location('facets',self.query,field=field),True)
+                self.row(self.tr(key),location('facets',self.query,field=field),True,art=self.menu_art(key))
             self.command('filters','filters')
             self.command('search')
         self.finish(self.heading())
@@ -225,11 +229,12 @@ class Browser(object):
         for value,label in zip(values,labels):
             query=dict(self.query);query.pop('offset',None);query.pop(field,None)
             if value:query[field]=value
-            self.row(label,location('list',query),True,art=data.get('artwork',{}).get(value) if field=='topic' else None)
+            thumb=data.get('artwork',{}).get(value) if field=='topic' else None
+            self.row(label,location('list',query),True,art=self.menu_art('all_works' if not value else field,thumb=thumb))
         self.finish(self.heading()+' · '+self.tr('topic' if field=='topic' else 'initial'))
     def services(self):
         for key in ['files','jobs','refresh_catalogue','settings','updates']:self.command(key)
-        self.row(self.tr('news'),location('news_page'),True)
+        self.row(self.tr('news'),location('news_page'),True,art=self.menu_art('news'))
         self.finish(self.tr('tools'))
     def series(self):
         result=self.ui.client.sync('catalog.collections',dict(self.query,language=self.ui.tr.language))
@@ -237,12 +242,12 @@ class Browser(object):
             label=group['title'];counts=self.tr('collection_counts').format(ready=group['ready'],available=group['available'],total=group['declared'] or '—')
             if group['conflict']:counts+=' · '+self.tr('collection_conflict')
             query=dict(self.query,series=group['id'],series_namespace=group['namespace'],series_label=label);query.pop('offset',None)
-            self.row(label,location('list',query),True,art=group.get('image_path'),description=counts+'\n'+group['description'] if group.get('description') else counts)
+            self.row(label,location('list',query),True,art=self.menu_art('series',thumb=group.get('image_path')),description=counts+'\n'+group['description'] if group.get('description') else counts)
         self.finish(self.heading()+' · '+self.tr('series'))
     def news(self):
         news=self.ui.client.sync('news.list');unread=set(news.get('unread',[]))
         for item in news.get('items',[]):
-            self.row(('● ' if item['id'] in unread else '')+item['title'],location('news_item',news_id=item['id'],scope_key=identity_key('feed-scope',news['scope_id'])),description=item.get('summary',''),role='article')
+            self.row(('● ' if item['id'] in unread else '')+item['title'],location('news_item',news_id=item['id'],scope_key=identity_key('feed-scope',news['scope_id'])),art=self.menu_art('news'),description=item.get('summary',''),role='article')
         self.finish(self.tr('news') if self.rows else self.tr('news')+' · '+self.tr('no_news'))
     def works(self,query=None,artwork=False):
         query=self.query if query is None else query
@@ -258,14 +263,25 @@ class Browser(object):
             items.append(item)
         offset=query.get('offset',0)
         return {'items':items[offset:offset+60],'total':len(items)}
+    def page_position(self):
+        # Kodi's view state belongs to the directory URL. Page commands refresh
+        # that same directory; only our cursor changes, never the chosen view.
+        query={k:v for k,v in self.query.items() if k!='offset'}
+        ident=identity_key('catalog-page',json.dumps(query,sort_keys=True,ensure_ascii=False,separators=(',',':')))
+        return xbmcgui.Window(10000),'teny.page.'+ident.split(':')[-1]
     def library(self):
-        self.enter_query();result=self.works(artwork=True)
+        self.enter_query();home,cursor=self.page_position();saved=home.getProperty(cursor)
+        if saved.isdigit():self.query['offset']=int(saved)
+        result=self.works(artwork=True)
+        if self.query.get('offset',0) and self.query['offset']>=result['total']:
+            self.query['offset']=max(0,((result['total']-1)//60)*60);result=self.works(artwork=True)
+        home.setProperty(cursor,str(self.query.get('offset',0)))
         for item in result['items']:
             label=self.tr(section_kind(item.get('kind')))+': '+item.get('title','') if self.query.get('view')=='continue' else None
             self.work(item,label)
         offset=self.query.get('offset',0)
-        if offset:self.row(self.tr('previous_page'),location('list',dict(self.query,offset=max(0,offset-60))),True)
-        if offset+60<result['total']:self.row(self.tr('next_page'),location('list',dict(self.query,offset=offset+60)),True)
+        if offset:self.row(self.tr('previous_page'),location('page',dict(self.query,offset=max(0,offset-60))),art=self.menu_art('previous_page'),role='navigation')
+        if offset+60<result['total']:self.row(self.tr('next_page'),location('page',dict(self.query,offset=offset+60)),art=self.menu_art('next_page'),role='navigation')
         self.finish(self.heading()+(' · '+self.tr('no_materials') if not result['items'] else ''),'videos')
     def action_picker(self):
         query=dict(self.query)
@@ -287,6 +303,10 @@ class Browser(object):
         return self.ui.client.sync('catalog.item',{'item':reference(supplied)})
     def action(self):
         route=self.params.get('route','root')
+        if route=='page':
+            require('offset' in self.query,'ui.invalid_route')
+            home,cursor=self.page_position();home.setProperty(cursor,str(self.query['offset']))
+            xbmc.executebuiltin('Container.Refresh');return
         language_before=[]
         def operation():
             language_before.append(self.ui.tr.language)

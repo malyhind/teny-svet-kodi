@@ -50,6 +50,7 @@
     <setting type="action" label="32493" action="RunScript(script.teny.svet,setting,jobs)" />
     <setting type="action" label="32296" action="RunScript(script.teny.svet,setting,read_folder)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
     <setting type="action" label="32312" action="RunScript(script.teny.svet,setting,save_folder)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting type="action" label="32512" action="RunScript(script.teny.svet,setting,thumbnails)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
     <setting id="teny.temp_budget" type="number" label="32491" default="512" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
     <setting id="teny.saved_budget" type="number" label="32492" default="4096" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
     <setting id="teny.protect_favorites" type="bool" label="32292" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
@@ -57,7 +58,7 @@
     <setting type="action" label="32144" action="RunScript(script.teny.svet,setting,cleanup_covers)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
   </category>
   <category label="32254">
-    <setting id="teny.news_on_home" type="bool" label="32320" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting id="teny.news_on_home" type="bool" label="32521" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
     <setting type="action" label="32254" action="RunScript(script.teny.svet,setting,news)" />
   </category>
   <category label="32403">

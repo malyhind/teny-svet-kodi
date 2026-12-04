@@ -16,6 +16,7 @@ from . import error_ui
 from . import about
 from .navigation import Navigation,item_token,section_kind
 from . import ui_launch
+from . import menu_art
 
 STEP={1:'caption_left',2:'caption_right',3:'previous',4:'next',12:'pause',13:'stop',14:'next',15:'previous',16:'ff',17:'rewind',79:'play',229:'toggle'}
 BACK=(9,10,92,216,247)
@@ -175,6 +176,17 @@ class App(object):
         base=os.path.join(self.path,'resources/media',kind)
         return base+'.jpg' if os.path.isfile(base+'.jpg') else base+'.png'
 
+    def menu_art(self,key,thumb=None,kind=None):
+        current=(self.state.get('current') or self.current_item) if kind is None and self.scene else {}
+        return menu_art.art(self.path,key,thumb,kind=kind or current.get('kind') or self.kind)
+
+    def select_menu(self,heading,keys,labels=None,**kwargs):
+        labels=labels if labels is not None else [self.tr(key) for key in keys]
+        rows=[]
+        for key,label in zip(keys,labels):
+            row=xbmcgui.ListItem(label=label);row.setArt(self.menu_art(key));rows.append(row)
+        return xbmcgui.Dialog().select(heading,rows,useDetails=True,**kwargs)
+
 
 
 
@@ -198,7 +210,7 @@ class App(object):
 
 
     def choose_collection(self):
-        selected=xbmcgui.Dialog().select(self.tr('collection'),[self.tr('all_works'),self.tr('kids')],preselect=1 if self.query.get('collection')=='kids' else 0)
+        selected=self.select_menu(self.tr('collection'),['all_works','kids'],preselect=1 if self.query.get('collection')=='kids' else 0)
         if selected<0:return
         self.set_collection('kids' if selected==1 else '')
 
@@ -215,7 +227,7 @@ class App(object):
         from .catalog import SOUND_TYPES
         keys=['collection','topic','year','author','artist','sound_types','source','initial','sort','reset']
         if field is None:
-            selected=xbmcgui.Dialog().select(self.tr('filters'),[self.tr(k) for k in keys])
+            selected=self.select_menu(self.tr('filters'),keys)
             if selected<0:return
             key=keys[selected]
         else:
@@ -255,16 +267,17 @@ class App(object):
             state=self.tr(job['state'])
             if state==job['state']:state=self.tr('failed' if job.get('error') else 'preparing')
             labels.append(error_ui.job_label(job['kind'],self.tr)+' · '+state+' · '+progress)
-        selected=xbmcgui.Dialog().select(self.tr('download_queue'),labels)
+        selected=self.select_menu(self.tr('download_queue'),['jobs']*len(labels),labels)
         if selected>=0:
             job=jobs[selected]
+            if job['kind']=='thumbnails':return self.thumbnail_settings()
             if job['state'] in ('queued','running'):
                 if xbmcgui.Dialog().yesno(self.tr('cancel'),labels[selected]):self.client.submit('job.cancel',{'job_id':job['id']})
             elif job['kind'] in ('download','voice.import') and job['state'] in ('failed','cancelled','interrupted'):
                 options=['retry','info']
                 if (job.get('error') or {}).get('code','').startswith('storage.') and job.get('plan',{}).get('root',{}).get('uri'):options+=['save_internal','configure_storage']
                 if job.get('plan',{}).get('staging_bundle'):options.append('discard_download')
-                choice=xbmcgui.Dialog().select(self.tr('download_queue'),[self.tr(k) for k in options]);key=options[choice] if choice>=0 else None
+                choice=self.select_menu(self.tr('download_queue'),options);key=options[choice] if choice>=0 else None
                 if key in ('retry','save_internal'):
                     params={'job_id':job['id']}
                     if key=='save_internal':
@@ -294,8 +307,8 @@ class App(object):
     def news_settings(self):
         while self.running:
             self.refresh_settings()
-            labels=[self.tr('news'),self.tr('show_on_home')+' · '+self.tr('on' if self.settings.get('news_on_home',True) else 'off')]
-            choice=self.settings_select('news',['news','show_on_home'],labels)
+            labels=[self.tr('news'),self.tr('news_on_home')+' · '+self.tr('on' if self.settings.get('news_on_home',True) else 'off')]
+            choice=self.settings_select('news',['news','news_on_home'],labels)
             if choice<0:return
             if choice==0:self.news_list()
             elif choice==1:self.set_setting('news_on_home',not self.settings.get('news_on_home',True))
@@ -397,7 +410,7 @@ class App(object):
             self.resume_dialog=True
             resume=state.get('resume') or {};title=resume.get('title') or self.current_item.get('title','')
             position=str(int(resume.get('index',0))+1)
-            choice=xbmcgui.Dialog().select(self.tr('resume_question')+' · '+title+' · '+self.tr('position')+' '+position,[self.tr('continue'),self.tr('restart'),self.tr('cancel')])
+            choice=self.select_menu(self.tr('resume_question')+' · '+title+' · '+self.tr('position')+' '+position,['continue','restart','cancel'])
             session=self.active_session
             self.client.submit('resume.choose',{'choice':'resume' if choice==0 else 'restart' if choice==1 else 'cancel','session_id':session},lambda value,error:self.command_result(value,error,session))
             self.resume_dialog=False;return
@@ -559,7 +572,8 @@ class App(object):
                 heading=self.tr('viewer_control')+' · '+((state.get('current') or {}).get('title') or self.current_item.get('title',''))
                 resume=state.get('explicit_pause') or state.get('transport_intent')=='stopped'
                 labels=[self.tr('pause' if k=='play' and not resume else k) for k in options]
-                choice=xbmcgui.Dialog().select(heading,labels,preselect=options.index(selected) if selected in options else 0)
+                icons=['pause' if k=='play' and not resume else k for k in options]
+                choice=self.select_menu(heading,icons,labels,preselect=options.index(selected) if selected in options else 0)
                 if choice<0:return
                 selected=options[choice]
                 if selected=='play':self.command_sync('play' if resume else 'pause');return
@@ -595,7 +609,7 @@ class App(object):
                 elif key=='text_font':labels[i]+=' · '+self.tr('font_'+values.get('text_font','package'))
                 elif key=='text_initials':labels[i]+=' · '+self.tr('on' if values.get('text_initials',True) else 'off')
                 elif key=='text_language':labels[i]+=' · '+str(languages['selected'])
-            choice=xbmcgui.Dialog().select(self.tr('text'),labels,preselect=keys.index(selected) if selected in keys else 0)
+            choice=self.select_menu(self.tr('text'),keys,labels,preselect=keys.index(selected) if selected in keys else 0)
             if choice<0:return
             selected=keys[choice]
             if selected=='text_enabled':self.command_sync('text_enabled',enabled=not enabled)
@@ -684,7 +698,7 @@ class App(object):
                 if name=='voice' and voices.get('error'):labels[i]+=' · '+self.tr('failed')
                 if name=='music_now':labels[i]=music.get('title') or self.tr('music_'+config.get('mode','package'))
                 if name in ('music_shuffle','music_repeat'):labels[i]+=' · '+self.tr('enabled_state' if config.get('shuffle' if name=='music_shuffle' else 'repeat',name=='music_repeat') else 'disabled_state')
-            selected=xbmcgui.Dialog().select(self.tr('sound'),labels)
+            selected=self.select_menu(self.tr('sound'),options,labels)
             if selected<0:return
             key=options[selected]
             if key=='voice':self.choose_voice(self.state['current'])
@@ -740,7 +754,7 @@ class App(object):
         values=self.client.sync('settings.get')['values']
         gains={'projector_hum':'hum_gain','frame_click':'click_gain'}
         labels=[self.tr(key)+' · '+(str(int(100*values.get(gains[key],0)))+'%' if values.get(key) else self.tr('off')) for key in keys]
-        index=xbmcgui.Dialog().select(self.tr('projector_effects'),labels)
+        index=self.select_menu(self.tr('projector_effects'),keys,labels)
         if index<0:return
         key=keys[index];levels=[0]+list(range(10,101,10))
         current=int(round(values.get(gains[key],0)*100)) if values.get(key) else 0
@@ -750,7 +764,7 @@ class App(object):
         self.client.sync('settings.set',{'key':key,'value':bool(choice)})
 
     def mode_dialog(self):
-        modes=['manual','auto'];value=xbmcgui.Dialog().select(self.tr('mode'),[self.tr(k) for k in modes],preselect=modes.index(self.state.get('mode','manual')))
+        modes=['manual','auto'];value=self.select_menu(self.tr('mode'),modes,preselect=modes.index(self.state.get('mode','manual')))
         if value>=0:self.command_sync('set_mode',mode=modes[value])
 
     def more_dialog(self):
@@ -767,11 +781,12 @@ class App(object):
         current=self.state.get('current') or self.current_item
         if current.get('content_key'):
             options+=['favorite','download']
+            if self.kids_action(current):options.append(self.kids_action(current))
             if current.get('update_available'):options.append('update_work')
             if current.get('ownership') in ('managed-temp','managed-saved'):options.append('delete')
         options+=['info']
         names={'repeat_unit':'repeat_frame','jump':'jump_frame'} if kind in ('film','slides') else {}
-        def operation():return xbmcgui.Dialog().select(self.tr('more'),[self.tr(names.get(k,k)) for k in options])
+        def operation():return self.select_menu(self.tr('more'),options,[self.tr(names.get(k,k)) for k in options])
         index=self.modal('more',operation)
         if index<0:return
         key=options[index]
@@ -787,7 +802,7 @@ class App(object):
         elif key=='light':self.light_dialog()
         elif key=='info':self.info(self.state.get('current') or self.current_item)
         elif key=='copies':self.show_copies(self.state.get('current') or self.current_item,from_viewer=True)
-        elif key in ('favorite','download','update_work','voice','delete'):self.modal('material',lambda:self.card_action(key,current))
+        elif key in ('favorite','download','update_work','voice','delete','kids_add','kids_remove'):self.modal('material',lambda:self.card_action(key,current))
         elif key=='settings':self.show_settings()
 
     def light_dialog(self):
@@ -857,19 +872,20 @@ class App(object):
 
     def card_actions(self,item):
         options=['favorite','copies','info','download']
+        if self.kids_action(item):options.append(self.kids_action(item))
         if item.get('update_available'):options.append('update_work')
         if item.get('collections'):options.append('collection_parts')
         if item.get('kind')!='slides':options.append('voice')
         if item.get('ownership') in ('managed-temp','managed-saved'):options.append('delete')
         heading=self.tr('card_actions')+(' · '+item['title'] if item.get('title') else '')
-        index=xbmcgui.Dialog().select(heading,[self.tr(k) for k in options])
+        index=self.select_menu(heading,options)
         if index<0:return
         key=options[index]
         return self.card_action(key,item)
 
     def card_action(self,key,item):
-        require(key in ('favorite','copies','info','download','update_work','collection_parts','voice','delete'),'ui.invalid_route')
-        if key=='favorite' and item.get('content_key'):self.client.submit('favorites.toggle',{'content_key':item['content_key']})
+        require(key in ('favorite','copies','info','download','update_work','collection_parts','voice','delete','kids_add','kids_remove'),'ui.invalid_route')
+        if key=='favorite' and item.get('content_key'):self.client.submit('favorites.toggle',dict(self.selection_context(item),content_key=item['content_key']))
         elif key=='copies' and item.get('content_key'):
             self.show_copies(item)
         elif key=='info':self.info(item)
@@ -877,12 +893,26 @@ class App(object):
             request={'item':item}
             if self.query.get('with_sound'):request['prefer_audio']=True
             self.client.submit('download',request,self.loading_result)
-        elif key=='update_work':self.client.submit('work.update',{'content_key':item['content_key']},self.loading_result)
+        elif key=='update_work':self.client.submit('work.update',dict(self.selection_context(item),content_key=item['content_key']),self.loading_result)
         elif key=='collection_parts':self.show_collection_parts(item)
         elif key=='voice':self.choose_voice(item)
+        elif key in ('kids_add','kids_remove'):
+            if not self.authorize_settings():return
+            try:
+                reference={name:item[name] for name in ('content_key','revision_key','copy_id','general_card','catalog_collection') if item.get(name) is not None}
+                result=self.client.sync('catalog.kids.set',{'item':reference,'include':key=='kids_add'})
+                item['kids_included']=result['included']
+            finally:self.client.sync('settings.close')
         elif key=='delete':
             if xbmcgui.Dialog().yesno(self.tr('delete'),self.tr('delete_confirm')+'\n\n'+self.copy_label(item)):
-                self.client.submit('storage.delete',{'content_key':item['content_key'],'copy_id':item['copy_id']},self.loading_result)
+                self.client.submit('storage.delete',dict(self.selection_context(item),content_key=item['content_key'],copy_id=item['copy_id']),self.loading_result)
+
+    def selection_context(self,item):
+        return {'catalog_collection':'kids'} if item.get('catalog_collection')=='kids' else {}
+
+    def kids_action(self,item):
+        if item.get('kind') in ('film','slides') and isinstance(item.get('kids_included'),bool):
+            return 'kids_remove' if item['kids_included'] else 'kids_add'
 
     def loading_result(self,value,error):
         if error:return self.error(error)
@@ -978,7 +1008,7 @@ class App(object):
                 return xbmcgui.Dialog().ok(self.tr('copies'),self.tr(selected['state']))
             if from_viewer:self.command_sync('close');self.leave_stage(replacing=True)
             self.open_item(selected)
-        self.client.submit('copies',{'content_key':item['content_key'],'edition_id':item.get('edition_id')},result)
+        self.client.submit('copies',dict(self.selection_context(item),content_key=item['content_key'],edition_id=item.get('edition_id')),result)
 
     def info(self,item):
         values=[item.get('title',''),item.get('description',''),item.get('author',''),item.get('artist',''),item.get('version','')]
@@ -1009,7 +1039,7 @@ class App(object):
         return rows
 
     def settings_select(self,title,keys,labels=None,heading=None):
-        cursors=getattr(self,'settings_cursors',{});selected=xbmcgui.Dialog().select(self.tr(heading or title),labels or self.settings_rows(keys),preselect=cursors.get(title,0))
+        cursors=getattr(self,'settings_cursors',{});selected=self.select_menu(self.tr(heading or title),keys,labels or self.settings_rows(keys),preselect=cursors.get(title,0))
         if selected>=0:cursors[title]=selected
         self.settings_cursors=cursors;return selected
 
@@ -1060,6 +1090,7 @@ class App(object):
         elif key=='network':self.network_settings()
         elif key in ('read_folder','save_folder'):self.choose_storage_folder(key)
         elif key=='jobs':self.show_jobs()
+        elif key=='thumbnails':self.thumbnail_settings()
         elif key in ('cleanup','cleanup_covers'):
             question='cleanup_covers_confirm' if key=='cleanup_covers' else 'cleanup_confirm'
             if xbmcgui.Dialog().yesno(self.tr(key),self.tr(question)):
@@ -1189,12 +1220,13 @@ class App(object):
             else:self.keyboard_settings()
 
     def storage_settings(self):
-        keys=['read_folder','save_folder','temp_budget','saved_budget','protect_favorites','cleanup','cleanup_covers']
+        keys=['read_folder','save_folder','thumbnails','temp_budget','saved_budget','protect_favorites','cleanup','cleanup_covers']
         while self.running:
             choice=self.settings_select('storage',keys)
             if choice<0:return
             key=keys[choice]
-            if key in ('read_folder','save_folder'):
+            if key=='thumbnails':self.thumbnail_settings()
+            elif key in ('read_folder','save_folder'):
                 self.choose_storage_folder(key)
             elif key in ('temp_budget','saved_budget'):
                 value=xbmcgui.Dialog().numeric(0,self.tr(key)+' (MiB)',str(int(self.settings.get(key,0))//(1024*1024)))
@@ -1205,6 +1237,33 @@ class App(object):
             elif key=='cleanup_covers':
                 if xbmcgui.Dialog().yesno(self.tr(key),self.tr('cleanup_covers_confirm')):self.client.submit('storage.clear_covers',callback=self.loading_result)
             elif xbmcgui.Dialog().yesno(self.tr('cleanup'),self.tr('cleanup_confirm')):self.client.submit('storage.clear_temp',callback=self.loading_result)
+
+    def thumbnail_settings(self):
+        while self.running:
+            state=self.client.sync('thumbnails.state')
+            heading=self.tr('thumbnails')+' · '+self.tr('thumbnail_counts').format(done=state.get('done',0),total=state.get('total',0),stored=state.get('stored',0),mib=int(state.get('stored_bytes',0)//(1024*1024)))
+            keys=['collection','thumbnail_folder','thumbnail_sync','thumbnail_pause','thumbnail_clear']
+            labels=[self.tr('collection')+' · '+self.tr('kids' if state.get('collection')=='kids' else 'all_works'),
+                    self.tr('thumbnail_folder')+' · '+state.get('path',''),self.tr('thumbnail_sync'),self.tr('thumbnail_pause'),self.tr('thumbnail_clear')]
+            if state.get('error'):heading+=' · '+self.tr('failed')
+            elif state.get('paused'):heading+=' · '+self.tr('paused')
+            elif state.get('busy'):heading+=' · '+self.tr('loading')
+            choice=self.select_menu(heading,keys,labels)
+            if choice<0:return
+            if choice==0:
+                selected=self.select_menu(self.tr('collection'),['all_works','kids'],preselect=1 if state.get('collection')=='kids' else 0)
+                if selected>=0:self.client.sync('thumbnails.configure',{'collection':'kids' if selected else 'all'})
+            elif choice==1:
+                selected=self.select_menu(self.tr('thumbnail_folder'),['folder_choose','default_folder'])
+                if selected<0:continue
+                folder='' if selected else xbmcgui.Dialog().browse(0,self.tr('folder_choose'),'files','',False,False,state.get('folder',''))
+                if selected or folder:self.client.sync('thumbnails.configure',{'folder':folder})
+            elif choice==2:
+                result=self.client.sync('thumbnails.start')
+                xbmcgui.Dialog().notification(self.tr('thumbnails'),self.tr('thumbnail_offline') if result.get('offline') else self.tr('loading') if result.get('scheduled') or result.get('job_id') else self.tr('ready'))
+                return
+            elif choice==3:self.client.sync('thumbnails.pause')
+            elif xbmcgui.Dialog().yesno(self.tr('thumbnail_clear'),self.tr('thumbnail_clear_confirm')):self.client.sync('thumbnails.clear')
 
     def choose_storage_folder(self,key):
         choice=xbmcgui.Dialog().select(self.tr(key),[self.tr('folder_choose'),self.tr('default_folder')])
@@ -1251,12 +1310,14 @@ class App(object):
     def catalog_kind_settings(self,kind):
         from .policy import TOPICS
         keys=['catalog_entry','catalog_policy_mode','catalog_policy_topics']
+        if kind in ('film','slides'):keys.insert(1,'kids_topics')
         while self.running:
             config=self.client.sync('catalog.settings',{'kind':kind});entry=config['entry'];policy=config['policy']
             name=self.tr('kids') if entry['mode']=='kids' else self.tr('all_works')
             if entry.get('topic'):name=(self.tr('kids')+' · ' if entry['mode']=='kids' else '')+self.tr('topic_'+entry['topic'])
             field='shown' if policy.get('mode')=='only' else 'hidden';topics=policy.get(field,[])
             labels=[self.tr('catalog_entry')+' · '+name,self.tr('catalog_policy_mode')+' · '+self.tr('only_selected' if field=='shown' else 'hide_selected'),self.tr('catalog_policy_topics')+' · '+str(len(topics))]
+            if 'kids_topics' in keys:labels.insert(1,self.tr('kids_topics')+' · '+str(len(config['kids_topics'])))
             choice=self.settings_select('catalog_'+kind,keys,labels,heading=kind)
             if choice<0:return
             patch=None
@@ -1270,6 +1331,15 @@ class App(object):
                     values.append({'mode':'topic','topic':topic});labels.append(self.tr('topic_'+topic))
                 selected=xbmcgui.Dialog().select(self.tr('catalog_entry'),labels,preselect=next((i for i,v in enumerate(values) if v==entry),0))
                 if selected>=0:patch={'entry':values[selected]}
+            elif keys[choice]=='kids_topics':
+                current=set(config['kids_topics']);known=config.get('topics',TOPICS)
+                values=sorted(set(known).union(current)-set(['adults','for-adults']))
+                labels=[self.tr('topic_'+t) if t in known or t in TOPICS else t for t in values]
+                labels=[t if label=='topic_'+t else label for t,label in zip(values,labels)]
+                selected=xbmcgui.Dialog().multiselect(self.tr('kids_topics'),labels,preselect=[i for i,t in enumerate(values) if t in current])
+                if selected is not None:
+                    chosen=[values[i] for i in selected]
+                    if set(chosen)!=current:patch={'policy':{'kids_topics':chosen}}
             elif keys[choice]=='catalog_policy_mode':
                 selected=xbmcgui.Dialog().select(self.tr('catalog_policy_mode'),[self.tr('hide_selected'),self.tr('only_selected')],preselect=1 if field=='shown' else 0)
                 if selected>=0:patch={'policy':{'mode':['hide','only'][selected]}}
@@ -1317,7 +1387,7 @@ class App(object):
                 if available.get('packages',{}).get('script.teny.svet',{}).get('version'):status+=' '+available['packages']['script.teny.svet']['version']
                 if state.get('error'):status+=' · '+error_ui.message(TenyError(state['error'].get('code','update.failed')),self.tr)
                 choices=['open_kodi','check_update','prepare_update','advanced']
-                selected=xbmcgui.Dialog().select(self.tr('updates')+' · '+status,[self.tr(k) for k in choices])
+                selected=self.select_menu(self.tr('updates')+' · '+status,choices)
                 if selected<0:return
                 if selected in (1,2):
                     self.client.sync('updates.check' if selected==1 else 'updates.prepare');continue
@@ -1349,7 +1419,7 @@ class App(object):
     def edit_update_preferences(self):
         keys=['update_interval','update_mode','show_on_home']
         while self.running:
-            selected=xbmcgui.Dialog().select(self.tr('advanced'),[self.tr(k) for k in keys])
+            selected=self.select_menu(self.tr('advanced'),keys)
             if selected<0:return
             self.refresh_settings();key=keys[selected]
             if key=='update_interval':

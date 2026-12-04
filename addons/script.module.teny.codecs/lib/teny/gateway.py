@@ -246,7 +246,12 @@ def snapshot_runtime(module_root,profile,version):
     return destination
 
 def serve_file(handler,path,mime=None):
-    size=os.path.getsize(path);start,end=0,size-1
+    remote='://' in path
+    if remote:
+        import xbmcvfs
+        size=xbmcvfs.Stat(path).st_size()
+    else:size=os.path.getsize(path)
+    start,end=0,size-1
     request=handler.headers.get('Range');status=200
     if request:
         match=re.match(r'^bytes=(\d*)-(\d*)$',request)
@@ -265,7 +270,11 @@ def serve_file(handler,path,mime=None):
     if status==206:handler.send_header('Content-Range','bytes %d-%d/%d'%(start,end,size))
     handler.end_headers()
     if handler.command=='HEAD':return
-    with open(path,'rb') as stream:
+    if remote:
+        from .compat import open_vfs
+        stream=open_vfs(path)
+    else:stream=open(path,'rb')
+    try:
         stream.seek(start);remaining=end-start+1
         while remaining>0:
             data=stream.read(min(128*1024,remaining))
@@ -273,3 +282,4 @@ def serve_file(handler,path,mime=None):
             try:handler.wfile.write(data)
             except (IOError,OSError):return
             remaining-=len(data)
+    finally:stream.close()

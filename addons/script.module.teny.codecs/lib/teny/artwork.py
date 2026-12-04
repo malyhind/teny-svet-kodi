@@ -44,7 +44,7 @@ class Artwork(object):
         marker=os.path.join(profile,'cover-namespace.json');value=load_object(marker)
         if value.get('schema')!=1 or not isinstance(value.get('namespace'),text_type) or not re.match(r'^[a-f0-9]{32}$',value['namespace']):
             value={'schema':1,'namespace':uuid.uuid4().hex};atomic_write(marker,json_bytes(value))
-        self.namespace=value['namespace']
+        self.namespace=value['namespace'];self.library=None
     def configure(self,fetcher,scope,base):
         with self.lock:self.generation+=1;self.fetcher,self.scope,self.base=fetcher,scope,base
     def _path(self,ident,suffix):
@@ -126,6 +126,9 @@ class Artwork(object):
                 if task['event'].is_set() and self.tasks.get(ident) is task:self.tasks.pop(ident,None)
     def _obtain(self,recipe,cancel):
         require(not cancel(),'job.cancelled')
+        if self.library:
+            saved=self.library.lookup(recipe)
+            if saved:return saved
         cached=self._cached(recipe['key'])
         if cached:return cached
         for source in self._sources(recipe):

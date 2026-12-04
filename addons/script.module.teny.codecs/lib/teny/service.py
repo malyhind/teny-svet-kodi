@@ -6,6 +6,7 @@ import threading
 import time
 import uuid
 import hashlib
+import sqlite3
 from .compat import Queue,Empty,BaseHTTPRequestHandler,HTTPServer,ThreadingMixIn,http_client,translate_path,makedirs,json_bytes,text,integer_types
 from .database import Database,Preferences
 from . import ui_launch
@@ -58,7 +59,7 @@ class Actor(Loading,TextFlow):
         self.update_intent=None;self.cancelled_update_intents=set()
         self.catalog_refresh=None;self.catalog_jobs={}
         self.fetcher_factory=fetcher_factory;self.offers_jobs={};self.loading_jobs={};self.delete_jobs={};self.voice_jobs={}
-        self.artwork=None
+        self.artwork=None;self.thumbnails=None;self.thumbnail_steps={}
         self.snapshot_serial=0
         self.caption_layouts={};self.text_pending=None
         self.collection_epoch=0;self.collection_next_cache=None
@@ -145,7 +146,7 @@ class Actor(Loading,TextFlow):
         self.snapshot_serial+=1
         caption=self.caption()
         result=self.session.snapshot() if self.session else {'phase':'closed','generation':0}
-        result.update(frame=self.frame,sequence=self.frame_sequence,frame_generation=self.frame_generation,current=self.current,error=self.error,
+        result.update(frame=self.frame,sequence=self.frame_sequence,frame_generation=self.frame_generation,current=self.policy.kids_metadata(self.current) if self.current else self.current,error=self.error,
                       caption=caption,jobs=[j for j in self.jobs.values() if j['kind']!='render'],light=dict(self.light.__dict__))
         result['voice_download']=self.voice_download()
         result['resume_required']=self.pending_resume is not None
@@ -223,6 +224,69 @@ class Actor(Loading,TextFlow):
             else:self.artwork=Artwork(self.profile,self.fetcher,scope,self.network_config.get('public_base','https://tenireel.ru'),self.artwork_context,getattr(self.media,'rpc',None))
         except (TenyError,IOError,OSError):pass
         if self.catalog_refresh:self.catalog_refresh.fetcher=self.fetcher;self.catalog_refresh.resources=self.catalog_art
+        if self.artwork and not self.db.readonly:
+            from .thumbnail_library import ThumbnailLibrary
+            for ident in self.thumbnail_steps:self.workers.cancel(ident)
+            if self.thumbnails:
+                previous=self.thumbnails.active
+                if previous and previous in self.jobs:self.jobs[previous]['state']='interrupted';self.journal.save(self.jobs[previous])
+                self.thumbnails.bind(self.fetcher,self.artwork,scope,self.network_config.get('public_base','https://tenireel.ru'))
+            else:
+                try:self.thumbnails=ThumbnailLibrary(self.profile,self.fetcher,self.artwork,scope,self.network_config.get('public_base','https://tenireel.ru'));self.thumbnail_error=None
+                except (TenyError,IOError,OSError,sqlite3.Error) as error:self.thumbnail_error={'code':getattr(error,'code','storage.write_failed')}
+            self.artwork.library=self.thumbnails
+
+    def start_thumbnails(self,manual=False,revision=None):
+        library=self.thumbnails;require(library,getattr(self,'thumbnail_error',{}).get('code','storage.write_failed') if getattr(self,'thumbnail_error',None) else 'storage.write_failed')
+        if not self.network_config.get('online',True) or self.suspended:return {'scheduled':False,'offline':True}
+        if library.active:return {'scheduled':False,'job_id':library.active}
+        if not manual and (not library.state['enabled'] or library.state['paused']):return {'scheduled':False}
+        if manual:library.state.update(enabled=True,paused=False);library.save()
+        from .catalog import ArchiveIndex,validate_catalog
+        pending=self.catalog_refresh.pending if self.catalog_refresh and os.path.isfile(self.catalog_refresh.pending) else None
+        archive=ArchiveIndex(pending,self.catalog.namespace()) if pending else self.catalog.archive()
+        revision=revision or (validate_catalog(archive.path) if archive else '')
+        signature=key('thumbnail-set',self.catalog.scope,revision,library.state['collection'],json_bytes(self.policy.rule('film')).decode('utf8'),json_bytes(self.policy.defaults).decode('utf8'),json_bytes(self.prefs.get('adult_access')).decode('utf8'))
+        if not library.wants_sync(signature,manual):return {'scheduled':False}
+        query={'kind':'film'}
+        if library.state['collection']=='kids':query['collection']='kids'
+        items=self.catalog.query(query,all_items=True,archive_override=archive)['items']
+        ident=uuid.uuid4().hex;library.start(items,signature,ident)
+        self.jobs[ident]={'id':ident,'kind':'thumbnails','state':'running','done':library.state['done'],'total':library.state['total'],'plan':{'collection':library.state['collection']}}
+        self.journal.save(self.jobs[ident]);self.next_thumbnail_step(ident)
+        return {'scheduled':True,'job_id':ident}
+
+    def next_thumbnail_step(self,public_id):
+        library=self.thumbnails;task=library.next_task()
+        if task is None:
+            library.finish();job=self.jobs[public_id]
+            job.update(state='failed' if library.state.get('failed') else 'ready',done=library.state['done']+library.state['failed'],error=library.state.get('error'))
+            self.journal.save(job);self.notify_catalog_art(self.catalog.scope);return
+        ident=self.workers.submit('thumbnails.step',lambda cancel,progress:library.obtain(task,cancel))
+        self.thumbnail_steps[ident]=(library,task,public_id)
+
+    def pause_thumbnails(self):
+        library=self.thumbnails;ident=library.active
+        library.pause()
+        for step,(_,task,public_id) in list(self.thumbnail_steps.items()):
+            if public_id==ident:self.workers.cancel(step)
+        if ident and ident in self.jobs:
+            self.jobs[ident]['state']='cancelled';self.journal.save(self.jobs[ident])
+        return True
+
+    def kids_policy_changed(self,kind,before,after):
+        if before==after:return
+        host=getattr(self.media,'xbmc',None)
+        if host:host.executebuiltin('NotifyAll(script.teny.svet,catalog_policy)')
+        library=self.thumbnails
+        if kind!='film' or not library or not library.state['enabled'] or library.state['collection']!='kids':return
+        fields=('kids_topics','kids_added','kids_removed')
+        if all(before.get(key)==after.get(key) for key in fields) or library.state['paused']:return
+        if library.active:
+            self.pause_thumbnails();library.state.update(paused=False,phase='interrupted');library.save()
+        try:self.start_thumbnails()
+        except (TenyError,IOError,OSError) as error:
+            library.state.update(phase='partial',error={'code':getattr(error,'code','storage.write_failed')});library.save()
 
     def artwork_context(self):
         host=getattr(self.media,'xbmc',None)
@@ -298,6 +362,17 @@ class Actor(Loading,TextFlow):
         self.startup_check=False
 
     def dispatch(self,method,params):
+        if method=='thumbnails.state':return self.thumbnails.snapshot() if self.thumbnails else {'phase':'unavailable','error':getattr(self,'thumbnail_error',None)}
+        if method.startswith('thumbnails.'):
+            self.policy.require_settings();require(self.thumbnails,(getattr(self,'thumbnail_error',None) or {}).get('code','storage.write_failed'))
+            if method=='thumbnails.start':return self.start_thumbnails(True)
+            if method=='thumbnails.pause':return self.pause_thumbnails()
+            if method=='thumbnails.configure':
+                if self.thumbnails.active:self.pause_thumbnails()
+                self.thumbnails.configure(params.get('folder'),params.get('collection'));return self.thumbnails.snapshot()
+            if method=='thumbnails.clear':
+                if self.thumbnails.active:self.pause_thumbnails()
+                return self.thumbnails.clear()
         if method=='health':return {'protocol':1,'profile_schema':1,'phase':self.session.phase if self.session else 'closed'}
         if method=='snapshot':self.offered_frame=self.frame;return self.snapshot()
         if method=='system.suspend':
@@ -339,7 +414,7 @@ class Actor(Loading,TextFlow):
                 from .catalog_settings import CatalogSettings
                 return {'changed':changed,'entry_query':CatalogSettings(self.prefs,self.policy).query(params['kind'])}
             return changed
-        if method in ('catalog.settings','catalog.configure','catalog.topics'):
+        if method in ('catalog.settings','catalog.configure','catalog.topics','catalog.kids.set'):
             from .catalog_settings import CatalogSettings
             settings=CatalogSettings(self.prefs,self.policy,getattr(self,'catalog_art',None))
             if method=='catalog.topics':
@@ -348,13 +423,24 @@ class Actor(Loading,TextFlow):
                 resources=getattr(self,'catalog_art',None)
                 return {'topics':topics,'labels':{ident:localized(resources.rubric(kind,ident).get('titles'),language) for ident in topics} if resources else {},'artwork':{ident:resources.rubric_image(kind,ident) for ident in topics} if resources else {}}
             if method=='catalog.settings':return settings.get(params['kind'])
-            result=settings.configure(params['kind'],params['patch']);self.collection_epoch+=1;return result
+            if method=='catalog.kids.set':
+                self.policy.require_settings()
+                require(isinstance(params.get('item'),dict) and params['item'].get('content_key') and isinstance(params.get('include'),bool),'catalog.invalid_setting')
+                reference=params['item']
+                item=self.catalog.find(reference['content_key'],None if reference.get('general_card') else reference.get('revision_key'),None if reference.get('general_card') else reference.get('copy_id'),for_settings=True)
+                kind=item.get('kind');before=self.policy.rule(kind)
+                result=settings.include_kids(item,params['include']);after=self.policy.rule(kind)
+                if before!=after:self.collection_epoch+=1
+                self.kids_policy_changed(kind,before,after);return result
+            before=settings.get(params['kind'])['policy']
+            result=settings.configure(params['kind'],params['patch']);self.collection_epoch+=1
+            self.kids_policy_changed(result['kind'],before,result['policy']);return result
         if method=='catalog.refresh':return self.refresh_catalog(True)
         if method=='voices.refresh':
             ident=self.refresh_offers(True,['film-voices']);return {'scheduled':bool(ident),'job_id':ident}
         if method=='catalog.copies':
             archive=self.catalog.archive();require(archive,'catalog.missing')
-            return self.policy.filter(archive.copies(params['edition_id']))
+            return self.policy.filter(archive.copies(params['edition_id']),params.get('catalog_collection'))
         if method=='catalog.facets':
             archive=self.catalog.archive();require(archive,'catalog.missing')
             query=dict(params,limit=100000,offset=0);items=archive.query(query,self.policy)['items']
@@ -591,7 +677,7 @@ class Actor(Loading,TextFlow):
         if method=='favorites.toggle':
             ck=params['content_key'];found=self.db.query('SELECT content_key FROM favorites WHERE content_key=?',(ck,))
             if not found and not self.db.query('SELECT content_key FROM works WHERE content_key=?',(ck,)):
-                item=self.catalog.find(ck)
+                item=self.catalog.find(ck,collection=params.get('catalog_collection'))
                 with self.db.transaction() as con:con.execute('INSERT OR IGNORE INTO works VALUES(?,?,?,?,?)',(ck,item.get('kind','film'),item.get('namespace','teny'),item.get('id',ck),json_bytes(item).decode('utf8')))
             with self.db.transaction() as con:
                 if found:con.execute('DELETE FROM favorites WHERE content_key=?',(ck,))
@@ -606,7 +692,8 @@ class Actor(Loading,TextFlow):
                     if not row.get('copy_id'):return False
                     try:item=self.catalog.find(row['content_key'],row['revision_key'],row['copy_id'])
                     except TenyError:return False
-                return self.policy.allowed(item)
+                saved=json.loads(row['position_json'])
+                return self.policy.allowed(item,saved.get('catalog_collection'))
             rows=[row for row in rows if visible(row)]
             if params.get('artwork'):
                 seen=set()
@@ -620,9 +707,10 @@ class Actor(Loading,TextFlow):
             for row in rows:
                 saved=json.loads(row['position_json']);row['collection_id']=saved.get('collection_id');row['catalog_collection']=saved.get('catalog_collection')
             return rows
-        if method=='copies':return self.catalog.copies(params['content_key'],params.get('edition_id'))
+        if method=='copies':return self.catalog.copies(params['content_key'],params.get('edition_id'),params.get('catalog_collection'))
         if method=='job.cancel':
             ident=params['job_id'];job=self.jobs.get(ident);require(job,'job.missing')
+            if job['kind']=='thumbnails' and self.thumbnails and self.thumbnails.active==ident:return self.pause_thumbnails()
             self.workers.cancel(ident)
             if job['state']=='running':job['state']='cancelling';self.journal.save(job)
             return True
@@ -645,7 +733,7 @@ class Actor(Loading,TextFlow):
         requests=[self.open_request(item,params,root_spec)]
         if item.get('general_card') and item.get('content_key'):
             seen=set([(item.get('copy_id'),item.get('revision_key'),item.get('download_url'))])
-            for candidate in sorted(self.catalog.copies(item['content_key']),key=self.catalog.preference,reverse=True):
+            for candidate in sorted(self.catalog.copies(item['content_key'],collection=item.get('catalog_collection')),key=self.catalog.preference,reverse=True):
                 ident=(candidate.get('copy_id'),candidate.get('revision_key'),candidate.get('download_url'))
                 if ident in seen or candidate.get('unsupported_features') or candidate.get('state') not in ('ready','viewable','remote') or not self.policy.allowed(candidate,item.get('catalog_collection')):continue
                 seen.add(ident)
@@ -945,7 +1033,20 @@ class Actor(Loading,TextFlow):
                 self.session.phase,self.session.transport_intent='final','stopped';self.session.media_pending=False;self.persist()
             if self.session and message['type']=='player_stopped' and not self.session.media_pending and self.session.transport_intent=='play' and self.media.url and not self.media.owned():self.session.dispatch('ownership_lost');self.process_events()
             return
-        ident=message.get('job_id');job=self.jobs.get(ident)
+        ident=message.get('job_id')
+        if ident in getattr(self,'thumbnail_steps',{}):
+            if message['type']=='job_progress':return
+            owner,task,public_id=self.thumbnail_steps.pop(ident);self.workers.retire(ident)
+            try:accepted=owner.accept(task,message.get('value'),message.get('error'))
+            except (TenyError,IOError,OSError,sqlite3.Error) as error:
+                owner.state.update(phase='partial',error={'code':getattr(error,'code','storage.write_failed')});owner.active=None;owner.queue=[]
+                job=self.jobs[public_id];job.update(state='failed',error=owner.state['error']);self.journal.save(job)
+                return
+            if accepted:
+                job=self.jobs[public_id];job.update(done=owner.state['done']+owner.state['failed']);self.journal.save(job)
+                self.next_thumbnail_step(public_id)
+            return
+        job=self.jobs.get(ident)
         if not job:return
         if message['type']=='job_progress':
             job.update(done=message['done'],total=message['total'])
@@ -982,7 +1083,7 @@ class Actor(Loading,TextFlow):
         if context:
             if job['state']=='ready' and context is self.prepared and self.session.phase!='closed' and context.bundle.index['scope_id']==self.catalog.scope:
                 try:
-                    self.registry.commit(context.bundle,self.policy,self.prefs)
+                    self.registry.commit(context.bundle,self.policy,self.prefs,self.current.get('catalog_collection'))
                     self.save_context_voices(context)
                 except TenyError as error:
                     job.update(state='failed',error=error.as_dict())
@@ -990,7 +1091,11 @@ class Actor(Loading,TextFlow):
             return
         owner=self.catalog_jobs.pop(ident,None)
         if owner:
-            if job['state']=='ready' and owner is self.catalog_refresh:owner.finish(message['value'])
+            if job['state']=='ready' and owner is self.catalog_refresh:
+                owner.finish(message['value'])
+                if self.thumbnails:
+                    try:self.start_thumbnails(revision=max(message['value'].get('revision',''),message['value'].get('current','')))
+                    except (TenyError,IOError,OSError) as error:self.thumbnails.state.update(phase='partial',error={'code':getattr(error,'code','storage.write_failed')});self.thumbnails.save()
             else:
                 path=message.get('value',{}).get('path')
                 if path and os.path.isfile(path):os.unlink(path)
@@ -1040,7 +1145,8 @@ class Actor(Loading,TextFlow):
                 self.current=dict(value['item']);self.selected_input_copy=self.current.get('copy_id');self.session.copy_id=self.selected_input_copy
                 self.catalog.availability(value.get('unavailable_copies',[]),ready=self.selected_input_copy)
             self.prepared=value['context'];self.session.kind=self.prepared.kind
-            if not self.policy.allowed(dict(self.prepared.metadata,kind=self.prepared.kind)):
+            metadata=dict(self.current or {});metadata.update(self.prepared.metadata);metadata['kind']='film' if self.prepared.kind=='video' else self.prepared.kind
+            if not self.policy.allowed(metadata,self.current.get('catalog_collection')):
                 self.prepared.close();self.prepared=None
                 self.session.phase='error';self.error=TenyError('policy.denied').as_dict();return
             self.current.update(self.prepared.metadata)
@@ -1200,7 +1306,7 @@ class Actor(Loading,TextFlow):
 
     def register_source(self,context):
         if hasattr(context,'bundle'):
-            bundle=context.bundle;copy_id=self.registry.commit(bundle,self.policy,self.prefs)
+            bundle=context.bundle;copy_id=self.registry.commit(bundle,self.policy,self.prefs,self.current.get('catalog_collection'))
             self.session.content_key,self.session.revision_key=bundle.index['content_key'],bundle.index['revision_key'];self.session.copy_id=copy_id
             self.current.update(content_key=self.session.content_key,revision_key=self.session.revision_key,copy_id=copy_id,bundle=bundle.descriptor(),offline_ready=bundle.index['complete'])
             self.prefs.bind_item(dict(context.metadata,content_key=self.session.content_key,kind=context.kind),bundle.index['namespace'])

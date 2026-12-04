@@ -1,0 +1,103 @@
+[
+  {
+    "id": "common/settings",
+    "prompt": "Use case: precise-object-edit. Image 1 is the edit target (common/settings). Image 2 is an OBJECT REFERENCE ONLY for the corrected filmstrip projector. In Image 1, replace ONLY its projector with the same coherent compact domestic FILMOSCOPE design seen at the lower left of Image 2: rounded cream lamp housing, dark plum base, stable short feet, one short cylindrical lens mounted flush in the right end wall, physically aligned to the housing's perspective and pointing horizontally right. A small strip of perforated 35mm film can enter the top gate directly behind the lens. Remove all large movie reels from the machine. Keep any unrelated film canisters. No bent lens, no floating component, no extra lens, no generic movie camera. Preserve ALL of Image 1's other objects, framing, paper-cut illustration style, navy/cream/amber/plum colours and lighting. Keep the projector in its existing location and suitable scale. Keep the child's pose and hand on a small side adjustment knob, retain the readable settings metaphor with small round controls; make the machine internally coherent. Preserve the play/pause/stop marks or blank projection screen if present. No new words, logos, labels or watermarks.",
+    "referenced_image_paths": [
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-fd6bd8ae-5985-4274-a49e-3d2f648a948a.png",
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-4f443438-9e6a-47dd-aedd-07669246df8a.png"
+    ]
+  },
+  {
+    "id": "common/play",
+    "prompt": "Use case: precise-object-edit. Image 1 is the edit target (common/play). Image 2 is an OBJECT REFERENCE ONLY for the corrected filmstrip projector. In Image 1, replace ONLY its projector with the same coherent compact domestic FILMOSCOPE design seen at the lower left of Image 2: rounded cream lamp housing, dark plum base, stable short feet, one short cylindrical lens mounted flush in the right end wall, physically aligned to the housing's perspective and pointing horizontally right. A small strip of perforated 35mm film can enter the top gate directly behind the lens. Remove all large movie reels from the machine. Keep any unrelated film canisters. No bent lens, no floating component, no extra lens, no generic movie camera. Preserve ALL of Image 1's other objects, framing, paper-cut illustration style, navy/cream/amber/plum colours and lighting. Keep the projector in its existing location and suitable scale. Preserve the play/pause/stop marks or blank projection screen if present. No new words, logos, labels or watermarks.",
+    "referenced_image_paths": [
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-94add463-2376-4ffe-94ca-89df0ed83490.png",
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-4f443438-9e6a-47dd-aedd-07669246df8a.png"
+    ]
+  },
+  {
+    "id": "common/pause",
+    "prompt": "Use case: precise-object-edit. Image 1 is the edit target (common/pause). Image 2 is an OBJECT REFERENCE ONLY for the corrected filmstrip projector. In Image 1, replace ONLY its projector with the same coherent compact domestic FILMOSCOPE design seen at the lower left of Image 2: rounded cream lamp housing, dark plum base, stable short feet, one short cylindrical lens mounted flush in the right end wall, physically aligned to the housing's perspective and pointing horizontally right. A small strip of perforated 35mm film can enter the top gate directly behind the lens. Remove all large movie reels from the machine. Keep any unrelated film canisters. No bent lens, no floating component, no extra lens, no generic movie camera. Preserve ALL of Image 1's other objects, framing, paper-cut illustration style, navy/cream/amber/plum colours and lighting. Keep the projector in its existing location and suitable scale. Preserve the play/pause/stop marks or blank projection screen if present. No new words, logos, labels or watermarks.",
+    "referenced_image_paths": [
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-33d8550f-94f1-415a-94b6-0562f233b7da.png",
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-4f443438-9e6a-47dd-aedd-07669246df8a.png"
+    ]
+  },
+  {
+    "id": "common/stop",
+    "prompt": "Use case: precise-object-edit. Image 1 is the edit target (common/stop). Image 2 is an OBJECT REFERENCE ONLY for the corrected filmstrip projector. In Image 1, replace ONLY its projector with the same coherent compact domestic FILMOSCOPE design seen at the lower left of Image 2: rounded cream lamp housing, dark plum base, stable short feet, one short cylindrical lens mounted flush in the right end wall, physically aligned to the housing's perspective and pointing horizontally right. A small strip of perforated 35mm film can enter the top gate directly behind the lens. Remove all large movie reels from the machine. Keep any unrelated film canisters. No bent lens, no floating component, no extra lens, no generic movie camera. Preserve ALL of Image 1's other objects, framing, paper-cut illustration style, navy/cream/amber/plum colours and lighting. Keep the projector in its existing location and suitable scale. Preserve the play/pause/stop marks or blank projection screen if present. No new words, logos, labels or watermarks.",
+    "referenced_image_paths": [
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-e6d94cd7-573c-4526-b11d-9d2385827560.png",
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-4f443438-9e6a-47dd-aedd-07669246df8a.png"
+    ]
+  },
+  {
+    "id": "common/white",
+    "prompt": "Use case: precise-object-edit. Image 1 is the edit target (common/white). Image 2 is an OBJECT REFERENCE ONLY for the corrected filmstrip projector. In Image 1, replace ONLY its projector with the same coherent compact domestic FILMOSCOPE design seen at the lower left of Image 2: rounded cream lamp housing, dark plum base, stable short feet, one short cylindrical lens mounted flush in the right end wall, physically aligned to the housing's perspective and pointing horizontally right. A small strip of perforated 35mm film can enter the top gate directly behind the lens. Remove all large movie reels from the machine. Keep any unrelated film canisters. No bent lens, no floating component, no extra lens, no generic movie camera. Preserve ALL of Image 1's other objects, framing, paper-cut illustration style, navy/cream/amber/plum colours and lighting. Keep the projector in its existing location and suitable scale. Preserve the play/pause/stop marks or blank projection screen if present. No new words, logos, labels or watermarks.",
+    "referenced_image_paths": [
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-49214b7c-e949-4912-be60-98c277a61561.png",
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-4f443438-9e6a-47dd-aedd-07669246df8a.png"
+    ]
+  },
+  {
+    "id": "film/rubrics",
+    "prompt": "Use case: precise-object-edit. Image 1 is the edit target (film/rubrics). Image 2 is an OBJECT REFERENCE ONLY for the corrected filmstrip projector. In Image 1, replace ONLY its projector with the same coherent compact domestic FILMOSCOPE design seen at the lower left of Image 2: rounded cream lamp housing, dark plum base, stable short feet, one short cylindrical lens mounted flush in the right end wall, physically aligned to the housing's perspective and pointing horizontally right. A small strip of perforated 35mm film can enter the top gate directly behind the lens. Remove all large movie reels from the machine. Keep any unrelated film canisters. No bent lens, no floating component, no extra lens, no generic movie camera. Preserve ALL of Image 1's other objects, framing, paper-cut illustration style, navy/cream/amber/plum colours and lighting. Keep the projector in its existing location and suitable scale. Preserve the play/pause/stop marks or blank projection screen if present. No new words, logos, labels or watermarks.",
+    "referenced_image_paths": [
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-4b9b327d-c072-421e-9089-e0b27e796b8a.png",
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-4f443438-9e6a-47dd-aedd-07669246df8a.png"
+    ]
+  },
+  {
+    "id": "film/collections",
+    "prompt": "Use case: precise-object-edit. Image 1 is the edit target (film/collections). Image 2 is an OBJECT REFERENCE ONLY for the corrected filmstrip projector. In Image 1, replace ONLY its projector with the same coherent compact domestic FILMOSCOPE design seen at the lower left of Image 2: rounded cream lamp housing, dark plum base, stable short feet, one short cylindrical lens mounted flush in the right end wall, physically aligned to the housing's perspective and pointing horizontally right. A small strip of perforated 35mm film can enter the top gate directly behind the lens. Remove all large movie reels from the machine. Keep any unrelated film canisters. No bent lens, no floating component, no extra lens, no generic movie camera. Preserve ALL of Image 1's other objects, framing, paper-cut illustration style, navy/cream/amber/plum colours and lighting. Keep the projector in its existing location and suitable scale. Preserve the play/pause/stop marks or blank projection screen if present. No new words, logos, labels or watermarks.",
+    "referenced_image_paths": [
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-54c05600-738b-4117-a243-18e5316a2b49.png",
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-4f443438-9e6a-47dd-aedd-07669246df8a.png"
+    ]
+  },
+  {
+    "id": "film/alphabet",
+    "prompt": "Use case: precise-object-edit. Image 1 is the edit target (film/alphabet). Image 2 is an OBJECT REFERENCE ONLY for the corrected filmstrip projector. In Image 1, replace ONLY its projector with the same coherent compact domestic FILMOSCOPE design seen at the lower left of Image 2: rounded cream lamp housing, dark plum base, stable short feet, one short cylindrical lens mounted flush in the right end wall, physically aligned to the housing's perspective and pointing horizontally right. A small strip of perforated 35mm film can enter the top gate directly behind the lens. Remove all large movie reels from the machine. Keep any unrelated film canisters. No bent lens, no floating component, no extra lens, no generic movie camera. Preserve ALL of Image 1's other objects, framing, paper-cut illustration style, navy/cream/amber/plum colours and lighting. Keep the projector in its existing location and suitable scale. Preserve the play/pause/stop marks or blank projection screen if present. No new words, logos, labels or watermarks.",
+    "referenced_image_paths": [
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-f968119a-b8c1-42a9-9b0c-223c7dc9abe4.png",
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-4f443438-9e6a-47dd-aedd-07669246df8a.png"
+    ]
+  },
+  {
+    "id": "film/search",
+    "prompt": "Use case: precise-object-edit. Image 1 is the edit target (film/search). Image 2 is an OBJECT REFERENCE ONLY for the corrected filmstrip projector. In Image 1, replace ONLY its projector with the same coherent compact domestic FILMOSCOPE design seen at the lower left of Image 2: rounded cream lamp housing, dark plum base, stable short feet, one short cylindrical lens mounted flush in the right end wall, physically aligned to the housing's perspective and pointing horizontally right. A small strip of perforated 35mm film can enter the top gate directly behind the lens. Remove all large movie reels from the machine. Keep any unrelated film canisters. No bent lens, no floating component, no extra lens, no generic movie camera. Preserve ALL of Image 1's other objects, framing, paper-cut illustration style, navy/cream/amber/plum colours and lighting. Keep the projector in its existing location and suitable scale. Preserve the play/pause/stop marks or blank projection screen if present. No new words, logos, labels or watermarks.",
+    "referenced_image_paths": [
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-c33636da-6db3-4e48-a1f7-31fed394cc3e.png",
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-4f443438-9e6a-47dd-aedd-07669246df8a.png"
+    ]
+  },
+  {
+    "id": "film/filters",
+    "prompt": "Use case: precise-object-edit. Image 1 is the edit target (film/filters). Image 2 is an OBJECT REFERENCE ONLY for the corrected filmstrip projector. In Image 1, replace ONLY its projector with the same coherent compact domestic FILMOSCOPE design seen at the lower left of Image 2: rounded cream lamp housing, dark plum base, stable short feet, one short cylindrical lens mounted flush in the right end wall, physically aligned to the housing's perspective and pointing horizontally right. A small strip of perforated 35mm film can enter the top gate directly behind the lens. Remove all large movie reels from the machine. Keep any unrelated film canisters. No bent lens, no floating component, no extra lens, no generic movie camera. Preserve ALL of Image 1's other objects, framing, paper-cut illustration style, navy/cream/amber/plum colours and lighting. Keep the projector in its existing location and suitable scale. Preserve the play/pause/stop marks or blank projection screen if present. No new words, logos, labels or watermarks.",
+    "referenced_image_paths": [
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-727fb5ec-32e6-41c9-88bf-c975facb39c2.png",
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-4f443438-9e6a-47dd-aedd-07669246df8a.png"
+    ]
+  },
+  {
+    "id": "common/all",
+    "prompt": "Use case: illustration-story. Wide 16:9 illustrated catalogue/menu card for Kodi. Tactile layered cut-paper picturebook scene, soft paper fibres and gentle cut-layer shadows. One consistent warm palette: deep navy #1b293b background, cream #f7e6bd, amber #e8b477, dark indigo #252a43 and dusty plum. Match the reference illustration's style and material. A complete miniature still-life scene, not a standalone UI line icon. Strong readable primary subject, comfortable margins. No words, letters, labels, logos or watermarks. A warmly lit table with a varied collection of illustrated story cards, a short strip of film, a framed slide and an open picturebook, conveying all works. The cards carry simple landscapes and fairy-tale silhouettes. No projector is needed.",
+    "referenced_image_paths": [
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-95a08a5c-a0c7-4136-8f0c-9f49e7a75064.png"
+    ]
+  },
+  {
+    "id": "common/kids",
+    "prompt": "Use case: illustration-story. Wide 16:9 illustrated catalogue/menu card for Kodi. Tactile layered cut-paper picturebook scene, soft paper fibres and gentle cut-layer shadows. One consistent warm palette: deep navy #1b293b background, cream #f7e6bd, amber #e8b477, dark indigo #252a43 and dusty plum. Match the reference illustration's style and material. A complete miniature still-life scene, not a standalone UI line icon. Strong readable primary subject, comfortable margins. No words, letters, labels, logos or watermarks. A child with dark wavy hair and a plum cape reading an open illustrated storybook beside a cat under a warm lampshade, with a small castle and friendly animal on the book pages. A welcoming children's collection scene. No projector.",
+    "referenced_image_paths": [
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-95a08a5c-a0c7-4136-8f0c-9f49e7a75064.png"
+    ]
+  },
+  {
+    "id": "common/sound",
+    "prompt": "Use case: illustration-story. Wide 16:9 illustrated catalogue/menu card for Kodi. Tactile layered cut-paper picturebook scene, soft paper fibres and gentle cut-layer shadows. One consistent warm palette: deep navy #1b293b background, cream #f7e6bd, amber #e8b477, dark indigo #252a43 and dusty plum. Match the reference illustration's style and material. A complete miniature still-life scene, not a standalone UI line icon. Strong readable primary subject, comfortable margins. No words, letters, labels, logos or watermarks. A LARGE immediately recognisable loudspeaker in the foreground: square wooden cabinet, dominant dark circular bass driver and small tweeter. Three clear curved golden sound waves radiate beside it. Behind it a perforated filmstrip with illustrated fairy-tale frames and a film canister establishes filmstrips WITH SOUND. The loudspeaker and sound waves must dominate, readable as a small thumbnail. No projector or radio.",
+    "referenced_image_paths": [
+      "/Users/user/.codex/generated_images/01a2263e-761f-7533-990f-16e57a18de68/exec-95a08a5c-a0c7-4136-8f0c-9f49e7a75064.png"
+    ]
+  }
+]

@@ -136,8 +136,8 @@ msgstr "Autor"
 
 #. teny-key: auto
 msgctxt "#32122"
-msgid "Continuous"
-msgstr "Continuo"
+msgid "Automatic slideshow"
+msgstr "Presentación automática"
 
 #. teny-key: automatic
 msgctxt "#32123"
@@ -2080,3 +2080,55 @@ msgstr "Luz y pantalla"
 msgctxt "#32511"
 msgid "Transitions"
 msgstr "Transiciones"
+
+msgctxt "#32512"
+msgid "Film thumbnails"
+msgstr "Miniaturas de diafilmes"
+
+msgctxt "#32513"
+msgid "{done}/{total}; stored: {stored} files, {mib} MiB"
+msgstr "{done}/{total}; guardados: {stored} archivos, {mib} MiB"
+
+msgctxt "#32514"
+msgid "Thumbnail storage folder"
+msgstr "Carpeta de miniaturas"
+
+msgctxt "#32515"
+msgid "Download / resume / update"
+msgstr "Descargar / continuar / actualizar"
+
+msgctxt "#32516"
+msgid "Pause thumbnail downloads"
+msgstr "Pausar descarga de miniaturas"
+
+msgctxt "#32517"
+msgid "Delete saved thumbnails"
+msgstr "Eliminar miniaturas guardadas"
+
+msgctxt "#32518"
+msgid "Delete this thumbnail library? Films, speech, other storage and built-in artwork will be kept."
+msgstr "¿Eliminar esta biblioteca de miniaturas? Se conservarán los diafilmes, las voces, otros almacenes y las imágenes incluidas."
+
+msgctxt "#32519"
+msgid "Offline: saved thumbnails remain available"
+msgstr "Sin conexión: las miniaturas guardadas siguen disponibles"
+
+#. teny-key: news_on_home
+msgctxt "#32521"
+msgid "Show news on home"
+msgstr "Mostrar noticias en el inicio"
+
+#. teny-key: kids_topics
+msgctxt "#32522"
+msgid "Rubrics in the children’s selection"
+msgstr "Categorías de la selección infantil"
+
+#. teny-key: kids_add
+msgctxt "#32523"
+msgid "Add to children’s selection"
+msgstr "Añadir a la selección infantil"
+
+#. teny-key: kids_remove
+msgctxt "#32524"
+msgid "Remove from children’s selection"
+msgstr "Quitar de la selección infantil"

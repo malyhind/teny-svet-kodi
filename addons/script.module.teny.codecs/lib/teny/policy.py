@@ -23,6 +23,15 @@ def item_topics(item):
     if not values:values=re.split(r';\s*',item.get('rubric',''))
     return set(topic_id(x.get('id','') if isinstance(x,dict) else x) for x in values if x)
 
+def kids_item_kind(item):
+    if item.get('kind') not in ('film','slides') or not kids_item_id(item):return None
+    if item.get('adults') or item_topics(item).intersection(('adults','for-adults')):return None
+    return item['kind']
+
+def kids_item_id(item):
+    value=item.get('edition_id') or item.get('content_key')
+    return value if isinstance(value,text_type) else None
+
 class ProductPolicy(object):
     """Installed product/channel configuration, independent of content access."""
     def __init__(self,configuration=None):
@@ -44,24 +53,31 @@ class ProductPolicy(object):
 class AccessPolicy(object):
     def __init__(self, prefs, clock=None, defaults=None):
         self.prefs, self.clock, self.unlocked = prefs, clock or monotonic, False
-        self.defaults=defaults or {'editions':{},'topics':['fairy-tales','poetry']}
+        self.defaults=defaults or {'topics':['fairy-tales','poetry']}
 
     def rule(self,kind):
         if kind in ('figure','lesson'):kind='hands'
         return self.prefs.get('catalog_policy_'+kind,author={'mode':'hide','hidden':[],'shown':[]})
 
+    def kids_includes(self,item):
+        rule=self.rule(item.get('kind','film'));ident=kids_item_id(item)
+        if ident and ident in rule.get('kids_removed',[]):return False
+        if ident and ident in rule.get('kids_added',[]):return True
+        return bool(item_topics(item).intersection(topic_id(t) for t in rule.get('kids_topics',self.defaults['topics'])))
+
+    def kids_metadata(self,item):
+        current=dict(item);current.pop('kids_included',None);kind=kids_item_kind(current)
+        if kind:current['kids_included']=self.kids_includes(current)
+        return current
+
     def allowed(self, item, collection=None):
         topics=item_topics(item);adult=bool(item.get('adults')) or bool(topics.intersection(('adults','for-adults')))
+        if collection=='kids':return not adult and self.kids_includes(item)
         if adult and not self.prefs.get('adult_access'):return False
         kind=item.get('kind','film');rule=self.rule(kind)
         selected=set(rule.get('shown' if rule.get('mode')=='only' else 'hidden',[]))
         intersects=bool(topics.intersection(topic_id(t) for t in selected))
         if rule.get('mode')=='only' and not intersects or rule.get('mode')!='only' and intersects:return False
-        if collection=='kids':
-            if adult:return False
-            chosen=set(self.defaults['editions'].get(kind,[]));chosen.update(rule.get('kids_added',[]));chosen.difference_update(rule.get('kids_removed',[]))
-            if item.get('edition_id') not in chosen:return False
-            if not topics.intersection(rule.get('kids_topics',self.defaults['topics'])):return False
         return True
 
     def filter(self, items, collection=None): return [item for item in items if self.allowed(item,collection)]
