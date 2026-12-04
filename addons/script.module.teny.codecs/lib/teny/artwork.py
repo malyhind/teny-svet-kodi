@@ -72,14 +72,22 @@ class Artwork(object):
         out=[]
         for item in items:
             current=dict(item)
+            current.pop('artwork',None)
             try:
                 recipe=self._recipe(item);ident=recipe['key'];path=self._path(ident,'.plan.json')
                 with self.lock:
                     require(not self.closed,'artwork.closed')
                     makedirs(self.folder)
                     if load_json(path)!=recipe:atomic_write(path,json_bytes(recipe))
+                art={'key':ident}
                 if endpoint.get('port') and endpoint.get('token'):
-                    current['artwork']={'key':ident,'url':'http://127.0.0.1:'+str(endpoint['port'])+'/teny-svet-covers/'+self.namespace+'/'+endpoint['token']+'/'+ident}
+                    art['url']='http://127.0.0.1:'+str(endpoint['port'])+'/teny-svet-covers/'+self.namespace+'/'+endpoint['token']+'/'+ident
+                # Stable local names let Kodi reuse its own texture cache after
+                # a service restart. Never start a transfer while listing items.
+                ready=self.library.lookup(recipe,local_only=True) if self.library else None
+                ready=ready or self._cached(ident)
+                if ready:art['local_path']=ready[0]
+                if len(art)>1:current['artwork']=art
             except (TenyError,IOError,OSError,ValueError,TypeError):pass
             out.append(current)
         return out
@@ -232,9 +240,10 @@ class Artwork(object):
         with self.lock:
             self.generation+=1
             if self.rpc:
-                result=self.rpc('Textures.GetTextures',{'properties':['url'],'filter':{'field':'url','operator':'contains','value':self.namespace}})
+                values=set((self.namespace,self.folder,self.folder.replace('\\','/'),self.folder.replace('/','\\')))
+                result=self.rpc('Textures.GetTextures',{'properties':['url'],'filter':{'or':[{'field':'url','operator':'contains','value':value} for value in sorted(values)]}})
                 for item in (result or {}).get('textures',[]):
-                    if '/teny-svet-covers/'+self.namespace+'/' in unquote(item.get('url','')):self.rpc('Textures.RemoveTexture',{'textureid':item['textureid']})
+                    if self.owns_texture(item.get('url','')):self.rpc('Textures.RemoveTexture',{'textureid':item['textureid']})
             count=0
             for name in (os.listdir(self.folder) if os.path.isdir(self.folder) else []):
                 # Recipes let an existing native card restore its cleared bytes.
@@ -242,5 +251,11 @@ class Artwork(object):
                 path=os.path.join(self.folder,name)
                 if os.path.isfile(path) and not os.path.islink(path):os.unlink(path);count+=1
             return {'cover_files_removed':count}
+    def owns_texture(self,url):
+        value=url
+        if value.startswith('image://'):value=unquote(value[len('image://'):].split('?',1)[0].rstrip('/'))
+        if '/teny-svet-covers/'+self.namespace+'/' in value:return True
+        value=value.replace('\\','/');folder=self.folder.replace('\\','/').rstrip('/')
+        return os.path.normcase(os.path.dirname(value))==os.path.normcase(folder) and bool(re.match(r'^[a-f0-9]{64}\.[a-f0-9]{64}\.(png|jpg|webp|gif|bmp)$',os.path.basename(value)))
     def close(self):
         with self.lock:self.closed=True;self.generation+=1

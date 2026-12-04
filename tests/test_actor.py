@@ -92,10 +92,16 @@ class ActorContract(unittest.TestCase):
         cached=self.actor.artwork.obtain(key)[0];self.assertTrue(os.path.isfile(cached))
         history=self.actor.call('history',{'artwork':True});self.assertEqual(history[0]['artwork']['key'],key)
         self.actor.call('storage.clear_temp');self.assertTrue(os.path.isfile(cached));self.assertTrue(os.path.isfile(self.image))
+        self.assertEqual(self.actor.call('catalog.query',{'kind':'film','artwork':True})['items'][0]['artwork']['local_path'],cached)
         self.actor.call('pin.set',{'pin':'1234'});self.actor.call('settings.close')
-        with self.assertRaises(Exception):self.actor.call('storage.clear_covers')
-        self.assertTrue(os.path.isfile(cached));self.actor.call('pin.verify',{'pin':'1234'})
-        self.actor.call('storage.clear_covers');self.assertFalse(os.path.exists(cached));self.assertTrue(os.path.isfile(self.image))
+        import types
+        from unittest.mock import patch
+        events=[]
+        with patch.object(self.actor.media,'xbmc',types.SimpleNamespace(executebuiltin=events.append),create=True):
+            with self.assertRaises(Exception):self.actor.call('storage.clear_covers')
+            self.assertFalse(events);self.assertTrue(os.path.isfile(cached));self.actor.call('pin.verify',{'pin':'1234'})
+            self.actor.call('storage.clear_covers');self.assertEqual(events,['NotifyAll(script.teny.svet,catalog_policy)'])
+        self.assertFalse(os.path.exists(cached));self.assertTrue(os.path.isfile(self.image))
         self.assertTrue(os.path.isfile(self.actor.artwork.obtain(key)[0]))
     def test_missing_optional_repository_does_not_prevent_offline_service_startup(self):
         import types

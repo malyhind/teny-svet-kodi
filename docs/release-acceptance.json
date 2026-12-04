@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "functional_version": "1.0.16",
+  "functional_version": "1.0.17",
   "source_acceptance_complete": false,
   "original_code_license": "MIT",
   "changed_audio_boundary_accepted": true,
@@ -27,16 +27,16 @@
     "source_hashes": {
       "addons/script.module.teny.codecs/resources/ui-string-ids.json": "c63e727a9a6e142282b17bce4833fd41de67240a9f05590141ce7a15a74dd3fb",
       "addons/script.module.teny.codecs/lib/teny/catalog.py": "723ecf01790297a45b6fb253bee865bcc6fc1eb396fa6ba2bfb3f7825b132073",
-      "addons/script.module.teny.codecs/lib/teny/service.py": "e736a644d4a0a2906f72ab7252fcb301ca926ef008f3b1a0eab9988766f19db3",
+      "addons/script.module.teny.codecs/lib/teny/service.py": "0480e62266b69f111ea7fb507ad4c401b7b8a8bc1375d46c73d9c44cabdb3dfc",
       "addons/script.module.teny.codecs/lib/teny/settings_schema.py": "b345d34a38b773557d5b54db9733f4b8ee73b5c69177756920130d251868f838",
-      "addons/script.module.teny.codecs/lib/teny/artwork.py": "55413c873ab92c2a79277daf8feb30c4672d5b98012bf1f1d9f0af99a33b7b83",
+      "addons/script.module.teny.codecs/lib/teny/artwork.py": "92dceefb0401f6efe7fe88d8e0291e6536ee503030ca2f849be0651aba34c0fc",
       "addons/script.module.teny.codecs/lib/teny/menu_art.py": "50b7c3869d7922f72dd5817c3780256ea04948f0ec0c9f18cf560927483b7fdc",
       "addons/script.module.teny.codecs/lib/teny/gateway.py": "0c3748f16b9c8a3f48a6d9e9db82e1c6e8656edd8dea03f0390ed8e4db955c2c",
       "addons/script.module.teny.codecs/lib/teny/loading.py": "7472048d604b02c487d0869db90169c93e89a03d342edae53730e277f1c400f0",
-      "addons/script.module.teny.codecs/lib/teny/thumbnail_library.py": "bbb54b9e8f7daa56ce7decbfb68267f4d529172dea493955d9d3d1d8b5fcd536",
+      "addons/script.module.teny.codecs/lib/teny/thumbnail_library.py": "27c7247cf4b89de3e2b25b0a1863b5656a8207670cad6413b7c2a13864ddbd60",
       "addons/script.module.teny.codecs/lib/teny/bundles.py": "f14861fc9da12b8db7a207fb5ac672ea4388deb34b840951d883bef62d984209",
       "addons/script.module.teny.codecs/lib/teny/policy.py": "a26abe08801b0d9649c79ce5cd1fdce25741b4354000ec2a32fa141ec70e8a55",
-      "addons/script.module.teny.codecs/lib/teny/browser.py": "fb09cbf3a5f183e2d8608b8814891c837ff90f4be5ee284fd696ed0d6ca7f6ff",
+      "addons/script.module.teny.codecs/lib/teny/browser.py": "aaf48d9cec8e361389c5eb679929c71e0c2571b280ebcaa798f5941b410eb1ac",
       "addons/script.module.teny.codecs/lib/teny/jobs.py": "0794cc673825ee09c54a76c6155ceb6ceb241db68d7818e0be94d388300465bc",
       "addons/script.module.teny.codecs/lib/teny/catalog_settings.py": "98fe9546a9ede91d54666958bf2c37857e0f8b7f69e1e327b8bd516b08470067",
       "addons/script.module.teny.codecs/lib/teny/app.py": "8b8a008064132aca909629d44bf9e01aa8494a59e2b7a2beafedb2942b451eb9",
@@ -153,7 +153,9 @@
       "source-data/bundled/hands/lessons/etyud-vdvoem-diez-1.3.4.teny-hands": "6ad41bbe599175ffc593f918154cefc4987b8fafc7ea69eb3f67d3f0232982da",
       "source-data/bundled/hands/lessons/svet-i-perehody-kolbi-1.3.3.teny-hands": "33361384f3f1c2783b91823d93cc0116b09b206e30465711cdb64d9999bd70c3",
       "source-data/bundled/hands/shows/zayats-i-cherepaha-esop-1.1.5.teny-hands": "bd961c85d431f93ac3f31cc8fe66f181969437c470a0f665e4efd01f902786d0",
-      "source-data/bundled/theatre/repka.teny": "cd385e9f72f7c9dede81760d2ca7553138e0f9e601e65563851430c16c9cf49f"
+      "source-data/bundled/theatre/repka.teny": "cd385e9f72f7c9dede81760d2ca7553138e0f9e601e65563851430c16c9cf49f",
+      "tests/test_ready_artwork.py": "0ec27534cc299228658fbbedadeab002a0c31f9f6e2a170d02beaf0c12455f37",
+      "tests/test_actor.py": "0bc2ad883dfc5c1184255e644712ec6138d2f6350f8ccb566de30247705b1ab0"
     },
     "removed_sources": [],
     "whole_product_accepted": false,
@@ -163,7 +165,9 @@
       "reports/catalog-settings-pages-source-1.0.11.json",
       "reports/thumbnail-art-changed-checks-1.0.9.json",
       "reports/card-information-source-1.0.14.json",
-      "reports/bundled-translations-source-1.0.16.json"
+      "reports/bundled-translations-source-1.0.16.json",
+      "reports/bundled-translations-native-1.0.16.json",
+      "reports/ready-artwork-source-1.0.17.json"
     ]
   },
   "navigation_art_changed_paths_accepted": true,
@@ -206,5 +210,23 @@
     "unrelated_checks_reused": true,
     "native_display_evidence": "reports/card-information-native-1.0.14.json",
     "both_python_lines_packaged": true
+  },
+  "ready_artwork_acceptance": {
+    "source": "reports/ready-artwork-source-1.0.17.json",
+    "changed_path_source_accepted": true,
+    "native_status": "verified-macOS",
+    "whole_product_accepted": false,
+    "native_evidence": "reports/ready-artwork-native-1.0.17.json"
+  },
+  "reported_playback_symptoms_acceptance": {
+    "ids": [
+      "PLAYBACK-REPEAT-01",
+      "KODI-HOVER-01",
+      "GUI-AUDIO-01"
+    ],
+    "status": "verified-macOS-with-reused-common-source-invariants",
+    "evidence": "reports/playback-symptoms-native-1.0.17.json",
+    "other_OS_execution_claimed": false,
+    "whole_product_accepted": false
   }
 }

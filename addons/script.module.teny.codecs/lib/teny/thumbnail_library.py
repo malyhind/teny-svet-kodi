@@ -92,8 +92,10 @@ class ThumbnailLibrary(object):
                 return xbmcvfs.Stat(root.path(relative)).st_size()==entry['bytes']
             return os.path.getsize(root.path(relative))==entry['bytes']
         except (TenyError,IOError,OSError,KeyError,ValueError):return False
-    def lookup(self,recipe):
+    def lookup(self,recipe,local_only=False):
         with self.lock:
+            folder=self.state.get('folder','')
+            if local_only and ('://' in folder or folder.startswith(('//','\\\\')) or self.root and self.root.remote):return None
             # Disabling background downloads keeps already saved covers usable.
             if not self.root and not self.state.get('root_id'):return None
             if not self.root:

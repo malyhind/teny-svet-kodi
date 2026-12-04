@@ -585,7 +585,10 @@ class Actor(Loading,TextFlow):
         if method=='storage.select':return self.select_storage(params)
         if method=='storage.clear_temp':return self.clear_loading_cache()
         if method=='storage.clear_covers':
-            self.policy.require_settings();return self.artwork.clear() if self.artwork else {'cover_files_removed':0}
+            self.policy.require_settings();result=self.artwork.clear() if self.artwork else {'cover_files_removed':0}
+            host=getattr(self.media,'xbmc',None)
+            if host:host.executebuiltin('NotifyAll(script.teny.svet,catalog_policy)')
+            return result
         if method=='voices':return self.compatible_voices(self.resolve_loading_item(params) if params.get('item') or params.get('content_key') else None)
         if method=='voice.import':return self.begin_voice_import(params['path'])
         if method=='voice.saved':return self.saved_voices()

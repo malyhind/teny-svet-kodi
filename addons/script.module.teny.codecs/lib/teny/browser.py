@@ -145,6 +145,8 @@ class Browser(object):
         item=metadata_text(item,self.ui.tr.language)
         value=item.get('artwork') or {};art=value.get('url','');parsed=urlsplit(art)
         if parsed.scheme!='http' or parsed.hostname!='127.0.0.1' or parsed.username or parsed.password or not parsed.path.startswith('/teny-svet-covers/'):art='DefaultVideo.png'
+        local=value.get('local_path')
+        if isinstance(local,type(text(''))) and os.path.isabs(local) and not local.startswith(('//','\\\\')) and '://' not in local:art=local
         title=label or item.get('title','');year=text(item.get('year') or '')
         if self.query.get('series'):
             from .collections import membership
