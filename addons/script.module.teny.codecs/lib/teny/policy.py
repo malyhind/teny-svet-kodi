@@ -5,23 +5,10 @@ import hashlib
 import hmac
 import os
 import json
-import re
 import time
 from .compat import utf8, monotonic,text_type
 from .errors import require
-
-TOPICS={'fairy-tales':'Сказки','prose':'Рассказы и повести','poetry':'Стихи и басни','nature':'Природа и животные',
-        'history':'История','arts':'Культура и искусство','learning':'Учебные и познавательные','winter':'Зима и праздники',
-        'literature':'Литература','adults':'Для взрослых','for-adults':'Для взрослых'}
-
-def topic_id(value):
-    value=next((key for key,label in TOPICS.items() if label==value),value)
-    return {'for-adults':'adults','skazki':'fairy-tales','dlya-vzroslyh':'adults'}.get(value,value)
-
-def item_topics(item):
-    values=item.get('topics')
-    if not values:values=re.split(r';\s*',item.get('rubric',''))
-    return set(topic_id(x.get('id','') if isinstance(x,dict) else x) for x in values if x)
+from .rubrics import TOPICS,topic_id,item_topics
 
 def kids_item_kind(item):
     if item.get('kind') not in ('film','slides') or not kids_item_id(item):return None
@@ -54,6 +41,7 @@ class AccessPolicy(object):
     def __init__(self, prefs, clock=None, defaults=None):
         self.prefs, self.clock, self.unlocked = prefs, clock or monotonic, False
         self.defaults=defaults or {'topics':['fairy-tales','poetry']}
+        self.resources=None
 
     def rule(self,kind):
         if kind in ('figure','lesson'):kind='hands'
@@ -63,7 +51,7 @@ class AccessPolicy(object):
         rule=self.rule(item.get('kind','film'));ident=kids_item_id(item)
         if ident and ident in rule.get('kids_removed',[]):return False
         if ident and ident in rule.get('kids_added',[]):return True
-        return bool(item_topics(item).intersection(topic_id(t) for t in rule.get('kids_topics',self.defaults['topics'])))
+        return bool(item_topics(item,self.resources).intersection(topic_id(t,self.resources) for t in rule.get('kids_topics',self.defaults['topics'])))
 
     def kids_metadata(self,item):
         current=dict(item);current.pop('kids_included',None);kind=kids_item_kind(current)
@@ -71,12 +59,12 @@ class AccessPolicy(object):
         return current
 
     def allowed(self, item, collection=None):
-        topics=item_topics(item);adult=bool(item.get('adults')) or bool(topics.intersection(('adults','for-adults')))
+        topics=item_topics(item,self.resources);adult=bool(item.get('adults')) or bool(topics.intersection(('adults','for-adults')))
         if collection=='kids':return not adult and self.kids_includes(item)
         if adult and not self.prefs.get('adult_access'):return False
         kind=item.get('kind','film');rule=self.rule(kind)
         selected=set(rule.get('shown' if rule.get('mode')=='only' else 'hidden',[]))
-        intersects=bool(topics.intersection(topic_id(t) for t in selected))
+        intersects=bool(topics.intersection(topic_id(t,self.resources) for t in selected))
         if rule.get('mode')=='only' and not intersects or rule.get('mode')!='only' and intersects:return False
         return True
 

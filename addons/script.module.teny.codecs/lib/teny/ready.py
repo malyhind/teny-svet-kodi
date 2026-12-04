@@ -67,6 +67,10 @@ class Ready(object):
         if self.base:
             self.units=self.base.text_language(language);self.language=self.base.language
         return self.units
+    def text_languages(self):return self.base.text_languages() if self.base else []
+    def text_paragraphs(self,score=False):
+        if self.base:return self.base.text_paragraphs(score)
+        return [] if score else [{'id':str(index),'text':self.caption(index)} for index in range(len(self.units)) if self.caption(index)]
     def prepare_text(self,windows,options,cache,cancel=None,role='subtitle',width=1640,height=145):
         if self.base:return self.base.prepare_text(windows,options,cache,cancel,role,width,height)
         if not windows:return []

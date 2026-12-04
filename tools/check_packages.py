@@ -110,8 +110,10 @@ def check(output=None):
                     art_prefix=ident+'/resources/catalog-art/'
                     artwork=json.loads(archive.read(art_prefix+'index.json'))
                     assert not artwork.get('collections'), 'Collections must be received from their catalogues'
-                    assert len(artwork['files'])==37 and all(row['url'].startswith('/catalog/rubrics/images/') for row in artwork['files'])
-                    assert len([name for name in names if name.startswith(art_prefix) and name.endswith('.webp')])==37
+                    assert len(artwork['rubrics']['items'])==27
+                    assert {kind:sum(kind in row.get('images',{}) for row in artwork['rubrics']['items']) for kind in ('film','slides','theatre','hands')}=={'film':14,'slides':14,'theatre':6,'hands':11}
+                    assert len(artwork['files'])==45 and all(row['url'].startswith('/catalog/rubrics/images/') for row in artwork['files'])
+                    assert len([name for name in names if name.startswith(art_prefix) and name.endswith('.webp')])==45
                     for row in artwork['files']:
                         assert archive.read(art_prefix+row['file'])==(resources/'catalog-art'/row['file']).read_bytes(), 'Changed approved rubric image'
                     for relative in ['ui-string-ids.json']+['language/resource.language.'+language+'/strings.po' for language in ('en_gb','ru_ru','es_es','fr_fr','de_de')]:

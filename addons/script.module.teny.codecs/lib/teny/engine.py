@@ -15,7 +15,7 @@ from .media_formats import MediaFormats
 
 class Prepared(object):
     def __init__(self,path,cache_root,bank=None,media_formats=None,language='ru',cancel=None,progress=None,import_id=None,namespace='teny'):
-        self.package=None;self.figures={};self.text={};self.typography={};self.fontbook=None
+        self.package=None;self.figures={};self.text={};self.lesson={};self.score={};self.lesson_view={};self.score_view={};self.typography={};self.fontbook=None
         self.namespace=namespace
         try:self._initialize(path,cache_root,bank,media_formats,language,cancel,progress,import_id)
         finally:
@@ -36,7 +36,7 @@ class Prepared(object):
             if not os.path.isfile(target):
                 with open(path,'rb') as stream:atomic_write(target,stream.read())
                 require(file_digest(target)==self.source_digest,'storage.source_changed')
-            self.units=[{'id':'1','path':target,'duration_ms':8000,'action_ms':8000}];self.root=os.path.dirname(target)
+            self.units=[{'id':'1','path':target,'duration_ms':8000,'action_ms':8000}];self.original_units=self.units;self.root=os.path.dirname(target)
             return
         require(extension!='.pdf','format.pdf_not_supported')
         package=Package(path,namespace=self.namespace,import_id=import_id);self.package=package;self.kind=package.kind;self.metadata=package.metadata
@@ -55,9 +55,9 @@ class Prepared(object):
                 if os.path.isdir(temporary):
                     import shutil;shutil.rmtree(temporary)
         self.text=package.optional_json('text');self.typography=package.optional_json('typography')
-        from .text import locale_key
-        self.language=locale_key(self.text,language,self.metadata.get('language','ru'))
-        self.units=package.units(self.language)
+        self.lesson=package.optional_json('lesson');self.score=package.optional_json('score')
+        self.original_units=package.units(self.metadata.get('language','ru'))
+        self.text_language(language)
         if self.kind=='hands' and self.metadata.get('kind')=='lesson':self.kind='lesson'
         if self.kind=='figure':self.kind='figure'
         self.audio=package.optional_json('audio')
@@ -150,10 +150,40 @@ class Prepared(object):
         return '\n\n'.join(b['text'] for b in unit.get('text_blocks',[]))
 
     def text_language(self,language):
+        import copy
         from .text import locale_key,localize_units
-        self.language=locale_key(self.text,language,self.metadata.get('language','ru'))
-        self.units=localize_units(self.units,self.text,self.language,self.metadata.get('language','ru'))
+        from .content_language import select_language,localize
+        author=self.metadata.get('language','ru')
+        self.language=select_language(self.text_languages(),language,author) if self.metadata.get('schema')=='teny-hands-2' else locale_key(self.text,language,author)
+        self.lesson_view=localize(self.lesson,'lesson',self.language,author)
+        self.score_view=localize(self.score,'score',self.language,author)
+        if self.metadata.get('schema')=='teny-hands-2' and self.metadata.get('kind')=='lesson':
+            translated=[dict(row,duration_ms=0,action_ms=0) for row in self.lesson_view.get('steps',[])]
+        else:translated=localize_units(self.original_units,self.text,self.language,author)
+        current=getattr(self,'units',None)
+        if current:
+            require([row['id'] for row in current]==[row['id'] for row in translated],'format.invalid_locales')
+            result=[]
+            for existing,localized in zip(current,translated):
+                row=dict(existing)
+                for field in ('text_blocks','title','instruction','success','correction'):
+                    if field in localized:row[field]=copy.deepcopy(localized[field])
+                    else:row.pop(field,None)
+                result.append(row)
+            self.units=result
+        else:self.units=translated
         return self.units
+
+    def text_languages(self):
+        from .content_language import languages
+        return languages(self.metadata.get('language','ru'),self.text,self.lesson,self.score)
+
+    def text_paragraphs(self,score=False):
+        from .content_language import document_paragraphs
+        from .text import locale
+        if score:return document_paragraphs(self.score_view,'score')
+        if self.kind=='lesson':return document_paragraphs(self.lesson_view,'lesson')
+        return locale(self.text,self.language,self.metadata.get('language','ru')).get('paragraphs',[]) or [{'id':str(index),'text':self.caption(index)} for index in range(len(self.units)) if self.caption(index)]
 
     def prepare_text(self,windows,options,cache,cancel=None,role='subtitle',width=1640,height=145):
         if not windows:return []

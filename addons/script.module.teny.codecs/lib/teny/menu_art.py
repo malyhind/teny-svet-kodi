@@ -29,7 +29,7 @@ ALIASES={
     'apply_filters':'filters','search_scope':'search',
     'repeat_frame':'refresh','reset':'refresh','cleanup':'delete','cleanup_covers':'delete',
     'music_source':'music','projector_effects':'sound','projector_hum':'sound','frame_click':'sound',
-    'text_enabled':'text','plain_text':'text','full_text':'text','close_text':'close',
+    'text_enabled':'text','plain_text':'text','full_text':'text','score_text':'text','close_text':'close',
     'manual':'lessons','auto':'play','mode':'play','jump':'all','jump_frame':'all',
     'view_hands':'lessons','view_shadow':'figures','licenses':'info','on':'play','off':'stop',
     'thumbnails':'downloaded','thumbnail_folder':'files','thumbnail_sync':'download',

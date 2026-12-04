@@ -17,8 +17,8 @@ def field_text(value):
 def description(item,language):
     values=item.get('descriptions')
     if isinstance(values,dict):
-        value=field_text(localized(values,language))
-        if value:return value
+        from .content_language import metadata_text
+        return field_text(metadata_text(item,language).get('description'))
     value=field_text(item.get('description'))
     if value:return value
     if isinstance(values,list):

@@ -141,6 +141,8 @@ class Browser(object):
     def command(self,key,route=None,query=None,**params):
         self.row(self.tr(key),location(route or key,self.query if query is None else query,**params),art=self.menu_art(key))
     def work(self,item,label=None):
+        from .content_language import metadata_text
+        item=metadata_text(item,self.ui.tr.language)
         value=item.get('artwork') or {};art=value.get('url','');parsed=urlsplit(art)
         if parsed.scheme!='http' or parsed.hostname!='127.0.0.1' or parsed.username or parsed.password or not parsed.path.startswith('/teny-svet-covers/'):art='DefaultVideo.png'
         title=label or item.get('title','');year=text(item.get('year') or '')

@@ -13,9 +13,8 @@ def locale(document,language,author='ru'):
     return values.get(locale_key(document,language,author)) or {}
 
 def locale_key(document,language,author='ru'):
-    values=document.get('locales',{})
-    keys={tag.lower():tag for tag in values}
-    return next((keys[tag.lower()] for tag in (language or author,(language or author).split('-')[0],author) if tag.lower() in keys),author)
+    from .content_language import select_language
+    return select_language(document.get('locales',{}),language,author)
 
 def localize_units(units,document,language,author='ru'):
     from .unicode_data import scalar_chars

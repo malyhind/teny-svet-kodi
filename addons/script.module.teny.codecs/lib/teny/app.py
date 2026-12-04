@@ -12,6 +12,7 @@ from .client import Client
 from .compat import Queue,Empty,translate_path,text,quote,integer_types
 from .localization import Localizer,theme
 from .errors import TenyError,require
+from .content_language import metadata_text
 from . import error_ui
 from . import about
 from .navigation import Navigation,item_token,section_kind
@@ -438,7 +439,7 @@ class App(object):
         show_dialog=opened and not self.panel_open_last and self.native_ui and not self.control_dialog_active
         self.panel_open_last=opened
         self.draw_caption(state)
-        self.overlay.getControl(311).setLabel((state.get('current') or {}).get('title',''))
+        self.overlay.getControl(311).setLabel(metadata_text(state.get('current') or {},self.tr.language).get('title',''))
         for ident,label in [(401,'retry' if retry_frame else 'play' if state.get('explicit_pause') or state.get('transport_intent')=='stopped' else 'pause'),(402,'mode'),(403,'sound'),(404,'text'),(405,'more'),(406,'stop')]:self.overlay.getControl(ident).setLabel(self.tr(label))
         status=self.tr('failed') if state.get('phase')=='error' else self.tr('preparing') if state.get('phase')=='preparing' else self.tr('complete') if state.get('phase')=='final' else self.tr('viewer_stopped') if state.get('transport_intent')=='stopped' else self.tr('pause') if state.get('explicit_pause') else ''
         if count:status=str(state.get('index',0)+1)+' / '+str(count)+(' · '+status if status else '')
@@ -569,7 +570,7 @@ class App(object):
                 if state.get('text_available'):options.append('text')
                 options.append('more')
                 options+=['close_work']
-                heading=self.tr('viewer_control')+' · '+((state.get('current') or {}).get('title') or self.current_item.get('title',''))
+                heading=self.tr('viewer_control')+' · '+(metadata_text(state.get('current') or {},self.tr.language).get('title') or self.current_item.get('title',''))
                 resume=state.get('explicit_pause') or state.get('transport_intent')=='stopped'
                 labels=[self.tr('pause' if k=='play' and not resume else k) for k in options]
                 icons=['pause' if k=='play' and not resume else k for k in options]
@@ -599,27 +600,32 @@ class App(object):
         while self.running:
             enabled=self.state.get('text_enabled',True)
             values=self.state.get('text_preferences',{});languages=self.client.sync('text.languages')
-            keys=['text_enabled','text_size','text_font','text_initials']
-            if len(languages['languages'])>1:keys.append('text_language')
-            keys+=['caption_global','full_text']
+            keys=['text_enabled','text_size','text_font','text_initials'] if languages.get('text',True) else []
+            if languages['languages']:keys.append('text_language')
+            if languages.get('score'):keys.append('score_text')
+            if languages.get('text',True):keys+=['caption_global','full_text']
             labels=[self.tr(key) for key in keys]
             for i,key in enumerate(keys):
                 if key=='text_enabled':labels[i]+=' · '+self.tr('on' if enabled else 'off')
                 elif key=='text_size':labels[i]+=' · '+str(values.get('text_size',32))
                 elif key=='text_font':labels[i]+=' · '+self.tr('font_'+values.get('text_font','package'))
                 elif key=='text_initials':labels[i]+=' · '+self.tr('on' if values.get('text_initials',True) else 'off')
-                elif key=='text_language':labels[i]+=' · '+str(languages['selected'])
+                elif key=='text_language':labels[i]+=' · '+(self.tr('automatic') if languages.get('preference')=='auto' else str(languages['selected']))
             choice=self.select_menu(self.tr('text'),keys,labels,preselect=keys.index(selected) if selected in keys else 0)
             if choice<0:return
             selected=keys[choice]
             if selected=='text_enabled':self.command_sync('text_enabled',enabled=not enabled)
             elif selected=='caption_global':self.command_sync('text_reset')
             elif selected=='full_text':self.show_full_text()
+            elif selected=='score_text':xbmcgui.Dialog().textviewer(self.tr('score_text'),self.client.sync('score.text'))
             elif selected=='text_initials':self.command_sync('text_preference',key=selected,value=not values.get(selected,True))
             else:
                 if selected=='text_size':options=[24,32,40,48];labels=[str(v) for v in options];current=values.get(selected,32)
                 elif selected=='text_font':options=['package','standard'];labels=[self.tr('font_'+v) for v in options];current=values.get(selected,'package')
-                else:options=languages['languages'];labels=options;current=languages['selected']
+                else:
+                    options=['auto']+languages['languages'];names={row['value'].split('-')[0]:row['name'] for row in self.tr.languages()}
+                    labels=[self.tr('automatic')]+[names.get(tag.split('-')[0],tag)+' ('+tag+')' for tag in languages['languages']]
+                    current='auto' if languages.get('preference')=='auto' else languages['selected']
                 answer=xbmcgui.Dialog().select(self.tr(selected),labels,preselect=options.index(current) if current in options else 0)
                 if answer>=0:self.command_sync('text_preference',key=selected,value=options[answer])
 
@@ -1011,6 +1017,7 @@ class App(object):
         self.client.submit('copies',dict(self.selection_context(item),content_key=item['content_key'],edition_id=item.get('edition_id')),result)
 
     def info(self,item):
+        item=metadata_text(item,self.tr.language)
         values=[item.get('title',''),item.get('description',''),item.get('author',''),item.get('artist',''),item.get('version','')]
         source=item.get('source');values.append(json.dumps(source,ensure_ascii=False) if isinstance(source,dict) else source or '')
         xbmcgui.Dialog().textviewer(self.tr('info'),'\n\n'.join(text(v) for v in values if v))

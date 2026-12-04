@@ -10,7 +10,7 @@ import time
 from .compat import text,json_bytes,atomic_write,urljoin,makedirs,replace
 from .errors import require,TenyError
 from .identity import archive_key,archive_revision,key
-from .policy import item_topics,TOPICS,topic_id
+from .rubrics import item_topics,topic_id,topic_title
 from .sources import pdf_only
 
 SOUND_TYPES=('archive','authored','reviewed_synthesis','machine','unknown')
@@ -32,7 +32,7 @@ def sound_types(item):
         else:result.add('unknown')
     return result
 
-def matches(item,query):
+def matches(item,query,resources=None):
     if query.get('series'):
         from .collections import membership
         if not membership(item,query['series']):return False
@@ -47,7 +47,7 @@ def matches(item,query):
         if name=='kind' and query.get(name)=='film' and item.get('kind')=='video':continue
         if query.get(name) not in (None,'','all') and text(item.get(name,'')).lower()!=text(query[name]).lower():return False
     if query.get('topic'):
-        if topic_id(query['topic']) not in item_topics(item):return False
+        if topic_id(query['topic'],resources) not in item_topics(item,resources):return False
     if query.get('source') and query['source']!=item.get('source'):return False
     initial=query.get('initial')
     if initial:
@@ -104,7 +104,7 @@ class Catalog(object):
         for item in sorted(self.package_items(),key=self.preference,reverse=True):
             if item.get('content_key') in seen or item.get('kind') not in ('theatre','hands','lesson') or item.get('unsupported_features') or not self.policy.allowed(item,query.get('collection')):continue
             seen.add(item['content_key'])
-            if matches(item,query):result.append(item)
+            if matches(item,query,self.policy.resources):result.append(item)
         return result
 
     def collections(self,query=None,language='en'):
@@ -118,8 +118,8 @@ class Catalog(object):
         return self.decorate(item,current.get('catalog_collection')) if item else None
 
     def archive(self):
-        if os.path.isfile(self.archive_path):return ArchiveIndex(self.archive_path,self.namespace())
-        if self.scope=='public' and os.path.isfile(self.bundled_archive):return ArchiveIndex(self.bundled_archive,self.namespace())
+        if os.path.isfile(self.archive_path):return ArchiveIndex(self.archive_path,self.namespace(),self.policy.resources)
+        if self.scope=='public' and os.path.isfile(self.bundled_archive):return ArchiveIndex(self.bundled_archive,self.namespace(),self.policy.resources)
         return None
 
     def set_scope(self,scope):
@@ -138,7 +138,7 @@ class Catalog(object):
         for item in result:
             ident=item.get('content_key') or item.get('id')
             if ident in seen:continue
-            if matches(item,query):seen.add(ident);output.append(item)
+            if matches(item,query,self.policy.resources):seen.add(ident);output.append(item)
         archive=archive_override or self.archive();archive_total=0
         offset=max(0,int(query.get('offset',0)));limit=2147483647 if all_items else max(1,min(500,int(query.get('limit',60))))
         if not shelf and not query.get('series') and archive and query.get('kind') in (None,'','all','film','slides'):
@@ -266,7 +266,7 @@ def sort_key(item,sort=None):
 
 class ArchiveIndex(object):
     COPY_FIELDS='e.id AS edition_id,c.key AS copy_key,c.source,c.id,c.url,c.thumb,c.handle,c.playback,e.title,e.year,e.author,e.artist,e.rubric,e.cover,e.cover_stamp,e.refs,e.descriptions,e.provenance,e.kind,e.normalized,e.initial'
-    def __init__(self,path,namespace='teny'):self.path,self.namespace=path,namespace
+    def __init__(self,path,namespace='teny',resources=None):self.path,self.namespace,self.resources=path,namespace,resources
     def connection(self):
         require(os.path.isfile(self.path),'catalog.missing')
         con=sqlite3.connect(self.path);con.row_factory=sqlite3.Row;con.execute('PRAGMA query_only=ON');return con
@@ -281,7 +281,7 @@ class ArchiveIndex(object):
                 except ValueError:raise TenyError('catalog.metadata',name)
         playback=item.get('playback') or {};base=playback.get('voice_base');media=playback.get('site_media') or {}
         if base and media.get('revision'):item['revision_key']=archive_revision(dict(base,revision=text(media['revision'])))
-        item['topics']=[topic_id(t) for t in re.split(r';\s*',item.get('rubric','')) if t]
+        item['topics']=[topic_id(t,self.resources) for t in re.split(r';\s*',item.get('rubric','')) if t]
         return item
     def query(self,query,policy,voices=None):
         kind=query.get('kind');table='slides' if kind=='slides' else 'films' if kind=='film' else 'all_media'
@@ -289,7 +289,7 @@ class ArchiveIndex(object):
         for field in ('year','author','artist'):
             if query.get(field):conditions.append(field+'=?');args.append(text(query[field]))
         if query.get('topic'):
-            conditions.append('key IN(SELECT key FROM topics WHERE topic=?)');args.append(TOPICS.get(query['topic'],query['topic']))
+            conditions.append('key IN(SELECT key FROM topics WHERE topic=?)');args.append(topic_title(query['topic'],self.resources))
         if query.get('source'):
             conditions.append('key IN(SELECT edition_id FROM copies WHERE source=?)');args.append(query['source'])
         for word in re.findall(r'[^\W_]+',norm(query.get('q','')),re.UNICODE):
@@ -318,8 +318,8 @@ class ArchiveIndex(object):
                             candidate=voices.decorate(self.item(candidate))
                             if pdf_only(candidate):continue
                             if query.get('source') and candidate.get('source')!=query['source']:continue
-                            if policy.allowed(candidate,query.get('collection')) and matches(candidate,query):item=candidate;break
-                if not policy.allowed(item,query.get('collection')) or not matches(item,query):continue
+                            if policy.allowed(candidate,query.get('collection')) and matches(candidate,query,self.resources):item=candidate;break
+                if not policy.allowed(item,query.get('collection')) or not matches(item,query,self.resources):continue
                 if offset<=total<offset+limit:items.append(item)
                 total+=1
             return {'items':items,'total':total,'offset':offset}

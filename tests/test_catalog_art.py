@@ -18,12 +18,12 @@ class CatalogArtContract(unittest.TestCase):
         self.temp=tempfile.mkdtemp(prefix='teny-catalog-art-');self.module=ROOT/'addons/script.module.teny.codecs';self.fetcher=Fetcher();self.art=CatalogArt(str(self.module),self.temp,fetcher=self.fetcher)
     def tearDown(self):shutil.rmtree(self.temp)
     def test_all_approved_bindings_work_on_first_offline_start_without_replacing_home_art(self):
-        expected={'film':10,'slides':10,'theatre':6,'hands':11};counts={kind:0 for kind in expected}
+        expected={'film':14,'slides':14,'theatre':6,'hands':11};counts={kind:0 for kind in expected}
         for row in self.art.rubrics['items']:
             for kind,image in row['images'].items():
                 path=self.art.rubric_image(kind,row['id']);self.assertTrue(path);validate_webp(path);counts[kind]+=1
                 self.assertEqual(Path(path).read_bytes(),Path(self.art.files[image['url']]).read_bytes())
-        self.assertEqual(counts,expected);self.assertEqual(len(self.art.files),37);self.assertFalse(self.fetcher.calls)
+        self.assertEqual(counts,expected);self.assertEqual(len(self.art.files),45);self.assertFalse(self.fetcher.calls)
         self.assertEqual(self.art.rubric_image('theatre','for-adults'),self.art.rubric_image('theatre','adults'))
         self.assertEqual(self.art.rubric_image('hands','skazki'),self.art.rubric_image('hands','fairy-tales'))
         self.assertFalse(self.art.collections);self.assertNotIn('collections',self.art.initial)

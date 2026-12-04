@@ -1,18 +1,19 @@
 {
   "schema": 1,
-  "source": "Android TV canonical client snapshot, read-only",
+  "source": "Published thirteen-topic catalogue; exact local portable snapshot",
+  "catalog_revision": "20261204T110014288705Z",
   "entries": [
     {
       "source": "source-data/catalog/resources/catalog/catalog.sqlite",
       "install_path": "resources/catalog/catalog.sqlite",
-      "size_bytes": 18407424,
-      "sha256": "ef8d6bbf98d092efd39da160498c09121e4ca45bdee44e64aef0f974f2b9b9a4"
+      "size_bytes": 33427456,
+      "sha256": "02e38b6500ea3e8a7524c7b4ede3aba0a495509efc973be2e4e98c961bc0579b"
     },
     {
       "source": "source-data/catalog/resources/catalog/catalog-version.json",
       "install_path": "resources/catalog/catalog-version.json",
       "size_bytes": 421,
-      "sha256": "aff8553855638223f23cacb0e5d1b5544ed60b01bb32de668739eb091bc33ab2"
+      "sha256": "341440e7b8958e11c2bbec5a7fe725cd3f87cd2530c8e0e785f0c2dcbd6dbe57"
     }
   ]
 }

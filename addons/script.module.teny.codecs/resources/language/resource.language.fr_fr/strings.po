@@ -2147,3 +2147,27 @@ msgstr "Images"
 msgctxt "#32527"
 msgid "Fully saved for offline viewing"
 msgstr "Enregistrement complet pour le visionnage hors ligne"
+
+msgctxt "#32528"
+msgid "Geography and travel"
+msgstr "Géographie et voyages"
+
+msgctxt "#32529"
+msgid "Technology and production"
+msgstr "Technique et production"
+
+msgctxt "#32530"
+msgid "Health and safety"
+msgstr "Santé et sécurité"
+
+msgctxt "#32531"
+msgid "Society and politics"
+msgstr "Société et politique"
+
+msgctxt "#32532"
+msgid "Performance score"
+msgstr "Partition de jeu"
+
+msgctxt "#32533"
+msgid "The package translations have an invalid structure."
+msgstr "La structure des traductions du paquet est incorrecte."

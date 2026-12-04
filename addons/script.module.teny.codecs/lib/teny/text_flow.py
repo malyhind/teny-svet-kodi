@@ -33,6 +33,18 @@ def windows_for(context,index,plan):
     return [{'id':unit['id']+':text','text':value,'start_ms':0,'end_ms':unit.get('duration_ms') or 1}] if value else []
 
 class TextFlow(object):
+    def selected_text_language(self,content=None):
+        value=self.prefs.get('text_language',content)
+        if value!='auto':return value
+        from .localization import Localizer
+        host=getattr(self.media,'xbmc',None);system=host.getLanguage(host.ISO_639_1,True) if host else 'ru'
+        return Localizer(self.prefs.get('ui_language'),system=system).language
+    def refresh_text_language(self):
+        if not self.prepared or not self.session:return
+        units=self.prepared.text_language(self.selected_text_language(self.session.content_key))
+        for current,localized in zip(self.session.units,units):
+            for name in ('text_blocks','title','instruction','success','correction'):
+                if name in localized:current[name]=copy.deepcopy(localized[name])
     def text_options(self):
         from .localization import theme
         content=self.session.content_key if self.session else None
@@ -80,19 +92,13 @@ class TextFlow(object):
             for name in TEXT_KEYS:self.prefs.set(name,None,self.session.content_key)
         else:validate(key,value);self.prefs.set(key,value,self.session.content_key)
         if self.prepared and (reset or key=='text_language'):
-            selected=self.prefs.get('text_language',self.session.content_key)
-            units=self.prepared.text_language(selected)
-            for current,localized in zip(self.session.units,units):
-                for name in ('text_blocks','title'):
-                    if name in localized:current[name]=copy.deepcopy(localized[name])
+            self.refresh_text_language()
             if key=='text_language':self.session.caption_manual=False;self.session.text_page=0
         self.session.dispatch('text_enabled',enabled=self.prefs.get('text_enabled',self.session.content_key))
         self.process_events();self.queue_text(anchor);return self.snapshot()
     def text_document(self):
         require(self.prepared and self.session,'playback.no_session')
-        context=self.prepared;options=self.text_options();data=locale(context.text,context.language,context.metadata.get('language','ru'))
-        paragraphs=data.get('paragraphs',[])
-        if not paragraphs:paragraphs=[{'id':str(i),'text':context.caption(i)} for i in range(len(context.units)) if context.caption(i)]
+        context=self.prepared;options=self.text_options();paragraphs=context.text_paragraphs()
         windows=[dict(p,paragraph_id=p.get('id',str(i)),id=p.get('id',str(i)),start=0,start_ms=i,end_ms=i+1) for i,p in enumerate(paragraphs)]
         cache=self.text_cache();session=self.session.session_id
         def operation(cancel,progress):

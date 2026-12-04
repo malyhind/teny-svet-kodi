@@ -153,7 +153,7 @@ class Actor(Loading,TextFlow):
         result['resume_required']=self.pending_resume is not None
         if self.pending_resume:result['resume']=dict(self.pending_resume['saved'],title=(self.current or {}).get('title',''))
         result['unit_count']=len(self.session.units) if self.session else 0
-        result['text_available']=bool(self.prepared and ((self.session and self.session.text_pages) or (getattr(self.prepared,'text',{}) or {}).get('blocks') or getattr(getattr(self.prepared,'voices',None),'texts',{})))
+        result['text_available']=bool(self.prepared and ((self.session and self.session.text_pages) or self.prepared.metadata.get('lesson') or self.prepared.metadata.get('score') or self.prepared.text.get('locales') or getattr(getattr(self.prepared,'voices',None),'texts',{})))
         result['snapshot_serial']=self.snapshot_serial
         result['notice_revision']=[self.catalog.editions.revision(),self.catalog.availability_revision]
         if self.session and self.session.phase=='final':result['next_part']=self.next_collection_part()
@@ -218,6 +218,7 @@ class Actor(Loading,TextFlow):
         self.configure_loading()
         from .catalog_art import CatalogArt
         self.catalog_art=CatalogArt(self.module_root,self.profile,scope,self.network_config.get('public_base','https://tenireel.ru'),self.fetcher,lambda:self.notify_catalog_art(scope))
+        self.policy.resources=self.catalog_art
         self.catalog_art.remember(self.offers.items(),receive=False)
         self.offers.resources=self.catalog_art
         try:
@@ -539,9 +540,10 @@ class Actor(Loading,TextFlow):
                 self.session.dispatch('text_enabled',enabled=self.prefs.get('text_enabled',self.session.content_key));self.process_events()
             if key in TEXT_KEYS and self.session and self.prepared:
                 if key=='text_language':
-                    units=self.prepared.text_language(self.prefs.get(key,self.session.content_key))
-                    for unit,localized in zip(self.session.units,units):unit.update({k:localized[k] for k in ('text_blocks','title') if k in localized})
+                    self.refresh_text_language()
                 self.queue_text(self.snapshot().get('caption_state'))
+            if key=='ui_language' and self.session and self.prepared and self.prefs.get('text_language',self.session.content_key)=='auto':
+                self.refresh_text_language();self.queue_text(self.snapshot().get('caption_state'))
             return True
         if method=='pin.verify':return self.policy.verify(params['pin'])
         if method=='pin.set':
@@ -673,11 +675,13 @@ class Actor(Loading,TextFlow):
             return self.snapshot()
         if method=='full_text':
             if not self.prepared:return ''
-            from .text import locale
-            data=locale(self.prepared.text,self.prepared.language,self.prepared.metadata.get('language','ru'))
-            return '\n\n'.join(p['text'] for p in data.get('paragraphs',[])) or '\n\n'.join(self.prepared.caption(i) for i in range(len(self.prepared.units)) if self.prepared.caption(i))
+            return '\n\n'.join(p['text'] for p in self.prepared.text_paragraphs())
+        if method=='score.text':return '\n\n'.join(p['text'] for p in self.prepared.text_paragraphs(True)) if self.prepared else ''
         if method=='text.languages':
-            return {'languages':sorted(self.prepared.text.get('locales',{})) if self.prepared else [],'selected':self.prepared.language if self.prepared else None}
+            return {'languages':self.prepared.text_languages() if self.prepared else [],'selected':self.prepared.language if self.prepared else None,
+                    'preference':self.prefs.get('text_language',self.session.content_key if self.session else None),
+                    'text':bool(self.prepared and (self.prepared.metadata.get('lesson') or self.prepared.text.get('locales') or getattr(getattr(self.prepared,'voices',None),'texts',{}))),
+                    'score':bool(self.prepared and self.prepared.metadata.get('score'))}
         if method=='voice.options':
             require(self.prepared and self.session,'playback.no_session');voices=self.prepared.audio.get('voices',[])
             from .voice_policy import section
@@ -806,7 +810,7 @@ class Actor(Loading,TextFlow):
         if not path and item.get('managed_uri') and not item.get('bundle'):path=os.path.join(item['managed_uri'],'source.package')
         if path:item['path']=path
         options=self.loading_options(item,params)
-        options['language']=self.prefs.get('text_language',item.get('content_key'),author='ru')
+        options['language']=self.selected_text_language(item.get('content_key'))
         used=self.db.query("SELECT COALESCE(SUM(bytes),0) AS used FROM copies JOIN roots USING(root_id) WHERE roots.uri=? AND ownership='managed-temp' AND copy_id!=?",(root['uri'],item.get('copy_id','')))[0]['used']
         options['budget']=max(0,self.prefs.get('temp_budget')-used);import_id=item.get('import_id')
         if path and not import_id:
@@ -1184,7 +1188,7 @@ class Actor(Loading,TextFlow):
             self.register_source(self.prepared)
             from .slide_timing import configure
             configure(self.prepared,self.prefs.get('frame_seconds',self.session.content_key))
-            language=self.prefs.get('text_language',self.session.content_key,author='ru')
+            language=self.selected_text_language(self.session.content_key)
             if language!=self.prepared.language:self.prepared.text_language(language)
             if value['resume_choice'] is not False:
                 rows=self.db.query('SELECT position_json FROM history WHERE content_key=? AND revision_key=?',(self.session.content_key,self.session.revision_key))

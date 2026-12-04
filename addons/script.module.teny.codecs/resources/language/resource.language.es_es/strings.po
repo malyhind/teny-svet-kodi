@@ -2147,3 +2147,27 @@ msgstr "Fotogramas"
 msgctxt "#32527"
 msgid "Fully saved for offline viewing"
 msgstr "Guardado completo para ver sin conexión"
+
+msgctxt "#32528"
+msgid "Geography and travel"
+msgstr "Geografía y viajes"
+
+msgctxt "#32529"
+msgid "Technology and production"
+msgstr "Tecnología y producción"
+
+msgctxt "#32530"
+msgid "Health and safety"
+msgstr "Salud y seguridad"
+
+msgctxt "#32531"
+msgid "Society and politics"
+msgstr "Sociedad y política"
+
+msgctxt "#32532"
+msgid "Performance score"
+msgstr "Guion de interpretación"
+
+msgctxt "#32533"
+msgid "The package translations have an invalid structure."
+msgstr "La estructura de las traducciones del paquete no es válida."

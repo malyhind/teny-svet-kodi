@@ -120,6 +120,10 @@ class Package(object):
         for field in ('scene','timeline','text','audio','lesson','score','credits','cover','scenes'):
             value=self.metadata.get(field)
             if isinstance(value,type(text(''))):require(value in self.names,'format.resource_missing',path=value)
+        if self.kind=='hands':
+            from .content_language import validate as validate_locales
+            for field in ('lesson','score'):
+                if self.metadata.get(field):validate_locales(self.optional_json(field),field)
         if self.kind=='theatre' or (self.kind=='hands' and self.metadata.get('kind')=='show'):
             scene=self.optional_json('scene');timeline=self.optional_json('timeline')
             require(scene.get('nodes') is not None and timeline.get('episodes'),'format.incomplete_scene')
@@ -183,7 +187,9 @@ class Package(object):
         if self.kind=='figure':
             return [dict(p,id=p['id'],duration_ms=0,action_ms=0) for p in self.metadata['poses']]
         if self.kind=='hands' and self.metadata.get('kind')=='lesson':
-            return [dict(p,duration_ms=0,action_ms=0) for p in self.optional_json('lesson').get('steps',[])]
+            from .content_language import localize
+            lesson=localize(self.optional_json('lesson'),'lesson',language,self.metadata.get('language','ru'))
+            return [dict(p,duration_ms=0,action_ms=0) for p in lesson.get('steps',[])]
         units=self.optional_json('timeline').get('episodes',[])
         from .text import localize_units
         return localize_units(units,self.optional_json('text'),language,self.metadata.get('language','ru'))

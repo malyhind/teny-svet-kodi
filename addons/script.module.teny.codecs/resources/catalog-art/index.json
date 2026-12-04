@@ -2,7 +2,7 @@
   "schema": "teny-client-art-1",
   "rubrics": {
     "schema": "teny-rubrics-1",
-    "revision": 3,
+    "revision": 4,
     "items": [
       {
         "id": "fairy-tales",
@@ -552,6 +552,114 @@
             "mime": "image/webp"
           }
         }
+      },
+      {
+        "id": "geography-travel",
+        "sections": [
+          "film",
+          "slides"
+        ],
+        "titles": {
+          "ru": "География и путешествия",
+          "en": "Geography and travel"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/geography-travel/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/geography-travel/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "technology-production",
+        "sections": [
+          "film",
+          "slides"
+        ],
+        "titles": {
+          "ru": "Техника и производство",
+          "en": "Technology and production"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/technology-production/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/technology-production/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "health-safety",
+        "sections": [
+          "film",
+          "slides"
+        ],
+        "titles": {
+          "ru": "Здоровье и безопасность",
+          "en": "Health and safety"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/health-safety/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/health-safety/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
+      },
+      {
+        "id": "society-politics",
+        "sections": [
+          "film",
+          "slides"
+        ],
+        "titles": {
+          "ru": "Общество и политика",
+          "en": "Society and politics"
+        },
+        "images": {
+          "film": {
+            "url": "/catalog/rubrics/images/film/society-politics/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          },
+          "slides": {
+            "url": "/catalog/rubrics/images/slides/society-politics/r1.webp",
+            "revision": 1,
+            "width": 512,
+            "height": 288,
+            "mime": "image/webp"
+          }
+        }
       }
     ]
   },
@@ -567,6 +675,14 @@
     {
       "url": "/catalog/rubrics/images/film/fairy-tales/r1.webp",
       "file": "resources/rubrics/film/fairy-tales/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/film/geography-travel/r1.webp",
+      "file": "resources/rubrics/film/geography-travel/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/film/health-safety/r1.webp",
+      "file": "resources/rubrics/film/health-safety/r1.webp"
     },
     {
       "url": "/catalog/rubrics/images/film/history/r1.webp",
@@ -591,6 +707,14 @@
     {
       "url": "/catalog/rubrics/images/film/prose/r1.webp",
       "file": "resources/rubrics/film/prose/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/film/society-politics/r1.webp",
+      "file": "resources/rubrics/film/society-politics/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/film/technology-production/r1.webp",
+      "file": "resources/rubrics/film/technology-production/r1.webp"
     },
     {
       "url": "/catalog/rubrics/images/film/winter/r1.webp",
@@ -653,6 +777,14 @@
       "file": "resources/rubrics/slides/fairy-tales/r2.webp"
     },
     {
+      "url": "/catalog/rubrics/images/slides/geography-travel/r1.webp",
+      "file": "resources/rubrics/slides/geography-travel/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/slides/health-safety/r1.webp",
+      "file": "resources/rubrics/slides/health-safety/r1.webp"
+    },
+    {
       "url": "/catalog/rubrics/images/slides/history/r2.webp",
       "file": "resources/rubrics/slides/history/r2.webp"
     },
@@ -675,6 +807,14 @@
     {
       "url": "/catalog/rubrics/images/slides/prose/r2.webp",
       "file": "resources/rubrics/slides/prose/r2.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/slides/society-politics/r1.webp",
+      "file": "resources/rubrics/slides/society-politics/r1.webp"
+    },
+    {
+      "url": "/catalog/rubrics/images/slides/technology-production/r1.webp",
+      "file": "resources/rubrics/slides/technology-production/r1.webp"
     },
     {
       "url": "/catalog/rubrics/images/slides/winter/r2.webp",

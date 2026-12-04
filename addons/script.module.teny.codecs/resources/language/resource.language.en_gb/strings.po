@@ -2146,3 +2146,27 @@ msgstr "Frames"
 msgctxt "#32527"
 msgid "Fully saved for offline viewing"
 msgstr "Fully saved for offline viewing"
+
+msgctxt "#32528"
+msgid "Geography and travel"
+msgstr "Geography and travel"
+
+msgctxt "#32529"
+msgid "Technology and production"
+msgstr "Technology and production"
+
+msgctxt "#32530"
+msgid "Health and safety"
+msgstr "Health and safety"
+
+msgctxt "#32531"
+msgid "Society and politics"
+msgstr "Society and politics"
+
+msgctxt "#32532"
+msgid "Performance score"
+msgstr "Performance score"
+
+msgctxt "#32533"
+msgid "The package translations have an invalid structure."
+msgstr "The package translations have an invalid structure."
