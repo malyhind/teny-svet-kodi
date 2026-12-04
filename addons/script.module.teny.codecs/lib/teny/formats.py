@@ -157,6 +157,8 @@ class Package(object):
                     require(times==sorted(set(times)) and times[0]==0 and track['keys'][0][1:]==unit['initial'][track['node']],'format.invalid_track')
         if self.kind=='figure':
             require(self.metadata.get('poses'),'format.empty_poses')
+            from .content_language import validate
+            validate(self.metadata,'figure')
             for pose in self.metadata['poses']:
                 for name in ('shadow','hands'):require(pose.get(name) in self.names,'format.resource_missing')
         for entry in self.optional_json('audio').get('resources',[]):
@@ -195,7 +197,8 @@ class Package(object):
                 result.append(data)
             return result
         if self.kind=='figure':
-            return [dict(p,id=p['id'],duration_ms=0,action_ms=0) for p in self.metadata['poses']]
+            from .content_language import figure_poses
+            return [dict(p,duration_ms=0,action_ms=0) for p in figure_poses(self.metadata,language)]
         if self.kind=='hands' and self.metadata.get('kind')=='lesson':
             from .content_language import localize
             lesson=localize(self.optional_json('lesson'),'lesson',language,self.metadata.get('language','ru'))

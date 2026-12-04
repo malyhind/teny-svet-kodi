@@ -15,6 +15,7 @@ from .errors import TenyError,require
 from .navigation import section_kind,category_query
 from .identity import key as identity_key
 from .card_info import plot as card_plot
+from .sections import enabled as enabled_sections
 
 ADDON='script.teny.svet'
 BASE='plugin://'+ADDON+'/'
@@ -93,8 +94,8 @@ class Commands(App):
                     self.defer_filters=False;self.reload();return
                 key=keys[choice-1]
                 if key=='search_scope':
-                    kinds=['','film','slides','theatre','hands'];current=section_kind(self.query.get('kind')) or ''
-                    index=xbmcgui.Dialog().select(self.tr(key),[self.tr(value or 'all') for value in kinds],preselect=kinds.index(current))
+                    kinds=['']+enabled_sections(self.settings);current=section_kind(self.query.get('kind')) or ''
+                    index=xbmcgui.Dialog().select(self.tr(key),[self.tr(value or 'all') for value in kinds],preselect=kinds.index(current) if current in kinds else 0)
                     if index<0:continue
                     for name in ('kind','hand_type','series','series_namespace','series_label','offset'):self.query.pop(name,None)
                     if kinds[index]:self.query['kind']=kinds[index]
@@ -172,7 +173,7 @@ class Browser(object):
                 notice=self.tr('update_prepared' if update.get('ready') else 'update_available')+' '+text(update.get('release') or '')
                 if update.get('activity')=='prepare':notice+=' · '+self.tr('preparing')
                 self.row(notice,location('updates'),art=self.menu_art('updates'))
-        for kind in ['film','slides','theatre','hands']:
+        for kind in enabled_sections(self.ui.settings):
             self.row(self.tr(kind),location('section',{'kind':kind},entry='1'),True,art=self.ui.section_art(kind),description=self.tr(kind+'_description'))
         for view in ['continue','favorites','downloaded']:
             self.row(self.tr(view),location('list',{'view':view}),True,art=self.menu_art(view))
@@ -282,6 +283,8 @@ class Browser(object):
             self.query['offset']=max(0,((result['total']-1)//60)*60);result=self.works(artwork=True)
         home.setProperty(cursor,str(self.query.get('offset',0)))
         for item in result['items']:
+            from .content_language import metadata_text
+            item=metadata_text(item,self.ui.tr.language)
             label=self.tr(section_kind(item.get('kind')))+': '+item.get('title','') if self.query.get('view')=='continue' else None
             self.work(item,label)
         offset=self.query.get('offset',0)
@@ -292,6 +295,8 @@ class Browser(object):
         query=dict(self.query)
         while self.ui.running:
             result=self.works(query);items=result['items'];offset=query.get('offset',0)
+            from .content_language import metadata_text
+            items=[metadata_text(item,self.ui.tr.language) for item in items]
             if not items:xbmcgui.Dialog().ok(self.tr('card_actions'),self.tr('no_materials'));return
             labels=[i['title']+(' · '+text(i['year']) if i.get('year') else '') for i in items]
             pages=[]

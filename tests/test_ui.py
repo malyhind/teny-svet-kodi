@@ -291,6 +291,14 @@ class UserInterfaceContract(unittest.TestCase):
         self.app.update_stage({'session_id':'current','phase':'preparing','resume_required':True,'resume':{'index':12,'title':'Saved'}},None)
         self.assertEqual(self.client.calls[-1][1],{'choice':'cancel','session_id':'current'})
         self.assertIn('13',Dialog.messages[-1][0]);self.assertIn('Saved',Dialog.messages[-1][0])
+    def test_translated_resume_and_subsequent_stage_share_module_translation_helper(self):
+        self.stage();self.app.tr=module.Localizer('en');Dialog.answers=[-1]
+        current={'title':'Source title','titles':{'en':'Giraffe'},'language':'ru'}
+        self.app.update_stage({'session_id':'current','phase':'preparing','resume_required':True,
+            'resume':{'index':1,'title':'Source title'},'current':current},None)
+        self.assertIn('Giraffe',Dialog.messages[-1][0]);self.assertNotIn('Source title',Dialog.messages[-1][0])
+        self.app.update_stage({'session_id':'current','phase':'waiting','current':current,'kind':'figure','index':1,'unit_count':6},None)
+        self.assertEqual(self.app.overlay.getControl(311).label,'Giraffe')
     def test_modal_restores_actual_parent_control_and_white_ignores_hidden_clicks(self):
         self.stage();a=self.app;a.overlay.focus=404;a.panel_open_last=True
         a.modal('text',lambda:None);self.client.answer('command',{})

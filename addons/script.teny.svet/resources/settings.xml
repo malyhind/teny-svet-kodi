@@ -9,6 +9,12 @@
     <setting id="teny.theme" type="enum" label="32377" default="0" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" lvalues="32378|32226|32153" />
     <setting type="action" label="32213" action="RunScript(script.teny.svet,setting,keyboard_layouts)" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
   </category>
+  <category label="32534">
+    <setting id="teny.section_film_enabled" type="bool" label="32172" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting id="teny.section_slides_enabled" type="bool" label="32322" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting id="teny.section_theatre_enabled" type="bool" label="32374" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+    <setting id="teny.section_hands_enabled" type="bool" label="32186" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />
+  </category>
   <category label="32319">
     <setting id="teny.mode" type="enum" label="32233" default="0" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" lvalues="32231|32122" />
     <setting id="teny.text_enabled" type="bool" label="32368" default="true" enable="String.IsEqual(Window(Home).Property(teny.settings_access),true)" />

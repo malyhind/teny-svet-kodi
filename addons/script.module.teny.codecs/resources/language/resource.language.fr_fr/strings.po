@@ -1,5 +1,5 @@
 # Kodi Media Center language file
-# Addon Name: Shadows and Light
+# Addon Name: TeniReel
 # Addon id: script.teny.svet
 msgid ""
 msgstr ""
@@ -11,8 +11,8 @@ msgstr ""
 
 #. teny-key: title
 msgctxt "#32000"
-msgid "Shadows and Light"
-msgstr "Ombres et lumière"
+msgid "TeniReel"
+msgstr "TeniReel"
 
 #. teny-key: open_settings
 msgctxt "#32001"
@@ -2171,3 +2171,7 @@ msgstr "Partition de jeu"
 msgctxt "#32533"
 msgid "The package translations have an invalid structure."
 msgstr "La structure des traductions du paquet est incorrecte."
+
+msgctxt "#32534"
+msgid "Sections"
+msgstr "Sections"

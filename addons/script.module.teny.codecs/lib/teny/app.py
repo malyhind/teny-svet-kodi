@@ -409,7 +409,7 @@ class App(object):
         for ident in (310,311,312):self.overlay.getControl(ident).setVisible(True)
         if state.get('resume_required') and not self.resume_dialog:
             self.resume_dialog=True
-            resume=state.get('resume') or {};title=resume.get('title') or self.current_item.get('title','')
+            resume=state.get('resume') or {};title=metadata_text(state.get('current') or self.current_item,self.tr.language).get('title') or resume.get('title','')
             position=str(int(resume.get('index',0))+1)
             choice=self.select_menu(self.tr('resume_question')+' · '+title+' · '+self.tr('position')+' '+position,['continue','restart','cancel'])
             session=self.active_session
@@ -433,9 +433,9 @@ class App(object):
         transport=state.get('phase') not in ('closed','final','error') and (state.get('phase')!='preparing' or bool(count))
         retry_frame=state.get('phase')=='error' and bool(count)
         self.overlay.getControl(401).setEnabled(transport or retry_frame)
-        self.overlay.getControl(402).setEnabled(bool(count) and kind not in ('video','figure'))
+        self.overlay.getControl(402).setEnabled(bool(count) and kind not in ('video','figure','lesson'))
         if opened and not self.panel_open_last and not self.native_ui:self.overlay.setFocusId(401)
-        if opened and not self.native_ui and (self.overlay.getFocusId()==401 and not (transport or retry_frame) or self.overlay.getFocusId()==402 and (not count or kind in ('video','figure'))):self.overlay.setFocusId(405)
+        if opened and not self.native_ui and (self.overlay.getFocusId()==401 and not (transport or retry_frame) or self.overlay.getFocusId()==402 and (not count or kind in ('video','figure','lesson'))):self.overlay.setFocusId(405)
         show_dialog=opened and not self.panel_open_last and self.native_ui and not self.control_dialog_active
         self.panel_open_last=opened
         self.draw_caption(state)
@@ -523,6 +523,7 @@ class App(object):
         if state.get('caption_manual'):
             wanted=state.get('caption_visual_page',0)
             wanted=count-1 if wanted<0 else min(wanted,count-1)
+        elif cue.get('manual_reading'):wanted=0
         else:
             start,end=cue.get('start_ms',0),cue.get('end_ms',0)
             fraction=max(0.,state.get('time_ms',0)-start)/max(1.,end-start)
@@ -541,11 +542,12 @@ class App(object):
         self.overlay.getControl(315).setLabel(str(wanted+1)+' / '+str(count))
 
     def turn_caption(self,direction):
-        if self.state.get('kind') not in ('theatre','hands'):
+        if self.state.get('kind') not in ('theatre','hands','figure','lesson'):
             self.command('caption_right' if direction>0 else 'caption_left');return
         if not self.state.get('caption') or not self.state.get('text_enabled',True):return
-        count,page=self.caption_metrics()
-        if self.caption_binding or not count:
+        layout=self.state.get('caption_layout')
+        count,page=(layout['page_count'],layout['page']) if layout else self.caption_metrics()
+        if (not layout and self.caption_binding) or not count:
             self.caption_turns.append((self.caption_key,direction));return
         if self.caption_target and self.caption_target[0]==self.caption_key and self.caption_target[1]==count:page=self.caption_target[2]
         cue=self.state.get('caption_cue') or {}
@@ -565,7 +567,7 @@ class App(object):
                 if state.get('phase')=='error' and count:options.append('retry')
                 if state.get('phase')=='final' and state.get('next_part'):options.append('collection_next')
                 if state.get('phase') not in ('final','error') and (state.get('phase')!='preparing' or count):options+=['play']
-                if count>1 and kind not in ('video','figure'):options.append('mode')
+                if count>1 and kind not in ('video','figure','lesson'):options.append('mode')
                 if count:options.append('sound')
                 if state.get('text_available'):options.append('text')
                 options.append('more')

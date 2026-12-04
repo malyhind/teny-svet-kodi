@@ -61,6 +61,7 @@ class Catalog(object):
     def __init__(self,module_root,database,policy,profile):
         self.module_root,self.db,self.policy,self.profile=module_root,database,policy,profile
         self.bundled=[];self.offers=None;self.unavailable_copies=set();self.availability_revision=0
+        self.replaced_bundled_copies=set()
         path=os.path.join(module_root,'resources/bundled/index.json')
         if os.path.isfile(path):
             with open(path,'rb') as stream:self.bundled=json.loads(stream.read().decode('utf8'))['items']
@@ -238,6 +239,41 @@ class Catalog(object):
                 con.execute('INSERT OR IGNORE INTO works VALUES(?,?,?,?,?)',(ck,item['kind'],'teny',item['id'],data))
                 con.execute('INSERT OR IGNORE INTO releases VALUES(?,?,?,?,?,?,?)',(release,ck,rk,item['id'],item.get('version'),item.get('script_revision'),data))
                 con.execute('INSERT OR IGNORE INTO copies VALUES(?,?,?,?,?,?,?,?)',('bundled:'+item['id']+':'+item.get('version','0'),release,root_id,item['path'],'bundled','ready',item.get('size_bytes',0),json.dumps({'sha256':item.get('sha256')})))
+        self.restore_bundled_history()
+        with self.db.transaction() as con:
+            for item in self.bundled:
+                for version in item.get('previous_bundled_versions',[]):
+                    con.execute("UPDATE copies SET state='missing' WHERE copy_id=? AND ownership='bundled'",('bundled:'+item['id']+':'+version,))
+
+    def restore_bundled_history(self):
+        # A data update can replace an app-owned source path. Only explicit
+        # predecessors with verified stable unit IDs may inherit its position.
+        # Saved/user copies and the old history records remain independent.
+        from .formats import Package
+        for item in self.bundled:
+            versions=item.get('previous_bundled_versions',[])
+            if not versions:continue
+            rows=self.db.query("SELECT h.*,r.version FROM history h JOIN releases r ON r.content_key=h.content_key AND r.revision_key=h.revision_key JOIN copies c ON c.copy_id=h.copy_id WHERE h.content_key=? AND c.ownership='bundled'",(item['content_key'],))
+            rows=[row for row in rows if row['version'] in versions and row['copy_id']!=item['copy_id']]
+            if not rows:continue
+            package=Package(item['path'])
+            try:units=package.units(item.get('language','ru'))
+            finally:package.close()
+            ids=[unit['id'] for unit in units]
+            for row in rows:
+                saved=json.loads(row['position_json']);unit_id=(saved.get('caption_state') or {}).get('unit_id')
+                if unit_id in ids:index=ids.index(unit_id)
+                elif not unit_id and 0<=saved.get('index',-1)<len(ids):index=saved['index']
+                else:continue
+                saved.update(index=index,content_key=item['content_key'],revision_key=item['revision_key'],copy_id=item['copy_id'])
+                duration=units[index].get('duration_ms',0)
+                saved['time_ms']=min(max(0,saved.get('time_ms',0)),duration) if duration else 0
+                current=self.db.query('SELECT updated_utc FROM history WHERE content_key=? AND revision_key=?',(item['content_key'],item['revision_key']))
+                with self.db.transaction() as con:
+                    if not current or current[0]['updated_utc']<row['updated_utc']:
+                        con.execute('INSERT OR REPLACE INTO history VALUES(?,?,?,?,?)',(item['content_key'],item['revision_key'],item['copy_id'],json_bytes(saved).decode('utf8'),row['updated_utc']))
+                    con.execute("UPDATE copies SET state='missing' WHERE copy_id=? AND ownership='bundled'",(row['copy_id'],))
+                self.replaced_bundled_copies.add(row['copy_id'])
 
 def validate_catalog(path,revision=None):
     con=sqlite3.connect(path)

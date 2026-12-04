@@ -5,8 +5,10 @@ from .compat import text_type
 from .errors import require
 
 FIELDS={'lesson':('title','instruction','success','correction'),
-        'score':('title','instruction','line','operator_note','success','correction')}
-COLLECTION={'lesson':'steps','score':'cues'}
+        'score':('title','instruction','line','operator_note','success','correction'),
+        'figure':('grip','orientation')}
+COLLECTION={'lesson':'steps','score':'cues','figure':'poses'}
+TOP_FIELDS={'lesson':('objective','equipment'),'score':('setup',),'figure':()}
 
 def select_language(available,requested,author='ru'):
     keys={value.lower():value for value in available}
@@ -31,7 +33,7 @@ def validate(document,kind):
     collection=COLLECTION[kind];source=document.get(collection,[])
     require(isinstance(source,list) and all(isinstance(row,dict) and isinstance(row.get('id'),text_type) and row['id'] for row in source),'format.invalid_locales')
     ids=set(row['id'] for row in source);require(len(ids)==len(source),'format.invalid_locales')
-    allowed=set((collection,'objective','equipment') if kind=='lesson' else (collection,'setup'))
+    allowed=set((collection,)+TOP_FIELDS[kind])
     for value in values.values():
         require(isinstance(value,dict) and set(value).issubset(allowed),'format.invalid_locales')
         for field in ('objective','setup'):
@@ -46,7 +48,7 @@ def localize(document,kind,language,author='ru'):
     values=document.get('locales',{});selected=select_language(values,language,author)
     overlay=next((value for tag,value in values.items() if tag.lower()==selected.lower()),{})
     collection=COLLECTION[kind]
-    for field in (('objective','equipment') if kind=='lesson' else ('setup',)):
+    for field in TOP_FIELDS[kind]:
         if field in overlay:result[field]=copy.deepcopy(overlay[field])
     for row in result.get(collection,[]):row.update(overlay.get(collection,{}).get(row['id'],{}))
     return result
@@ -60,6 +62,13 @@ def metadata_text(item,language):
         translated=next((value for tag,value in values.items() if tag.lower()==selected.lower()),None)
         if isinstance(translated,text_type):result[field]=translated
     return result
+
+def figure_poses(metadata,language):
+    author=metadata.get('language','ru')
+    poses=localize(metadata,'figure',language,author).get('poses',[])
+    for pose in poses:
+        pose['title']=metadata_text(dict(pose,language=author),language).get('title',pose['id'])
+    return poses
 
 def document_paragraphs(document,kind):
     output=[]

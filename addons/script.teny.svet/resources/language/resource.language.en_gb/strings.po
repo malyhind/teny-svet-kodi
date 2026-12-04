@@ -1,5 +1,5 @@
 # Kodi Media Center language file
-# Addon Name: Shadows and Light
+# Addon Name: TeniReel
 # Addon id: script.teny.svet
 msgid ""
 msgstr ""
@@ -10,8 +10,8 @@ msgstr ""
 
 #. teny-key: title
 msgctxt "#32000"
-msgid "Shadows and Light"
-msgstr "Shadows and Light"
+msgid "TeniReel"
+msgstr "TeniReel"
 
 #. teny-key: open_settings
 msgctxt "#32001"

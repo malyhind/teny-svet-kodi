@@ -58,6 +58,7 @@ class Session(object):
             self.music_scene_id=music.get('scene_id')
             self.caption_restore=saved.get('caption_state')
         else:self.package_ms,self.scene_ms,self.music_scene_id=0.,0.,None
+        if self.kind in ('figure','lesson'):self.mode='manual'
         self._prepare(self.time_ms)
 
     def _prepare(self, position):
@@ -198,15 +199,15 @@ class Session(object):
             require(0 <= int(data['index']) < len(self.units), 'playback.bad_index')
             self.index, self.voice_policy = int(data['index']), 'play'; self._prepare(0)
         elif command == 'set_mode':
-            require(data['mode'] in ('manual','auto'), 'playback.bad_mode'); self.mode = data['mode']
+            require(data['mode'] in ('manual','auto') and (self.kind not in ('figure','lesson') or data['mode']=='manual'), 'playback.bad_mode'); self.mode = data['mode']
         elif command in ('caption_left','caption_right'):
-            if self.kind not in ('theatre','hands'): self._step(1 if command=='caption_right' else -1)
+            if self.kind not in ('theatre','hands','figure','lesson'): self._step(1 if command=='caption_right' else -1)
             elif self.text_enabled and self.text_pages:
                 page = self.text_page+(1 if command=='caption_right' else -1)
                 if page >= len(self.text_pages): self._step(1)
                 elif page >= 0: self.text_page=page; self.caption_manual=True;self.caption_visual_page=-1 if command=='caption_left' else 0;self.emit('caption', page=page)
         elif command=='caption_turn':
-            if self.kind not in ('theatre','hands'):
+            if self.kind not in ('theatre','hands','figure','lesson'):
                 self._step(1 if data['direction']>0 else -1)
             elif self.text_enabled and self.text_pages and data.get('generation')==self.generation and data.get('cue_index')==self.text_page:
                 count=int(data.get('page_count',1));current=int(data.get('page',0));direction=int(data['direction'])

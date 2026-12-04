@@ -494,6 +494,9 @@ class Actor(Loading,TextFlow):
             return True
         if method=='settings.set':
             self.policy.require_settings();key=params['key'];value=params.get('value')
+            from .sections import SETTINGS as SECTION_SETTINGS
+            section_change=key in SECTION_SETTINGS.values()
+            if section_change:require(isinstance(value,bool) and not params.get('content_key'),'catalog.invalid_setting')
             if key=='online':
                 require(isinstance(value,bool) and not params.get('content_key'),'network.invalid_setting')
                 return self.dispatch('network.configure',dict(self.network_config,online=value))
@@ -515,6 +518,10 @@ class Actor(Loading,TextFlow):
                 require(value is None and bool(params.get('content_key')) or isinstance(value,integer_types) and not isinstance(value,bool) and value in INTERVALS,'catalog.invalid_setting')
             if key in ('voice_mode_film','voice_mode_theatre','voice_mode_hands') and value is not None:require(value in ('off','auto'),'voice.not_available')
             self.prefs.set(key,value,params.get('content_key'))
+            if section_change:
+                self.collection_epoch+=1;self.home_dirty=True
+                host=getattr(self.media,'xbmc',None)
+                if host:host.executebuiltin('NotifyAll(script.teny.svet,catalog_policy)')
             if key=='adult_access' or key.startswith('catalog_policy_'):self.collection_epoch+=1
             if key=='auto_update_installed' and value:self.scan_installed_updates()
             if key=='saved_budget':self.refresh_saved_space()
@@ -716,6 +723,7 @@ class Actor(Loading,TextFlow):
             from .sources import pdf_only
             rows=self.db.query('SELECT history.*,works.kind,releases.metadata_json FROM history JOIN works USING(content_key) JOIN releases ON releases.content_key=history.content_key AND releases.revision_key=history.revision_key ORDER BY updated_utc DESC')
             def visible(row):
+                if row.get('copy_id') in self.catalog.replaced_bundled_copies:return False
                 item=dict(json.loads(row['metadata_json']),kind=row['kind'])
                 if pdf_only(item):
                     if not row.get('copy_id'):return False

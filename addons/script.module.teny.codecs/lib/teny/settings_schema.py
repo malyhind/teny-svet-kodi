@@ -4,6 +4,7 @@ from __future__ import absolute_import, division, unicode_literals
 from .database import DEFAULTS
 from .slide_timing import INTERVALS
 from .errors import require
+from .sections import SETTINGS as SECTION_SETTINGS
 
 # key, control, choices, choice labels, unit. Stored enums use stable indices,
 # never translated text. Profile values keep their existing types and names.
@@ -11,6 +12,10 @@ FIELDS = [
     ('ui_language', 'enum', ('auto', 'ru', 'en', 'es-es', 'fr-fr', 'de-de'),
      ('system', 'native_ru', 'native_en', 'native_es', 'native_fr', 'native_de'), 1),
     ('theme', 'enum', ('auto', 'light', 'dark'), ('theme_auto', 'light_theme', 'dark_theme'), 1),
+    ('section_film_enabled', 'bool', (), (), 1),
+    ('section_slides_enabled', 'bool', (), (), 1),
+    ('section_theatre_enabled', 'bool', (), (), 1),
+    ('section_hands_enabled', 'bool', (), (), 1),
     ('mode', 'enum', ('manual', 'auto'), ('manual', 'auto'), 1),
     ('text_enabled', 'bool', (), (), 1),
     ('text_size', 'enum', (24, 32, 40, 48), (), 1),
@@ -81,6 +86,8 @@ def changes(previous, current):
 CATEGORIES = [
     ('access', [('action', 'unlock_settings'), ('action', 'pin')]),
     ('appearance', ['ui_language', 'theme', ('action', 'keyboard_layouts')]),
+    ('sections', ['section_film_enabled', 'section_slides_enabled',
+                  'section_theatre_enabled', 'section_hands_enabled']),
     ('show', ['mode', 'text_enabled', 'text_size', 'text_font', 'text_initials',
               'frame_seconds', 'resume_prompt', 'projector_hum', 'frame_click']),
     ('voice', [('heading', 'film'), 'voice_mode_film', 'auto_voice_film',
@@ -104,6 +111,7 @@ CATEGORIES = [
 
 
 def label(key):
+    if key in SECTION_SETTINGS.values():return next(kind for kind,value in SECTION_SETTINGS.items() if value==key)
     if key == 'jobs':return 'download_queue'
     if key in ('temp_budget', 'saved_budget'):return key + '_mib'
     if key == 'ui_language':return 'language'

@@ -110,11 +110,11 @@ class PlaybackMenusRegression(unittest.TestCase):
         self.stage();self.app.monitor=types.SimpleNamespace(abortRequested=lambda:False)
         state={'session_id':'current','phase':'paused','explicit_pause':True,'unit_count':3,'current':{'content_key':'work'},'control_open':False}
         self.client.sync=lambda *args,**kwargs:state;self.app.update_stage=lambda *args,**kwargs:None
-        for kind,count,text in [('film',53,False),('slides',12,False),('theatre',8,True),('hands',6,True),('figure',1,False),('video',1,False)]:
+        for kind,count,text in [('film',53,False),('slides',12,False),('theatre',8,True),('hands',6,True),('figure',6,True),('lesson',6,True),('video',1,False)]:
             state.update(kind=kind,unit_count=count,text_available=text);self.app.state=state
             self.app.control_dialog();primary=ui.Dialog.messages[-1][1]
             self.assertEqual(self.app.tr('text') in primary,text)
-            self.assertEqual(self.app.tr('mode') in primary,count>1 and kind not in ('video','figure'))
+            self.assertEqual(self.app.tr('mode') in primary,count>1 and kind not in ('video','figure','lesson'))
             self.assertIn(self.app.tr('sound'),primary);self.assertIn(self.app.tr('close_work'),primary)
             self.app.more_dialog();secondary=ui.Dialog.messages[-1][1]
             for key in ('voice','settings','text','mode'):self.assertNotIn(self.app.tr(key),secondary)

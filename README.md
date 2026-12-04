@@ -1,4 +1,4 @@
-# Тени и свет for Kodi
+# TeniReel for Kodi
 
 [English](README.md) · [Русский](README.ru.md)
 
@@ -18,7 +18,7 @@ Kodi selects the compatible package and installs its dependencies. Updates come 
 
 For quick access from Kodi's home screen, open the add-on's context menu and choose **Add to favourites**. You can then launch it from **Favourites** in the left menu.
 
-You can also add a source under **Videos → Files → Add videos**: enter `plugin://script.teny.svet/`, name it **Тени и свет**, and leave the content type as **None**. The default Estuary skin does not support adding a separate home menu item; customizable skins can use this add-on or its favourite as a menu target.
+You can also add a source under **Videos → Files → Add videos**: enter `plugin://script.teny.svet/`, name it **TeniReel**, and leave the content type as **None**. The default Estuary skin does not support adding a separate home menu item; customizable skins can use this add-on or its favourite as a menu target.
 
 Browse the four sections, open local files, save favourites and continue where you left off. Download content and narration for offline viewing. Choose a list or tile view from Kodi's side menu.
 

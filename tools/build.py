@@ -58,7 +58,7 @@ def metadata(addon,summary,platforms=SUPPORTED):
         ET.SubElement(ET.SubElement(ext,'assets'),'icon').text='icon.png'
 
 def manifest(ident,version,python_api=None,module_version=None,desktop=False,platforms=SUPPORTED):
-    names={'script.teny.svet':'Тени и свет','service.teny.svet':'Тени и свет: служба',
+    names={'script.teny.svet':'TeniReel','service.teny.svet':'Тени и свет: служба',
            'service.teny.gateway':'Тени и свет: транспорт','script.module.teny.codecs':'Тени и свет: общие модули'}
     addon=ET.Element('addon',id=ident,name=names[ident],version=version,**{'provider-name':'Тени и свет'})
     if python_api:
@@ -123,6 +123,7 @@ def stage_resources(stage,catalog_snapshot=None):
         title=meta.get('title') or meta.get('titles',{}).get('ru') or meta['id']
         item=dict(meta,kind=kind,title=title,content_key=package_key(schema,'teny',meta['id']),revision_key=package_revision(meta),
                   path=entry['install_path'],size_bytes=entry['size_bytes'],sha256=entry['sha256'])
+        if entry.get('previous_bundled_versions'):item['previous_bundled_versions']=entry['previous_bundled_versions']
         if kind=='hands':item['hands_kind']=meta['kind']
         if kind=='figure':item['cover']=meta['poses'][0]['shadow']
         index.append(item)

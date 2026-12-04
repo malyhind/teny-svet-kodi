@@ -31,7 +31,8 @@ def windows_for(context,index,plan):
     if captions is not None:return copy.deepcopy(captions)
     if blocks:return nominal_windows(blocks)
     value=context.caption(index)
-    return [{'id':unit['id']+':text','text':value,'start_ms':0,'end_ms':unit.get('duration_ms') or 1}] if value else []
+    return [{'id':unit['id']+':text','text':value,'start_ms':0,'end_ms':unit.get('duration_ms') or 1,
+             'manual_reading':context.kind in ('figure','lesson') and not unit.get('duration_ms')}] if value else []
 
 class TextFlow(object):
     def selected_text_language(self,content=None):
@@ -44,7 +45,7 @@ class TextFlow(object):
         if not self.prepared or not self.session:return
         units=self.prepared.text_language(self.selected_text_language(self.session.content_key))
         for current,localized in zip(self.session.units,units):
-            for name in ('text_blocks','title','instruction','success','correction'):
+            for name in ('text_blocks','title','instruction','success','correction','grip','orientation'):
                 if name in localized:current[name]=copy.deepcopy(localized[name])
     def text_options(self):
         from .localization import theme
@@ -64,6 +65,7 @@ class TextFlow(object):
         pages=layout['pages']
         if self.session.caption_manual:
             wanted=self.session.caption_visual_page;wanted=len(pages)-1 if wanted<0 else min(wanted,len(pages)-1)
+        elif cue.get('manual_reading'):wanted=0
         else:wanted=max([i for i,page in enumerate(pages) if page['start_ms']<=self.session.time_ms] or [0])
         page=pages[wanted];self.session.caption_source=page['start']
         result['caption_layout']=dict(page,key=layout['key'],page=wanted,page_count=len(pages))

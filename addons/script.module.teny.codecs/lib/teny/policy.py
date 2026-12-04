@@ -9,6 +9,7 @@ import time
 from .compat import utf8, monotonic,text_type
 from .errors import require
 from .rubrics import TOPICS,topic_id,item_topics
+from .sections import visible as section_visible
 
 def kids_item_kind(item):
     if item.get('kind') not in ('film','slides') or not kids_item_id(item):return None
@@ -59,6 +60,7 @@ class AccessPolicy(object):
         return current
 
     def allowed(self, item, collection=None):
+        if not section_visible(self.prefs,item.get('kind','film')):return False
         topics=item_topics(item,self.resources);adult=bool(item.get('adults')) or bool(topics.intersection(('adults','for-adults')))
         if collection=='kids':return not adult and self.kids_includes(item)
         if adult and not self.prefs.get('adult_access'):return False

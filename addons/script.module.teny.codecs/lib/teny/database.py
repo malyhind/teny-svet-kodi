@@ -68,6 +68,8 @@ class Database(object):
 
 DEFAULTS = {'ui_language':'auto', 'theme':'auto', 'remote_keyboard_layout':'auto', 'mode':'manual', 'frame_seconds':8,
             'projector_hum':False, 'frame_click':False,
+            'section_film_enabled':True, 'section_slides_enabled':True,
+            'section_theatre_enabled':True, 'section_hands_enabled':True,
             'text_enabled':True, 'text_size':32, 'text_font':'package', 'text_initials':True, 'text_language':'auto', 'voice_language':None, 'voice_variant':None, 'voice_gain':1.0, 'music_gain':0.35,
             'hum_gain':0.12, 'click_gain':0.3, 'original_video_gain':1.0, 'duck_gain':0.25, 'music_source':'package',
             'music_selection':{'mode':'package'},

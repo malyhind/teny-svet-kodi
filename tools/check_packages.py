@@ -54,6 +54,7 @@ def check(output=None):
                 if ident==provider_id:
                     assert all(hashlib.sha256(archive.read(ident+'/'+n)).hexdigest()==s for n,s in pins['files'].items())
                 if ident=='script.teny.svet':
+                    assert addon.get('name') == metadata.get('name') == 'TeniReel', 'Incorrect approved addon name'
                     extensions={e.get('point'):e for e in metadata.findall('extension')}
                     assert extensions['xbmc.python.pluginsource'].get('library')=='browser.py'
                     assert set(extensions['xbmc.python.pluginsource'].findtext('provides').split())=={'video','image'}
@@ -141,9 +142,14 @@ def check(output=None):
                         seed_index=ET.fromstring(archive.read(ident+'/resources/bootstrap-index-'+seed+'.xml'))
                         assert len(seed_index)==7
                     lock=json.loads((ROOT/'docs/spec/bundled-content-lock.json').read_text())
+                    built_index=json.loads(archive.read(ident+'/resources/bundled/index.json'))['items']
+                    assert len(built_index)==len(lock['entries'])
                     for entry in lock['entries']:
                         payload=archive.read(ident+'/resources/bundled/'+entry['install_path'])
                         assert len(payload)==entry['size_bytes'] and hashlib.sha256(payload).hexdigest()==entry['sha256']
+                        built=next(row for row in built_index if row['id']==entry['id'] and row['version']==entry['version'])
+                        assert built['sha256']==entry['sha256'] and built['path']==entry['install_path']
+                        assert built.get('previous_bundled_versions',[])==entry.get('previous_bundled_versions',[])
                     assert len(lock['entries'])==100
                     for entry in json.loads((ROOT/'docs/catalog-source-lock.json').read_text())['entries']:
                         assert hashlib.sha256(archive.read(ident+'/'+entry['install_path'])).hexdigest()==entry['sha256']

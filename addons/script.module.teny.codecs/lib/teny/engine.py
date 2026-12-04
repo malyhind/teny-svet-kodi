@@ -152,12 +152,14 @@ class Prepared(object):
     def text_language(self,language):
         import copy
         from .text import locale_key,localize_units
-        from .content_language import select_language,localize
+        from .content_language import select_language,localize,figure_poses
         author=self.metadata.get('language','ru')
-        self.language=select_language(self.text_languages(),language,author) if self.metadata.get('schema')=='teny-hands-2' else locale_key(self.text,language,author)
+        self.language=select_language(self.text_languages(),language,author) if self.metadata.get('schema') in ('teny-hands-2','teny-hands-figure-1') else locale_key(self.text,language,author)
         self.lesson_view=localize(self.lesson,'lesson',self.language,author)
         self.score_view=localize(self.score,'score',self.language,author)
-        if self.metadata.get('schema')=='teny-hands-2' and self.metadata.get('kind')=='lesson':
+        if self.kind=='figure':
+            translated=[dict(row,duration_ms=0,action_ms=0) for row in figure_poses(self.metadata,language)]
+        elif self.metadata.get('schema')=='teny-hands-2' and self.metadata.get('kind')=='lesson':
             translated=[dict(row,duration_ms=0,action_ms=0) for row in self.lesson_view.get('steps',[])]
         else:translated=localize_units(self.original_units,self.text,self.language,author)
         current=getattr(self,'units',None)
@@ -166,12 +168,13 @@ class Prepared(object):
             result=[]
             for existing,localized in zip(current,translated):
                 row=dict(existing)
-                for field in ('text_blocks','title','instruction','success','correction'):
+                for field in ('text_blocks','title','instruction','success','correction','grip','orientation'):
                     if field in localized:row[field]=copy.deepcopy(localized[field])
                     else:row.pop(field,None)
                 result.append(row)
             self.units=result
         else:self.units=translated
+        for figure in self.figures.values():figure.text_language(language)
         if self.metadata.get('kind')=='lesson':
             self.has_text=any(row.get(field,'').strip() for row in self.units for field in ('title','instruction','success','correction'))
         elif self.kind=='figure':self.has_text=any(row.get(field,'').strip() for row in self.units for field in ('grip','orientation'))
@@ -191,6 +194,10 @@ class Prepared(object):
     def text_languages(self):
         from .content_language import languages
         values=languages(self.metadata.get('language','ru'),self.text,self.lesson,self.score)
+        if self.kind=='figure':
+            values=languages(self.metadata.get('language','ru'),self.metadata)
+            for tag in self.metadata.get('titles',{}):
+                if tag.lower() not in set(value.lower() for value in values):values.append(tag)
         values+=[track['language'] for track in self.metadata.get('captions',[]) if track['language'].lower() not in set(value.lower() for value in values)]
         return sorted(values,key=lambda value:value.lower())
 

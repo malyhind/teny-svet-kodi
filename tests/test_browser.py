@@ -19,6 +19,14 @@ class Plugin(object):
     def endOfDirectory(self,*args,**kwargs):self.calls.append((args,kwargs))
 
 class NativeBrowserContract(unittest.TestCase):
+    def test_continuation_uses_translated_title_before_section_prefix(self):
+        self.ui.tr=fixtures.module.Localizer('en')
+        metadata={'id':'giraffe','kind':'figure','title':'Source title','titles':{'en':'Giraffe'},'language':'ru'}
+        self.responses['history']=[{'kind':'figure','content_key':'work','revision_key':'revision','copy_id':'copy','metadata_json':json.dumps(metadata)}]
+        self.browser('list',{'view':'continue'}).run()
+        label=self.plugin.rows[0][1].values['label']
+        self.assertIn('Hand shadows: Giraffe',label);self.assertNotIn('Source title',label)
+
     def test_with_sound_category_is_exclusive_and_clears_the_previous_category_filters(self):
         query={'kind':'film','collection':'kids','topic':'fairy-tales','q':'test','source':'su','offset':60}
         self.browser('section',query).run();labels=[r[1].values['label'] for r in self.plugin.rows];self.assertIn(self.ui.tr('with_sound'),labels)

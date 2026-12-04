@@ -1,6 +1,7 @@
 from __future__ import absolute_import,unicode_literals
 import copy
 from .compat import text
+from .sections import section_kind
 
 class Navigation(object):
     """A screen owns its query and return focus; async replies own an epoch."""
@@ -32,8 +33,6 @@ def item_token(item):
 
 def action_token(item):
     return '|'.join((item_token(item),text(item.get('revision_key') or ''),text(item.get('copy_id') or '')))
-
-def section_kind(kind):return 'hands' if kind in ('figure','lesson') else kind
 
 def category_query(query,category):
     current='sound' if query.get('with_sound') else 'kids' if query.get('collection')=='kids' else 'all'
