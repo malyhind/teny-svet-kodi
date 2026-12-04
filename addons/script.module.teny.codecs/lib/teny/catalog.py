@@ -386,13 +386,16 @@ class CatalogRefresh(object):
     def revision(self,path):return validate_catalog(path) if os.path.isfile(path) else ''
     @property
     def pending(self):return os.path.join(self.catalog.profile,'catalog',scope_file(self.scope)+'.pending.sqlite')
-    def begin(self,manual=False,online=True):
+    def begin(self,manual=False,online=True,client_version=None):
         saved=self.db.preference('catalog-network',self.scope,{})
         now=self.clock();last=saved.get('last_attempt')
-        if self.busy or not online or not manual and last is not None and 0<=now-last<86400:return None
+        upgraded=bool(client_version and saved.get('client_version')!=client_version)
+        if self.busy or not online or not manual and not upgraded and last is not None and 0<=now-last<86400:return None
         archive=self.catalog.archive();current=self.revision(archive.path) if archive else ''
         request={'scope_id':self.scope,'base':self.base,'current':max(current,self.revision(self.pending)),'attempt':now}
-        self.db.set_preference('catalog-network',self.scope,{'last_attempt':now,'status':'checking'})
+        saved.update(last_attempt=now,status='checking')
+        if client_version:saved['client_version']=client_version
+        self.db.set_preference('catalog-network',self.scope,saved)
         self.busy=True;return request
     def fetch(self,request,cancel=None,progress=None):
         result=self.fetcher.json(urljoin(request['base'],'/catalog/version.json'),cancel) if self.fetcher else self.network('fetch_json',{'url':urljoin(request['base'],'/catalog/version.json')})

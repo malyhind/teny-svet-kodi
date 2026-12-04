@@ -76,15 +76,18 @@ class Offers(object):
             value=self._read(name,'.pending') or self._read(name)
             rows[name]=value['items'] if value and value.get('scope_id')==self.scope else []
         return OffersSnapshot(rows,self.scope)
-    def begin(self,manual=False,online=True,datasets=None):
+    def begin(self,manual=False,online=True,datasets=None,client_version=None):
         state=self._read('state') or {};now=self.clock()
         names=sorted(DATASETS if datasets is None else datasets);require(all(name in DATASETS for name in names),'catalog.schema')
         if self.busy or not online:return None
         old=state.get('last_attempt',-86400);attempts=dict((name,state.get('attempts',{}).get(name,old)) for name in DATASETS)
-        due=[name for name in names if manual or now-attempts.get(name,old)>=INTERVALS[name]]
+        clients=dict(state.get('client_versions',{}))
+        due=[name for name in names if manual or client_version and clients.get(name)!=client_version or now-attempts.get(name,old)>=INTERVALS[name]]
         if not due:return None
-        for name in due:attempts[name]=now
-        self.busy=True;state.update(last_attempt=now,attempts=attempts,state='checking');atomic_write(os.path.join(self.folder,'state.json'),json_bytes(state))
+        for name in due:
+            attempts[name]=now
+            if client_version:clients[name]=client_version
+        self.busy=True;state.update(last_attempt=now,attempts=attempts,client_versions=clients,state='checking');atomic_write(os.path.join(self.folder,'state.json'),json_bytes(state))
         return {'scope_id':self.scope,'attempt':now,'datasets':due}
     def fetch(self,request,cancel=None,progress=None):
         require(request['scope_id']==self.scope,'catalog.stale_scope');results=[];errors=[]

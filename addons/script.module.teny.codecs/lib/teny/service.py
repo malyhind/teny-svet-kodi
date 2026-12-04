@@ -57,7 +57,7 @@ class Actor(Loading,TextFlow):
         self.journal=None;self.published_frame=None;self.offered_frame=None;self.render_files=set();self.ack_sequence=0
         self.update_handoff=None
         self.update_intent=None;self.cancelled_update_intents=set()
-        self.catalog_refresh=None;self.catalog_jobs={}
+        self.catalog_refresh=None;self.catalog_jobs={};self.client_version=None
         self.fetcher_factory=fetcher_factory;self.offers_jobs={};self.loading_jobs={};self.delete_jobs={};self.voice_jobs={}
         self.artwork=None;self.thumbnails=None;self.thumbnail_steps={}
         self.snapshot_serial=0
@@ -86,6 +86,7 @@ class Actor(Loading,TextFlow):
             self.gateway=load_json(os.path.join(self.profile,'gateway.json'))
             self.music=Music(self.profile,os.path.join(self.module_root,'resources','audio'),self.gw,self.gateway or {},MediaFormats())
             config=load_json(os.path.join(self.module_root,'resources/release-config.json'))
+            self.client_version=(config or {}).get('functional_version')
             self.product=ProductPolicy(config)
             if config:
                 installed={}
@@ -339,7 +340,7 @@ class Actor(Loading,TextFlow):
         owner=self.catalog_refresh
         require(owner,'storage.newer_schema')
         online=self.network_config.get('online',True) and not self.suspended
-        jobs=[];request=owner.begin(manual,online=online)
+        jobs=[];request=owner.begin(manual,online=online,client_version=self.client_version)
         if request:
             ident=self.submit('catalog.refresh',lambda cancel,progress:owner.fetch(request,cancel,progress),plan={'scope_id':owner.scope})
             self.catalog_jobs[ident]=owner;jobs.append(ident)
@@ -348,7 +349,7 @@ class Actor(Loading,TextFlow):
         return {'scheduled':bool(jobs),'job_id':jobs[0] if jobs else None,'jobs':jobs}
 
     def refresh_offers(self,manual=False,datasets=None):
-        offers=self.offers;request=offers.begin(manual,self.network_config.get('online',True) and not self.suspended,datasets)
+        offers=self.offers;request=offers.begin(manual,self.network_config.get('online',True) and not self.suspended,datasets,client_version=self.client_version)
         if not request:return None
         ident=self.submit('offers.refresh',lambda cancel,progress:offers.fetch(request,cancel,progress),plan={'scope_id':offers.scope,'datasets':request['datasets']})
         self.offers_jobs[ident]=offers;return ident

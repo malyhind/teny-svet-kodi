@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "functional_version": "1.0.18",
+  "functional_version": "1.0.19",
   "source_acceptance_complete": false,
   "original_code_license": "MIT",
   "changed_audio_boundary_accepted": true,
@@ -26,8 +26,8 @@
     ],
     "source_hashes": {
       "addons/script.module.teny.codecs/resources/ui-string-ids.json": "4a0fb38ee40b32f3132d8cbff8b472125a6cee487596d30906061ff06a4e5d4a",
-      "addons/script.module.teny.codecs/lib/teny/catalog.py": "b8f88b8f464a3ce24c12b6ccc69dd8d669037ea43426b4faa71a0e79853b5d0f",
-      "addons/script.module.teny.codecs/lib/teny/service.py": "190e87b3b39dac0f2831b69efa64287d0d65d2936f7c006492165e7d7fa892df",
+      "addons/script.module.teny.codecs/lib/teny/catalog.py": "979ea77d1d590093ba1400c5cdf456e73cb93adf42d83cbeaf58a986d815c2f7",
+      "addons/script.module.teny.codecs/lib/teny/service.py": "863d62098bfae87c38205777452b53d906260826f01158f223d794358a3a4117",
       "addons/script.module.teny.codecs/lib/teny/settings_schema.py": "eef78be013a3ba8dcc2983935041b5a7d04c7800b4d7afdeb8349a3acd9c941b",
       "addons/script.module.teny.codecs/lib/teny/artwork.py": "92dceefb0401f6efe7fe88d8e0291e6536ee503030ca2f849be0651aba34c0fc",
       "addons/script.module.teny.codecs/lib/teny/menu_art.py": "50b7c3869d7922f72dd5817c3780256ea04948f0ec0c9f18cf560927483b7fdc",
@@ -149,7 +149,7 @@
       "tests/test_section_visibility.py": "5f934b8344721d5428947a26fc4b5f2b8c4c4db1ec62c9bbc896a9501e68511c",
       "tests/test_instruction_pagination.py": "8d77bd31aa270f453c9d033c9ce4e20c160bedd250db45b177a3704d4bd01525",
       "tests/test_playback_reported_regressions.py": "ac6e8f6cafee1653799385b1cfb1a16e7f0fe22855fbd6e6977962787526e95d",
-      "tools/export_public.py": "4a96c63a37cc9e8e4f30d6f3fc272382403100ae256f5cc176f5d8c8001750f1",
+      "tools/export_public.py": "79c95f0449b7523242bb16773691da171ace2765ec206c70800a9b557d0287b2",
       "tools/build.py": "1ca3d72478fe5500a909cff0ffb7827389c0d40c161c38c892030ee35a219aa0",
       "tools/check_packages.py": "f52b6a28d35b361e9b3c74af8cd498435daed1df8e403d9592c40c1ce4047319",
       "addons/script.teny.svet/resources/language/resource.language.en_gb/strings.po": "4c1cec95a0336563c3bb7e7a7e8969cffd7ac4cff8fe1f2a1c67b7ac0adbc5ab",
@@ -256,7 +256,9 @@
       "source-data/bundled/hands/figures/wolf-1.1.3.teny-figure": "e48f93579d245ef706f2c2eed3491958334bf29928f3bc217cc6f7972fed652c",
       "source-data/bundled/hands/figures/woman-with-spoon-1.2.5.teny-figure": "0eb50b8dbbdf398e304dd351b4453fc37a504d0464fae79737d3e71ce4e2148e",
       "tests/test_browser.py": "bdb88f577c15c7c83532c3359a39892f146f6a38c12ecbe83ca0e202955e8644",
-      "tests/test_ui.py": "a08bfd058692858dc1c552bd65dcd27c02836a60fc23b834d18985cccde7bd01"
+      "tests/test_ui.py": "a08bfd058692858dc1c552bd65dcd27c02836a60fc23b834d18985cccde7bd01",
+      "addons/script.module.teny.codecs/lib/teny/offers.py": "84509b14ac4452c7a5e5597399126d04547cd64ebb7a4e3f73105863ef53eab4",
+      "tests/test_catalog_upgrade.py": "38f0af535f2b258f477ba2bb629f35c9de99a3697b1fb7da69415bc2013f9b75"
     },
     "removed_sources": [],
     "whole_product_accepted": false,
@@ -271,7 +273,9 @@
       "reports/ready-artwork-source-1.0.17.json",
       "reports/sections-instructions-source-1.0.18.json",
       "reports/prepared-builtin-final-client-1.0.18.json",
-      "reports/prepared-builtin-native-1.0.18.json"
+      "reports/prepared-builtin-native-1.0.18.json",
+      "reports/catalog-upgrade-source-1.0.19.json",
+      "reports/catalog-upgrade-native-1.0.19.json"
     ]
   },
   "navigation_art_changed_paths_accepted": true,
@@ -369,5 +373,18 @@
     "changed_path_accepted": true,
     "evidence": "reports/prepared-builtin-final-client-1.0.18.json",
     "native_evidence": "reports/prepared-builtin-native-1.0.18.json"
+  },
+  "catalog_upgrade_acceptance": {
+    "source_passed": true,
+    "new_scenarios": 5,
+    "affected_regressions": 2,
+    "native_checks_pending": false,
+    "generator_changed": false,
+    "external_catalog_titles_resolved": false,
+    "evidence": "reports/catalog-upgrade-source-1.0.19.json",
+    "native_verified": true,
+    "final_packages_verified": true,
+    "native_evidence": "reports/catalog-upgrade-native-1.0.19.json",
+    "changed_path_accepted": true
   }
 }
