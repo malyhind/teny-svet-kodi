@@ -110,6 +110,7 @@ class Actor(Loading,TextFlow):
                     repo=xbmcaddon.Addon('repository.teny.svet')
                     RepositoryConfigurator(self.profile,translate_path(repo.getAddonInfo('path')),self.gateway,xbmc.executebuiltin).activate()
                 except (ImportError,RuntimeError,TenyError,OSError):pass
+            self.resume_thumbnails()
             self.ready.set()
             while not self.stopping:
                 try:message=self.queue.get(timeout=0.04)
@@ -238,10 +239,10 @@ class Actor(Loading,TextFlow):
 
     def start_thumbnails(self,manual=False,revision=None):
         library=self.thumbnails;require(library,getattr(self,'thumbnail_error',{}).get('code','storage.write_failed') if getattr(self,'thumbnail_error',None) else 'storage.write_failed')
-        if not self.network_config.get('online',True) or self.suspended:return {'scheduled':False,'offline':True}
         if library.active:return {'scheduled':False,'job_id':library.active}
-        if not manual and (not library.state['enabled'] or library.state['paused']):return {'scheduled':False}
         if manual:library.state.update(enabled=True,paused=False);library.save()
+        if not manual and (not library.state['enabled'] or library.state['paused']):return {'scheduled':False}
+        if not self.network_config.get('online',True) or self.suspended:return {'scheduled':False,'offline':True}
         from .catalog import ArchiveIndex,validate_catalog
         pending=self.catalog_refresh.pending if self.catalog_refresh and os.path.isfile(self.catalog_refresh.pending) else None
         archive=ArchiveIndex(pending,self.catalog.namespace()) if pending else self.catalog.archive()
@@ -255,6 +256,27 @@ class Actor(Loading,TextFlow):
         self.jobs[ident]={'id':ident,'kind':'thumbnails','state':'running','done':library.state['done'],'total':library.state['total'],'plan':{'collection':library.state['collection']}}
         self.journal.save(self.jobs[ident]);self.next_thumbnail_step(ident)
         return {'scheduled':True,'job_id':ident}
+
+    def resume_thumbnails(self):
+        if not self.thumbnails:return {'scheduled':False}
+        try:return self.start_thumbnails()
+        except (TenyError,IOError,OSError,sqlite3.Error) as error:
+            self.thumbnails.state.update(phase='partial',error={'code':getattr(error,'code','storage.write_failed')});self.thumbnails.save()
+            return {'scheduled':False}
+
+    def configure_thumbnails(self,params):
+        library=self.thumbnails
+        if 'enabled' in params:require(isinstance(params['enabled'],bool),'catalog.invalid_setting')
+        paused=library.state['paused']
+        if library.active:self.pause_thumbnails()
+        if 'folder' in params or 'collection' in params:library.configure(params.get('folder'),params.get('collection'))
+        enabled=params.get('enabled',library.state['enabled'])
+        paused=paused if 'enabled' not in params else False
+        library.state.update(enabled=enabled,paused=paused if enabled else False)
+        if not enabled:library.state['phase']='idle'
+        elif paused:library.state['phase']='paused'
+        library.save();result=self.resume_thumbnails()
+        return dict(library.snapshot(),offline=result.get('offline',False))
 
     def next_thumbnail_step(self,public_id):
         library=self.thumbnails;task=library.next_task()
@@ -367,19 +389,19 @@ class Actor(Loading,TextFlow):
             self.policy.require_settings();require(self.thumbnails,(getattr(self,'thumbnail_error',None) or {}).get('code','storage.write_failed'))
             if method=='thumbnails.start':return self.start_thumbnails(True)
             if method=='thumbnails.pause':return self.pause_thumbnails()
-            if method=='thumbnails.configure':
-                if self.thumbnails.active:self.pause_thumbnails()
-                self.thumbnails.configure(params.get('folder'),params.get('collection'));return self.thumbnails.snapshot()
+            if method=='thumbnails.configure':return self.configure_thumbnails(params)
             if method=='thumbnails.clear':
                 if self.thumbnails.active:self.pause_thumbnails()
                 return self.thumbnails.clear()
         if method=='health':return {'protocol':1,'profile_schema':1,'phase':self.session.phase if self.session else 'closed'}
         if method=='snapshot':self.offered_frame=self.frame;return self.snapshot()
         if method=='system.suspend':
+            was_suspended=self.suspended
             self.suspended=bool(params.get('value'))
             if self.suspended and self.session and self.session.phase!='closed':
                 self.system_pause_session=self.session.session_id
                 self.session.dispatch('suspend');self.process_events()
+            if was_suspended and not self.suspended:self.resume_thumbnails()
             return True
         if method=='jobs':return [j for j in self.jobs.values() if j['kind'] not in TRANSIENT]
         if method=='news.list':return {'scope_id':self.news.scope,'items':self.news.items(),'unread':[i['id'] for i in self.news.unread()],'busy':self.news.busy}
@@ -1061,6 +1083,9 @@ class Actor(Loading,TextFlow):
             dispose(message['value'])
         if job['state'] in ('failed','cancelled'):job['error']=message.get('error',{'code':'job.cancelled','message':''})
         if self.journal and not self.db.readonly:self.journal.save(job)
+        if job['kind']=='network.configure':
+            if job['state']=='ready':self.resume_thumbnails()
+            return
         owner=self.news_jobs.pop(ident,None)
         if owner:
             if job['state']=='ready' and owner is self.news:owner.finish(message['value']);self.home_dirty=True

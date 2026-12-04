@@ -144,9 +144,27 @@ class ThumbnailCoordinator(unittest.TestCase):
         self.assertEqual(len(a.catalog.calls),calls)
     def test_offline_never_enables_or_downloads_and_kids_uses_full_catalog_scope(self):
         a,pending=self.actor();a.network_config['online']=False
-        self.assertEqual(a.start_thumbnails(True),{'scheduled':False,'offline':True});self.assertFalse(a.catalog.calls)
+        self.assertEqual(a.start_thumbnails(True),{'scheduled':False,'offline':True});self.assertFalse(a.catalog.calls);self.assertTrue(self.library.state['enabled'])
         a.network_config['online']=True;self.library.state['collection']='kids';a.start_thumbnails(True,revision='one')
         query,kw=a.catalog.calls[0];self.assertEqual(query,{'kind':'film','collection':'kids'});self.assertTrue(kw['all_items']);self.assertEqual(len(pending),1)
+    def test_enabling_configuration_starts_and_disabling_invalidates_active_generation(self):
+        a,pending=self.actor()
+        state=a.configure_thumbnails({'enabled':True,'collection':'all'})
+        self.assertTrue(state['enabled']);self.assertTrue(state['busy']);self.assertEqual(len(pending),1)
+        old=self.library.generation;a.configure_thumbnails({'enabled':False})
+        self.assertFalse(self.library.state['enabled']);self.assertIsNone(self.library.active);self.assertGreater(self.library.generation,old)
+    def test_folder_change_resumes_running_selection_but_preserves_explicit_pause(self):
+        a,pending=self.actor();a.configure_thumbnails({'enabled':True,'collection':'kids'})
+        state=a.configure_thumbnails({'folder':str(self.folder/'new')})
+        self.assertTrue(state['busy']);self.assertFalse(state['paused']);self.assertEqual(state['collection'],'kids')
+        a.pause_thumbnails();before=len(pending)
+        state=a.configure_thumbnails({'folder':str(self.folder/'paused')})
+        self.assertTrue(state['paused']);self.assertFalse(state['busy']);self.assertEqual(len(pending),before)
+    def test_disabled_downloads_keep_previously_saved_covers_available(self):
+        item=self.item();LibraryContract.run_set(self,[item]);saved=self.library.lookup(self.art._recipe(item))[0]
+        a,pending=self.actor();a.configure_thumbnails({'enabled':False})
+        restarted=ThumbnailLibrary(self.profile,self.fetcher,self.art)
+        self.assertEqual(restarted.lookup(self.art._recipe(item))[0],saved);self.assertFalse(pending)
 
 class FullSelection(unittest.TestCase):
     def test_internal_all_items_removes_page_cap_without_changing_normal_query(self):

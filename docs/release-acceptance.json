@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "functional_version": "1.0.12",
+  "functional_version": "1.0.13",
   "source_acceptance_complete": false,
   "original_code_license": "MIT",
   "changed_audio_boundary_accepted": true,
@@ -27,19 +27,19 @@
     "source_hashes": {
       "addons/script.module.teny.codecs/resources/ui-string-ids.json": "4af24829df2d60c34f8791fb8f880226c854ebcdf561d946d949bcf0351a87c4",
       "addons/script.module.teny.codecs/lib/teny/catalog.py": "bc1749409eb63e90644561a4ac184f6d17913be946d89d1a7026f97b61e29c7b",
-      "addons/script.module.teny.codecs/lib/teny/service.py": "692e1d6707ff179b112ee01a8602fe054b2897c8af12325debce1ddba7749a63",
+      "addons/script.module.teny.codecs/lib/teny/service.py": "e95797640118a2475353f468b61a1cca2fda3b4caf37eb13120498e48d85317b",
       "addons/script.module.teny.codecs/lib/teny/settings_schema.py": "b345d34a38b773557d5b54db9733f4b8ee73b5c69177756920130d251868f838",
       "addons/script.module.teny.codecs/lib/teny/artwork.py": "55413c873ab92c2a79277daf8feb30c4672d5b98012bf1f1d9f0af99a33b7b83",
       "addons/script.module.teny.codecs/lib/teny/menu_art.py": "c21f67b22d1836ad7e81e8076039b7f8c8f2c5aa7196865adee15592e75f582d",
       "addons/script.module.teny.codecs/lib/teny/gateway.py": "0c3748f16b9c8a3f48a6d9e9db82e1c6e8656edd8dea03f0390ed8e4db955c2c",
       "addons/script.module.teny.codecs/lib/teny/loading.py": "7472048d604b02c487d0869db90169c93e89a03d342edae53730e277f1c400f0",
-      "addons/script.module.teny.codecs/lib/teny/thumbnail_library.py": "3f0fa6348a573632730d4faa0c3e4d0586676462b2d33ae41dce4e1c6c437a70",
+      "addons/script.module.teny.codecs/lib/teny/thumbnail_library.py": "bbb54b9e8f7daa56ce7decbfb68267f4d529172dea493955d9d3d1d8b5fcd536",
       "addons/script.module.teny.codecs/lib/teny/bundles.py": "f14861fc9da12b8db7a207fb5ac672ea4388deb34b840951d883bef62d984209",
       "addons/script.module.teny.codecs/lib/teny/policy.py": "302d2c8c8a9a21e190b74fc0cec26ee7d336433d3e599dbcde71b51cf96f4fad",
       "addons/script.module.teny.codecs/lib/teny/browser.py": "286248bd851137f0b9dad9caa96704a09a2b6f60f2b59c90737e0ed189b286fd",
       "addons/script.module.teny.codecs/lib/teny/jobs.py": "0794cc673825ee09c54a76c6155ceb6ceb241db68d7818e0be94d388300465bc",
       "addons/script.module.teny.codecs/lib/teny/catalog_settings.py": "9a4a797f5df938e7116335e23103eaeeec12c9fddfa88be33568f4c88cdc213c",
-      "addons/script.module.teny.codecs/lib/teny/app.py": "0feb76f523b18b2550434d2f5a634f025d546b7e02aaa18267df8b5457d26137",
+      "addons/script.module.teny.codecs/lib/teny/app.py": "555dd120b269b41d90e269940bf00e170ce4c24fb465995fe3afecdadfcef67b",
       "addons/script.module.teny.codecs/lib/teny/catalog_ui.py": "00860ea1e9760473916ed2a04ac0c182a25a20f7ece9717d2ef100ba18306b3d",
       "addons/script.module.teny.codecs/resources/catalog/kids-defaults.json": "69fbf9a5197231b2ae686065fdc26053b320496eb260817122dd89bbfc3cbbde",
       "addons/script.module.teny.codecs/resources/language/resource.language.de_de/strings.po": "e2016807a25184c079825741300246a6c4041f68fbb728fa8a1a36149d04461b",
@@ -127,5 +127,16 @@
       "reports/thumbnail-art-changed-checks-1.0.9.json"
     ]
   },
-  "navigation_art_changed_paths_accepted": true
+  "navigation_art_changed_paths_accepted": true,
+  "thumbnail_auto_start_acceptance": {
+    "source": "reports/thumbnail-auto-start-source-1.0.13.json",
+    "source_states_passed": true,
+    "actual_site_download_in_Kodi_passed": false,
+    "external_TLS_failure_remains_open": true,
+    "native_menu_evidence": "reports/thumbnail-auto-start-native-1.0.13.json",
+    "native_menu_passed": true,
+    "packaging_evidence": "reports/packaging-checks-1.0.13.json",
+    "both_branches_packaged": true,
+    "whole_product_accepted": false
+  }
 }

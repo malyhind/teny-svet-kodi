@@ -1241,28 +1241,38 @@ class App(object):
     def thumbnail_settings(self):
         while self.running:
             state=self.client.sync('thumbnails.state')
-            heading=self.tr('thumbnails')+' · '+self.tr('thumbnail_counts').format(done=state.get('done',0),total=state.get('total',0),stored=state.get('stored',0),mib=int(state.get('stored_bytes',0)//(1024*1024)))
-            keys=['collection','thumbnail_folder','thumbnail_sync','thumbnail_pause','thumbnail_clear']
-            labels=[self.tr('collection')+' · '+self.tr('kids' if state.get('collection')=='kids' else 'all_works'),
-                    self.tr('thumbnail_folder')+' · '+state.get('path',''),self.tr('thumbnail_sync'),self.tr('thumbnail_pause'),self.tr('thumbnail_clear')]
+            heading=self.tr('thumbnails')
+            selection='off' if not state.get('enabled') else 'kids' if state.get('collection')=='kids' else 'all_works'
+            keys=['collection','thumbnail_folder']
+            labels=[self.tr('collection')+' · '+self.tr(selection),self.tr('thumbnail_folder')+' · '+state.get('path','')]
+            if state.get('enabled'):
+                action='continue' if state.get('paused') else 'retry' if state.get('error') else 'thumbnail_pause'
+                keys.append(action);labels.append(self.tr(action))
+            keys.append('thumbnail_clear');labels.append(self.tr('thumbnail_clear'))
             if state.get('error'):heading+=' · '+self.tr('failed')
             elif state.get('paused'):heading+=' · '+self.tr('paused')
             elif state.get('busy'):heading+=' · '+self.tr('loading')
+            heading+=' · '+self.tr('thumbnail_counts').format(done=state.get('done',0),total=state.get('total',0),stored=state.get('stored',0),mib=int(state.get('stored_bytes',0)//(1024*1024)))
             choice=self.select_menu(heading,keys,labels)
             if choice<0:return
-            if choice==0:
-                selected=self.select_menu(self.tr('collection'),['all_works','kids'],preselect=1 if state.get('collection')=='kids' else 0)
-                if selected>=0:self.client.sync('thumbnails.configure',{'collection':'kids' if selected else 'all'})
-            elif choice==1:
+            action=keys[choice]
+            if action=='collection':
+                selected=self.select_menu(self.tr('collection'),['off','all_works','kids'],preselect=0 if selection=='off' else 2 if selection=='kids' else 1)
+                if selected>=0:
+                    params={'enabled':selected>0}
+                    if selected:params['collection']='kids' if selected==2 else 'all'
+                    result=self.client.sync('thumbnails.configure',params)
+                    if result.get('offline'):xbmcgui.Dialog().notification(self.tr('thumbnails'),self.tr('thumbnail_offline'))
+            elif action=='thumbnail_folder':
                 selected=self.select_menu(self.tr('thumbnail_folder'),['folder_choose','default_folder'])
                 if selected<0:continue
                 folder='' if selected else xbmcgui.Dialog().browse(0,self.tr('folder_choose'),'files','',False,False,state.get('folder',''))
                 if selected or folder:self.client.sync('thumbnails.configure',{'folder':folder})
-            elif choice==2:
+            elif action in ('continue','retry'):
                 result=self.client.sync('thumbnails.start')
                 xbmcgui.Dialog().notification(self.tr('thumbnails'),self.tr('thumbnail_offline') if result.get('offline') else self.tr('loading') if result.get('scheduled') or result.get('job_id') else self.tr('ready'))
                 return
-            elif choice==3:self.client.sync('thumbnails.pause')
+            elif action=='thumbnail_pause':self.client.sync('thumbnails.pause')
             elif xbmcgui.Dialog().yesno(self.tr('thumbnail_clear'),self.tr('thumbnail_clear_confirm')):self.client.sync('thumbnails.clear')
 
     def choose_storage_folder(self,key):

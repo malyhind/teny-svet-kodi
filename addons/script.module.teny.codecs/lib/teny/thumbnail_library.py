@@ -94,7 +94,8 @@ class ThumbnailLibrary(object):
         except (TenyError,IOError,OSError,KeyError,ValueError):return False
     def lookup(self,recipe):
         with self.lock:
-            if not self.state['enabled']:return None
+            # Disabling background downloads keeps already saved covers usable.
+            if not self.root and not self.state.get('root_id'):return None
             if not self.root:
                 try:self.root=self.make_root(self.state['folder'],False,self.state.get('root_id'))
                 except (TenyError,IOError,OSError):return None
