@@ -1,7 +1,7 @@
 {
   "schema": "teny-kodi-bundled-content-1",
-  "date": "2026-11-29",
-  "selection_rule": "Frozen snapshot; nine latest canonical catalog modules, both course parts and the two approved shows; exact bank dependencies. Android source priority BANK then SHOWS. Updating this lock requires an explicit content revision.",
+  "date": "2026-12-04",
+  "selection_rule": "Frozen canonical built-in set: the same fourteen multilingual releases as the site publication input and all eighty-six exact bank dependencies; no change to the eighty-three startup figure IDs.",
   "catalog_figure_ids": [
     "advocate",
     "bear",
@@ -98,11 +98,11 @@
     {
       "kind": "catalog-module",
       "id": "catalog-bursill-profili",
-      "version": "1.3.3",
-      "source": "source-data/bundled/hands/lessons/catalog-bursill-profili-1.3.3.teny-hands",
-      "install_path": "hands/lessons/catalog-bursill-profili-1.3.3.teny-hands",
-      "size_bytes": 27789,
-      "sha256": "c4ab27eaa7523b3c38281641770dc59ff1157d9cf4e1ac864ed027b6a3c5e2d6",
+      "version": "1.3.4",
+      "source": "source-data/bundled/hands/lessons/catalog-bursill-profili-1.3.4.teny-hands",
+      "install_path": "hands/lessons/catalog-bursill-profili-1.3.4.teny-hands",
+      "size_bytes": 63039,
+      "sha256": "8a05ab01716de28112065ae0f0c7a431d0add96768bc10e7749c2a13bcbb667f",
       "bank": [
         {
           "figure_id": "grandpa",
@@ -161,11 +161,11 @@
     {
       "kind": "catalog-module",
       "id": "catalog-hilliar-personazhi",
-      "version": "1.2.3",
-      "source": "source-data/bundled/hands/lessons/catalog-hilliar-personazhi-1.2.3.teny-hands",
-      "install_path": "hands/lessons/catalog-hilliar-personazhi-1.2.3.teny-hands",
-      "size_bytes": 23205,
-      "sha256": "0a8d83a2b56b89bf0bc1baf825935c1aa31e95a4528cc2ae557392c27e862ab9",
+      "version": "1.2.4",
+      "source": "source-data/bundled/hands/lessons/catalog-hilliar-personazhi-1.2.4.teny-hands",
+      "install_path": "hands/lessons/catalog-hilliar-personazhi-1.2.4.teny-hands",
+      "size_bytes": 46378,
+      "sha256": "be730752f1daa6989d1ec8636ed91ddc053d8fc8024725fb90f7d42b56c5f907",
       "bank": [
         {
           "figure_id": "mckinley",
@@ -204,11 +204,11 @@
     {
       "kind": "catalog-module",
       "id": "catalog-kopitnye",
-      "version": "1.3.4",
-      "source": "source-data/bundled/hands/lessons/catalog-kopitnye-1.3.4.teny-hands",
-      "install_path": "hands/lessons/catalog-kopitnye-1.3.4.teny-hands",
-      "size_bytes": 31779,
-      "sha256": "afbb66a445d37918e14822dc870fd4d4407f22f746eac3cd65898e6cae593eff",
+      "version": "1.3.5",
+      "source": "source-data/bundled/hands/lessons/catalog-kopitnye-1.3.5.teny-hands",
+      "install_path": "hands/lessons/catalog-kopitnye-1.3.5.teny-hands",
+      "size_bytes": 72623,
+      "sha256": "fefab473b6967868261b4677f7a42b856ad77e878bb3d0a012ecd1f989b06474",
       "bank": [
         {
           "figure_id": "deer",
@@ -279,11 +279,11 @@
     {
       "kind": "catalog-module",
       "id": "catalog-malye-figury",
-      "version": "1.3.3",
-      "source": "source-data/bundled/hands/lessons/catalog-malye-figury-1.3.3.teny-hands",
-      "install_path": "hands/lessons/catalog-malye-figury-1.3.3.teny-hands",
-      "size_bytes": 23503,
-      "sha256": "ca19030436a4a20865d25f29957eaeebdc80a239a803d341915bb9bb160cc72b",
+      "version": "1.3.4",
+      "source": "source-data/bundled/hands/lessons/catalog-malye-figury-1.3.4.teny-hands",
+      "install_path": "hands/lessons/catalog-malye-figury-1.3.4.teny-hands",
+      "size_bytes": 45291,
+      "sha256": "2dd26fcd3cb22e760ef176034c7ea99bd7eb3d65c0060bc0a46bc473471412b5",
       "bank": [
         {
           "figure_id": "squirrel",
@@ -322,11 +322,11 @@
     {
       "kind": "catalog-module",
       "id": "catalog-portrety-i-zdaniya",
-      "version": "1.2.3",
-      "source": "source-data/bundled/hands/lessons/catalog-portrety-i-zdaniya-1.2.3.teny-hands",
-      "install_path": "hands/lessons/catalog-portrety-i-zdaniya-1.2.3.teny-hands",
-      "size_bytes": 16582,
-      "sha256": "000a0f895feb46e405feb0ccd015c00f7a9aa479020d8eb88fae77182966f577",
+      "version": "1.2.4",
+      "source": "source-data/bundled/hands/lessons/catalog-portrety-i-zdaniya-1.2.4.teny-hands",
+      "install_path": "hands/lessons/catalog-portrety-i-zdaniya-1.2.4.teny-hands",
+      "size_bytes": 25424,
+      "sha256": "9a6af3bbc1ffc16efb5a46543f89105f32159ecbea46dba8d7d4ccd31ee0bd74",
       "bank": [
         {
           "figure_id": "lincoln",
@@ -341,11 +341,11 @@
     {
       "kind": "catalog-module",
       "id": "catalog-ptitsy",
-      "version": "1.3.3",
-      "source": "source-data/bundled/hands/lessons/catalog-ptitsy-1.3.3.teny-hands",
-      "install_path": "hands/lessons/catalog-ptitsy-1.3.3.teny-hands",
-      "size_bytes": 30952,
-      "sha256": "f9c1c7bb2474ad89d4da5fc33b779b0632a517ccd0682943b336bef3d3527628",
+      "version": "1.3.4",
+      "source": "source-data/bundled/hands/lessons/catalog-ptitsy-1.3.4.teny-hands",
+      "install_path": "hands/lessons/catalog-ptitsy-1.3.4.teny-hands",
+      "size_bytes": 52700,
+      "sha256": "9fb33fa2c0d5e19f8c363453e09d44f798d98e287d41005a0343eb84b83b55e5",
       "bank": [
         {
           "figure_id": "bird",
@@ -384,11 +384,11 @@
     {
       "kind": "catalog-module",
       "id": "catalog-skazochnye-i-redkie",
-      "version": "1.2.3",
-      "source": "source-data/bundled/hands/lessons/catalog-skazochnye-i-redkie-1.2.3.teny-hands",
-      "install_path": "hands/lessons/catalog-skazochnye-i-redkie-1.2.3.teny-hands",
-      "size_bytes": 27988,
-      "sha256": "9e0f90ea3ba8370204b9d31e5e069e8f405eba99ebebf8cdabb24377b05560d0",
+      "version": "1.2.4",
+      "source": "source-data/bundled/hands/lessons/catalog-skazochnye-i-redkie-1.2.4.teny-hands",
+      "install_path": "hands/lessons/catalog-skazochnye-i-redkie-1.2.4.teny-hands",
+      "size_bytes": 41969,
+      "sha256": "4d48de36483e05f91f54bdfcb2ed2c541be896457c36cc43c339d19594494f0f",
       "bank": [
         {
           "figure_id": "dinosaur",
@@ -411,11 +411,11 @@
     {
       "kind": "catalog-module",
       "id": "catalog-trewey-personazhi",
-      "version": "1.3.5",
-      "source": "source-data/bundled/hands/lessons/catalog-trewey-personazhi-1.3.5.teny-hands",
-      "install_path": "hands/lessons/catalog-trewey-personazhi-1.3.5.teny-hands",
-      "size_bytes": 32703,
-      "sha256": "f47b6e849f1034ed7ccbfc7646d34ce584e1299c411c0c5a01dda6f10344ad75",
+      "version": "1.3.6",
+      "source": "source-data/bundled/hands/lessons/catalog-trewey-personazhi-1.3.6.teny-hands",
+      "install_path": "hands/lessons/catalog-trewey-personazhi-1.3.6.teny-hands",
+      "size_bytes": 64363,
+      "sha256": "30b9128f0e0c022c80b3f60fa7823d6d3705739a515104d4531dbf41dd16d193",
       "bank": [
         {
           "figure_id": "old-man",
@@ -466,11 +466,11 @@
     {
       "kind": "catalog-module",
       "id": "catalog-zveri",
-      "version": "1.4.4",
-      "source": "source-data/bundled/hands/lessons/catalog-zveri-1.4.4.teny-hands",
-      "install_path": "hands/lessons/catalog-zveri-1.4.4.teny-hands",
-      "size_bytes": 16865,
-      "sha256": "96c2e2a0ebaa348257b0dee46ff37d5496d8ac3062773ebd2880d8e86fcd0f01",
+      "version": "1.4.5",
+      "source": "source-data/bundled/hands/lessons/catalog-zveri-1.4.5.teny-hands",
+      "install_path": "hands/lessons/catalog-zveri-1.4.5.teny-hands",
+      "size_bytes": 49646,
+      "sha256": "1d7e1dee827662dfe710f96f9f1194691df2c73bb7620fd0bda9f9226d12c627",
       "bank": [
         {
           "figure_id": "rabbit",
@@ -525,11 +525,11 @@
     {
       "kind": "show",
       "id": "dve-obezyany-holden",
-      "version": "1.1.3",
-      "source": "source-data/bundled/hands/shows/dve-obezyany-holden-1.1.3.teny-hands",
-      "install_path": "hands/shows/dve-obezyany-holden-1.1.3.teny-hands",
-      "size_bytes": 44816,
-      "sha256": "78eb6eacef8b69bfba1e37b26a58904533c9add7f4e232c4729ab72f04a49b2e",
+      "version": "1.1.5",
+      "source": "source-data/bundled/hands/shows/dve-obezyany-holden-1.1.5.teny-hands",
+      "install_path": "hands/shows/dve-obezyany-holden-1.1.5.teny-hands",
+      "size_bytes": 57068,
+      "sha256": "e0047b91f04b726b5bf172f3d07ba87d5c5c9d9a7e9507d3eec025c7d7de16aa",
       "bank": [
         {
           "figure_id": "monkey",
@@ -540,11 +540,11 @@
     {
       "kind": "course-part",
       "id": "etyud-vdvoem-diez",
-      "version": "1.3.3",
-      "source": "source-data/bundled/hands/lessons/etyud-vdvoem-diez-1.3.3.teny-hands",
-      "install_path": "hands/lessons/etyud-vdvoem-diez-1.3.3.teny-hands",
-      "size_bytes": 166775,
-      "sha256": "bc7e826997ea188aaa51708903b8274679c6acda0d52cb2351c13fca5bfa5abb",
+      "version": "1.3.4",
+      "source": "source-data/bundled/hands/lessons/etyud-vdvoem-diez-1.3.4.teny-hands",
+      "install_path": "hands/lessons/etyud-vdvoem-diez-1.3.4.teny-hands",
+      "size_bytes": 187583,
+      "sha256": "6ad41bbe599175ffc593f918154cefc4987b8fafc7ea69eb3f67d3f0232982da",
       "bank": [
         {
           "figure_id": "dog",
@@ -559,11 +559,11 @@
     {
       "kind": "course-part",
       "id": "svet-i-perehody-kolbi",
-      "version": "1.3.2",
-      "source": "source-data/bundled/hands/lessons/svet-i-perehody-kolbi-1.3.2.teny-hands",
-      "install_path": "hands/lessons/svet-i-perehody-kolbi-1.3.2.teny-hands",
-      "size_bytes": 165472,
-      "sha256": "54fbb18a8d2e1b2a2c0f8e87115424d156ab2631a8319252404d1ff863eaec59",
+      "version": "1.3.3",
+      "source": "source-data/bundled/hands/lessons/svet-i-perehody-kolbi-1.3.3.teny-hands",
+      "install_path": "hands/lessons/svet-i-perehody-kolbi-1.3.3.teny-hands",
+      "size_bytes": 198179,
+      "sha256": "33361384f3f1c2783b91823d93cc0116b09b206e30465711cdb64d9999bd70c3",
       "bank": [
         {
           "figure_id": "bird",
@@ -590,11 +590,11 @@
     {
       "kind": "show",
       "id": "zayats-i-cherepaha-esop",
-      "version": "1.1.3",
-      "source": "source-data/bundled/hands/shows/zayats-i-cherepaha-esop-1.1.3.teny-hands",
-      "install_path": "hands/shows/zayats-i-cherepaha-esop-1.1.3.teny-hands",
-      "size_bytes": 42987,
-      "sha256": "54c038429da3b3de1f86d4dbf8f010d02a3c3838a24596830aa012ac83776d9c",
+      "version": "1.1.5",
+      "source": "source-data/bundled/hands/shows/zayats-i-cherepaha-esop-1.1.5.teny-hands",
+      "install_path": "hands/shows/zayats-i-cherepaha-esop-1.1.5.teny-hands",
+      "size_bytes": 73197,
+      "sha256": "bd961c85d431f93ac3f31cc8fe66f181969437c470a0f665e4efd01f902786d0",
       "bank": [
         {
           "figure_id": "hare",
@@ -604,7 +604,8 @@
           "figure_id": "tortoise",
           "version": "1.1.4"
         }
-      ]
+      ],
+      "script_revision": "esop-tolstoy-pss21-401-1-l10n5-20261204"
     },
     {
       "kind": "figure",
@@ -1701,9 +1702,39 @@
       "id": "repka",
       "source": "source-data/bundled/theatre/repka.teny",
       "install_path": "theatre/repka.teny",
-      "size_bytes": 17482778,
-      "sha256": "bc2e6aea562e2e281659c50ab8be50cee7d3d1b1a2a98da70e9078f3562105f9",
-      "selection": "Exact built-in Android TV asset at freeze time"
+      "size_bytes": 6389442,
+      "sha256": "cd385e9f72f7c9dede81760d2ca7553138e0f9e601e65563851430c16c9cf49f",
+      "selection": "Exact built-in Android TV asset at freeze time",
+      "version": "0.4.5",
+      "bank": [],
+      "script_revision": "repka-wikisource-ru-en-v2-l10n5-20261204"
     }
-  ]
+  ],
+  "translation_handoff": {
+    "languages": [
+      "ru",
+      "en",
+      "es",
+      "fr",
+      "de"
+    ],
+    "release_manifest_sha256": "84b5a39a55903756dcf4069de8f42e5e0530edd292870ecc0762ae852d2bb0d4",
+    "verification_manifest_sha256": "f6354103dc09ac717269d9a6a47001d817c43fa70cb97064faf7024d28f0eaa4",
+    "package_ids": [
+      "catalog-bursill-profili",
+      "catalog-hilliar-personazhi",
+      "catalog-kopitnye",
+      "catalog-malye-figury",
+      "catalog-portrety-i-zdaniya",
+      "catalog-ptitsy",
+      "catalog-skazochnye-i-redkie",
+      "catalog-trewey-personazhi",
+      "catalog-zveri",
+      "dve-obezyany-holden",
+      "etyud-vdvoem-diez",
+      "repka",
+      "svet-i-perehody-kolbi",
+      "zayats-i-cherepaha-esop"
+    ]
+  }
 }

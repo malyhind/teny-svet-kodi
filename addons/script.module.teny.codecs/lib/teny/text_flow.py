@@ -20,15 +20,16 @@ def windows_for(context,index,plan):
     unit=context.units[index];blocks=unit.get('text_blocks',[])
     if blocks:
         cues=getattr(plan,'voice_windows',[]);language=getattr(plan,'voice_language',None)
-        windows=voice_windows(blocks,cues,context.language,language)
         coverage=[bid for cue in cues if cue.get('required',True) for bid in cue.get('block_ids',[])]
-        if context.language!=language or coverage!=[b['id'] for b in blocks]:
-            tracks=context.text.get('subtitle_tracks',[])
-            track=next((v for v in tracks if v.get('language')==context.language and v.get('episode_id')==unit['id']),None)
-            if track:
-                from .text import parse_vtt
-                with open(os.path.join(context.root,*track['path'].split('/')),'rb') as stream:windows=parse_vtt(stream.read().decode('utf8'),blocks,unit['duration_ms'])
-        return windows
+        if context.language==language and coverage==[b['id'] for b in blocks]:return voice_windows(blocks,cues,context.language,language)
+    tracks=getattr(context,'metadata',{}).get('subtitle_tracks') or context.text.get('subtitle_tracks',[])
+    track=next((value for value in tracks if value.get('language','').lower()==context.language.lower() and value.get('episode_id')==unit['id']),None)
+    if track:
+        from .text import parse_vtt
+        with open(os.path.join(context.root,*track['path'].split('/')),'rb') as stream:return parse_vtt(stream.read().decode('utf8'),blocks,unit['duration_ms'])
+    captions=context.nominal_subtitles(index) if hasattr(context,'nominal_subtitles') else None
+    if captions is not None:return copy.deepcopy(captions)
+    if blocks:return nominal_windows(blocks)
     value=context.caption(index)
     return [{'id':unit['id']+':text','text':value,'start_ms':0,'end_ms':unit.get('duration_ms') or 1}] if value else []
 

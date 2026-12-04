@@ -83,21 +83,39 @@ def pages(window,width,line_count,measure):
         end=start+duration*size/total;output.append({'id':window['id'],'text':value,'start_ms':start,'end_ms':end});start=end
     return output
 
-def parse_vtt(value,blocks,duration_ms):
-    value=value.lstrip('\ufeff').replace('\r\n','\n');require(value.startswith('WEBVTT\n'),'text.vtt_header')
+def vtt_cues(value,duration_ms,require_id=False):
+    value=value.lstrip('\ufeff').replace('\r\n','\n').replace('\r','\n');require(value=='WEBVTT' or value.startswith('WEBVTT\n'),'text.vtt_header')
     chunks=re.split(r'\n\s*\n',value.strip())[1:];output=[];previous=0
     def stamp(value):
-        match=re.match(r'^(\d{2,}):(\d\d):(\d\d)\.(\d{3})$',value)
-        require(match,'text.vtt_timestamp');h,m,s,ms=map(int,match.groups())
+        pattern=r'^(\d{2,}):(\d\d):(\d\d)\.(\d{3})$' if require_id else r'^(?:(\d{2,}):)?(\d\d):(\d\d)\.(\d{3})$'
+        match=re.match(pattern,value)
+        require(match,'text.vtt_timestamp');h,m,s,ms=[int(part or 0) for part in match.groups()]
         require(m<60 and s<60,'text.vtt_timestamp');return ((h*60+m)*60+s)*1000+ms
     for chunk in chunks:
-        lines=chunk.split('\n');require(len(lines)>=3,'text.vtt_cue')
-        match=re.match(r'^(\S+) --> (\S+)$',lines[1]);require(match,'text.vtt_timing')
+        if not require_id and (chunk=='NOTE' or chunk.startswith(('NOTE ','NOTE\t','NOTE\n'))):continue
+        lines=chunk.split('\n');position=1 if lines and '-->' not in lines[0] else 0
+        require((position==1 or not require_id) and len(lines)>=position+2,'text.vtt_cue')
+        match=re.match(r'^(\S+) --> (\S+)$',lines[position]);require(match,'text.vtt_timing')
         start,end=stamp(match.group(1)),stamp(match.group(2))
         require(previous<=start<end<=duration_ms,'text.vtt_overlap')
-        content='\n'.join(lines[2:]);require(not re.search(r'<[^>]*>',content),'text.vtt_markup')
+        content='\n'.join(lines[position+1:]);require(not re.search(r'<[^>]*>',content),'text.vtt_markup')
         content=unescape(content)
-        output.append({'id':lines[0],'text':content,'start_ms':start,'end_ms':end});previous=end
+        output.append({'id':lines[0] if position else 'vtt:'+str(len(output)),'text':content,'start_ms':start,'end_ms':end});previous=end
+    return output
+
+def parse_vtt(value,blocks,duration_ms):
+    output=vtt_cues(value,duration_ms,require_id=True)
     require([b['id'] for b in output]==[b['id'] for b in blocks],'text.vtt_coverage')
     require(all(' '.join(x['text'].split())==' '.join(y['text'].split()) for x,y in zip(output,blocks)),'text.vtt_words')
+    return output
+
+def project_captions(cues,units):
+    """Use the existing unit clock for a whole-show caption track."""
+    offset=0;output={}
+    for unit in units:
+        duration=unit['duration_ms'];end=offset+duration;windows=[]
+        for index,cue in enumerate(cues):
+            if cue['start_ms']<end and cue['end_ms']>offset:
+                windows.append(dict(cue,id='caption:'+unit['id']+':'+str(index),start_ms=max(0,cue['start_ms']-offset),end_ms=min(duration,cue['end_ms']-offset)))
+        output[unit['id']]=windows;offset=end
     return output

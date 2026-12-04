@@ -124,6 +124,16 @@ class Package(object):
             from .content_language import validate as validate_locales
             for field in ('lesson','score'):
                 if self.metadata.get(field):validate_locales(self.optional_json(field),field)
+        for field in ('subtitle_tracks','captions'):
+            tracks=self.metadata.get(field,[]);require(isinstance(tracks,list),'text.vtt_cue');pairs=set();ids=set()
+            if not tracks:continue
+            text_languages=set(tag.lower() for tag in self.optional_json('text').get('locales',{}));episode_ids=set(row['id'] for row in self.optional_json('timeline').get('episodes',[]))
+            for track in tracks:
+                require(isinstance(track,dict) and isinstance(track.get('language'),type(text(''))) and bool(track['language']),'text.invalid_language')
+                path=track.get('path');require(isinstance(path,type(text(''))) and safe_relative(path) in self.names and path.lower().endswith('.vtt'),'format.resource_missing')
+                pair=(track['language'].lower(),track.get('episode_id') if field=='subtitle_tracks' else None);require(pair not in pairs,'text.vtt_coverage');pairs.add(pair)
+                if field=='subtitle_tracks':
+                    require(isinstance(track.get('id'),type(text(''))) and track['id'] and track['id'] not in ids and track['language'].lower() in text_languages and track.get('episode_id') in episode_ids,'text.vtt_coverage');ids.add(track['id'])
         if self.kind=='theatre' or (self.kind=='hands' and self.metadata.get('kind')=='show'):
             scene=self.optional_json('scene');timeline=self.optional_json('timeline')
             require(scene.get('nodes') is not None and timeline.get('episodes'),'format.incomplete_scene')

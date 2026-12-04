@@ -153,7 +153,7 @@ class Actor(Loading,TextFlow):
         result['resume_required']=self.pending_resume is not None
         if self.pending_resume:result['resume']=dict(self.pending_resume['saved'],title=(self.current or {}).get('title',''))
         result['unit_count']=len(self.session.units) if self.session else 0
-        result['text_available']=bool(self.prepared and ((self.session and self.session.text_pages) or self.prepared.metadata.get('lesson') or self.prepared.metadata.get('score') or self.prepared.text.get('locales') or getattr(getattr(self.prepared,'voices',None),'texts',{})))
+        result['text_available']=bool(self.prepared and (self.prepared.has_text or self.prepared.metadata.get('score')))
         result['snapshot_serial']=self.snapshot_serial
         result['notice_revision']=[self.catalog.editions.revision(),self.catalog.availability_revision]
         if self.session and self.session.phase=='final':result['next_part']=self.next_collection_part()
@@ -680,7 +680,7 @@ class Actor(Loading,TextFlow):
         if method=='text.languages':
             return {'languages':self.prepared.text_languages() if self.prepared else [],'selected':self.prepared.language if self.prepared else None,
                     'preference':self.prefs.get('text_language',self.session.content_key if self.session else None),
-                    'text':bool(self.prepared and (self.prepared.metadata.get('lesson') or self.prepared.text.get('locales') or getattr(getattr(self.prepared,'voices',None),'texts',{}))),
+                    'text':bool(self.prepared and self.prepared.has_text),
                     'score':bool(self.prepared and self.prepared.metadata.get('score'))}
         if method=='voice.options':
             require(self.prepared and self.session,'playback.no_session');voices=self.prepared.audio.get('voices',[])

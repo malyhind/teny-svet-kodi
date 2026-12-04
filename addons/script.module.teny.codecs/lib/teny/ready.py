@@ -29,6 +29,8 @@ class Ready(object):
         self.voices=VoiceAssets(bundle,acquirer)
     @property
     def animated(self):return bool(self.base and self.base.animated)
+    @property
+    def has_text(self):return bool(self.base and self.base.has_text or getattr(getattr(self,'voices',None),'texts',{}))
 
     def local_video(self,cancel=None,progress=None):
         self.video_path=self.acquirer.materialize_video(self.bundle,cancel,progress);self.video_remote=None
@@ -68,6 +70,7 @@ class Ready(object):
             self.units=self.base.text_language(language);self.language=self.base.language
         return self.units
     def text_languages(self):return self.base.text_languages() if self.base else []
+    def nominal_subtitles(self,index):return self.base.nominal_subtitles(index) if self.base else None
     def text_paragraphs(self,score=False):
         if self.base:return self.base.text_paragraphs(score)
         return [] if score else [{'id':str(index),'text':self.caption(index)} for index in range(len(self.units)) if self.caption(index)]

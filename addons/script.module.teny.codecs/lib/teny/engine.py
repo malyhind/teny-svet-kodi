@@ -15,7 +15,7 @@ from .media_formats import MediaFormats
 
 class Prepared(object):
     def __init__(self,path,cache_root,bank=None,media_formats=None,language='ru',cancel=None,progress=None,import_id=None,namespace='teny'):
-        self.package=None;self.figures={};self.text={};self.lesson={};self.score={};self.lesson_view={};self.score_view={};self.typography={};self.fontbook=None
+        self.package=None;self.figures={};self.text={};self.lesson={};self.score={};self.lesson_view={};self.score_view={};self.typography={};self.fontbook=None;self.has_text=False;self.subtitle_windows=None
         self.namespace=namespace
         try:self._initialize(path,cache_root,bank,media_formats,language,cancel,progress,import_id)
         finally:
@@ -172,11 +172,27 @@ class Prepared(object):
                 result.append(row)
             self.units=result
         else:self.units=translated
+        if self.metadata.get('kind')=='lesson':
+            self.has_text=any(row.get(field,'').strip() for row in self.units for field in ('title','instruction','success','correction'))
+        elif self.kind=='figure':self.has_text=any(row.get(field,'').strip() for row in self.units for field in ('grip','orientation'))
+        else:self.has_text=any(block.get('text','').strip() for row in self.units for block in row.get('text_blocks',[]))
+        self.subtitle_windows=None
+        if self.metadata.get('schema')=='teny-hands-2' and self.metadata.get('kind')=='show':
+            tracks=self.metadata.get('captions',[]);selected=select_language([track['language'] for track in tracks],self.language,author)
+            track=next((track for track in tracks if track['language'].lower()==selected.lower() and selected.lower().split('-')[0]==self.language.lower().split('-')[0]),None)
+            if track:
+                from .text import vtt_cues,project_captions
+                with open(os.path.join(self.root,*track['path'].split('/')),'rb') as stream:cues=vtt_cues(stream.read().decode('utf8'),sum(unit['duration_ms'] for unit in self.units))
+                self.subtitle_windows=project_captions(cues,self.units);self.has_text=self.has_text or any(cue['text'].strip() for cue in cues)
         return self.units
+
+    def nominal_subtitles(self,index):return None if self.subtitle_windows is None else self.subtitle_windows.get(self.units[index]['id'],[])
 
     def text_languages(self):
         from .content_language import languages
-        return languages(self.metadata.get('language','ru'),self.text,self.lesson,self.score)
+        values=languages(self.metadata.get('language','ru'),self.text,self.lesson,self.score)
+        values+=[track['language'] for track in self.metadata.get('captions',[]) if track['language'].lower() not in set(value.lower() for value in values)]
+        return sorted(values,key=lambda value:value.lower())
 
     def text_paragraphs(self,score=False):
         from .content_language import document_paragraphs
